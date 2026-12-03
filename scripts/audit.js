@@ -3,6 +3,7 @@
  *
  * Where src/validate.js checks the palette, this checks what each tool
  * actually gets: the foreground/background pairs in every file in dist/,
+ * by WCAG 2 contrast and by APCA (the level each color's tier needs),
  * including tints composited the way the tool draws them, and keys that
  * would otherwise fall back to a tool default.
  *
@@ -13,13 +14,34 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { wcagContrast, parse, formatHex, interpolate } from 'culori';
+import { apca, LC } from '../src/apca.js';
+import { lcTarget } from '../src/validate.js';
+import { deriveVariant } from '../src/variants.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const issues = [];
+// Pairs where a tool fixes one side, so APCA cannot be met together with
+// WCAG; WCAG must still pass, and these are listed rather than hidden
+const limits = [];
 let checks = 0;
 const modeOf = f => /hc|High/i.test(f) ? 'hc' : /dark|Dark/.test(f) ? 'dark' : 'light';
 const target = (mode, kind) => kind === 'ui' ? 3 : mode === 'hc' ? 7 : 4.5;
+
+// APCA level per foreground: a palette color keeps its tier (validate.js);
+// bg-colored text on a fill is a label (Lc 60); any other color drawn as
+// text, such as an ANSI color, is held to the body level (Lc 75)
+const tiers = {};
+for (const mode of ['light', 'dark', 'hc']) {
+  const v = deriveVariant(mode); const t = {};
+  for (const group of ['ui', 'syntax']) for (const [k, c] of Object.entries(v[group])) {
+    const hex = formatHex(c), need = lcTarget(`${group}.${k}`, mode);
+    t[hex] = Math.max(t[hex] ?? 0, need);
+  }
+  for (const k of ['bg', 'bgPanel', 'bgHover']) t[formatHex(v.ui[k])] = LC.secondary;
+  tiers[mode] = t;
+}
+const lcNeed = (mode, kind, fg) => kind === 'ui' ? LC.nonText : (tiers[mode][fg] ?? LC.body);
 
 // Composite a possibly-alpha color over an opaque background
 function flat(c, bg) {
@@ -28,7 +50,7 @@ function flat(c, bg) {
   if (x.alpha === undefined || x.alpha === 1) return formatHex(x);
   return formatHex(interpolate([parse(bg), { ...x, alpha: 1 }])(x.alpha));
 }
-function check(tool, file, what, fg, bg, kind = 'text') {
+function check(tool, file, what, fg, bg, kind = 'text', limit = null) {
   checks++;
   const mode = modeOf(file);
   if (!fg || !bg) { issues.push({ tool, mode, what: what + ' (color missing)', fg: fg || '?', bg: bg || '?', ratio: '-', target: '-' }); return 0; }
@@ -36,7 +58,9 @@ function check(tool, file, what, fg, bg, kind = 'text') {
   const f = flat(fg, b);
   const r = wcagContrast(f, b);
   const t = target(mode, kind);
+  const lc = apca(f, b), need = lcNeed(mode, kind, f);
   if (r < t) issues.push({ tool, mode, what, fg: f, bg: b, ratio: r.toFixed(2), target: t });
+  else if (lc < need) (limit ? limits : issues).push({ tool, mode, what: `${what} (APCA)`, fg: f, bg: b, ratio: `Lc ${lc.toFixed(1)}`, target: `Lc ${need}`, limit });
   return r;
 }
 
@@ -239,13 +263,14 @@ for (const f of ls('dist/slack')) {
   check('slack', f, 'text on hover item', c[5], c[4]);
   check('slack', f, 'active item text on active item', c[3], c[2]);
   check('slack', f, 'presence dot', c[6], c[0], 'ui');
-  check('slack', f, 'mention badge vs column', c[7], c[0], 'ui');
+  const white = 'Slack draws white text on the badge, so it must stay dark';
+  check('slack', f, 'mention badge vs column', c[7], c[0], 'ui', white);
   check('slack', f, 'white mention text on badge', '#ffffff', c[7]);
   // 4-color string: System navigation, Selected items, Presence, Notifications
   const n = read(`dist/slack/${f}`).match(/#\w{6}(, #\w{6}){3}/)[0].split(', ');
   check('slack', f, 'selected items vs navigation', n[1], n[0], 'ui');
   check('slack', f, 'presence vs navigation', n[2], n[0], 'ui');
-  check('slack', f, 'notifications vs navigation', n[3], n[0], 'ui');
+  check('slack', f, 'notifications vs navigation', n[3], n[0], 'ui', 'Slack draws white text on the badge, so it must stay dark');
 }
 
 // --- Raycast: text on both backgrounds, named colors as text on the background ---
@@ -352,14 +377,16 @@ for (const f of ls('dist/bear')) {
     check('ia-presenter', p.Name, 'body on light', p.DarkBodyTextColor, p.LightBackgroundColor);
     check('ia-presenter', p.Name + ' Dark', 'body on dark', p.LightBodyTextColor, p.DarkBackgroundColor);
     for (const k of ['Accent2', 'Accent3', 'Accent4', 'Accent5', 'Accent6']) {
-      check('ia-presenter', p.Name, `${k} on light`, p[k], p.LightBackgroundColor, 'ui');
-      check('ia-presenter', p.Name + ' Dark', `${k} on dark`, p[k], p.DarkBackgroundColor, 'ui');
+      const one = 'one accent value for light and dark slides';
+      check('ia-presenter', p.Name, `${k} on light`, p[k], p.LightBackgroundColor, 'ui', one);
+      check('ia-presenter', p.Name + ' Dark', `${k} on dark`, p[k], p.DarkBackgroundColor, 'ui', one);
     }
   }
 }
 
-console.log('\nTinted selections (text keeps its colors, so the tint is capped for AA):\n  ' + info.join('\n  '));
-console.log(`\n${checks} checks, ${issues.length} issues`);
+console.log('\nTinted selections (text keeps its colors; the tints are validated as backgrounds):\n  ' + info.join('\n  '));
+if (limits.length) console.log('\nKnown limits (WCAG passes; APCA cannot, because the tool fixes one side):\n  ' + limits.map(i => `[${i.tool} ${i.mode}] ${i.what}: ${i.fg} on ${i.bg} = ${i.ratio} (${i.limit})`).join('\n  '));
+console.log(`\n${checks} checks, ${issues.length} issues, ${limits.length} known limits`);
 const byTool = {};
 for (const i of issues) (byTool[i.tool] ||= []).push(i);
 for (const [t, list] of Object.entries(byTool)) {

@@ -25,9 +25,10 @@ export function slackStrings(variant, mode) {
   const hoverItem    = formatHex(variant.ui.bgPanel);
   const textColor    = formatHex(variant.ui.textMid);
   const presence     = formatHex(variant.ui.pass);
-  // Slack draws white text on the mention badge. The dark variant's orange
-  // is too light for that, so darken it to L=0.54: white text 5.3:1 and
-  // still 3.5:1 against the dark column
+  // Slack draws white text on the mention badge. The dark variant's error
+  // color is too light for that, so darken it to L=0.54: white text above
+  // 4.5:1 and above 3:1 against the dark column (APCA cannot also reach
+  // Lc 45 there; the audit lists it as a known limit)
   const mentionBadge = mode === 'dark'
     ? formatHex({ ...variant.ui.fail, l: 0.54 })
     : formatHex(variant.ui.fail);

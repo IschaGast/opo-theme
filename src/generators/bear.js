@@ -8,8 +8,7 @@
  * (replaces an existing theme name; custom names don't appear in Bear's UI)
  */
 
-import { formatHex, interpolate } from 'culori';
-import { tintAlpha } from '../palette.js';
+import { formatHex } from 'culori';
 
 export function generateBear(variant, mode) {
   const hex = (color) => formatHex(color);
@@ -19,24 +18,21 @@ export function generateBear(variant, mode) {
   const isDark = mode === 'dark';
 
   // Bear draws text in its own color on top of selection and search
-  // backgrounds, so these are validated tints, precomposited to opaque hex
-  const tint = tintAlpha[mode];
-  const over = (base, color, alpha) => hex(interpolate([base, color])(alpha));
-  const textSelection = over(ui.bg, ui.accent, tint.textSelection);
-  const listSelection = over(ui.bg, ui.accent, tint.listSelection);
-  const searchBg = over(ui.bg, ui.warn, tint.highlight);
+  // backgrounds, so these are the validated solid tints (palette.js)
+  const textSelection = hex(variant.tints.textSelection);
+  const listSelection = hex(variant.tints.listSelection);
+  const searchBg = hex(variant.tints.warnTint);
 
   // Sidebar: always dark chrome for light themes (like Red Graphite),
   // slightly lighter panel for dark themes
   const sidebarBg = isDark ? hex(ui.bgPanel) : '#2e3235';
   const sidebarBgSec = isDark ? hex(ui.bgHover) : '#474747';
-  const sidebarText = isDark ? hex(ui.textMid) : '#d1d1d1';
+  const sidebarText = isDark ? hex(ui.textMid) : '#dcdcdc';
   const sidebarTextSec = isDark ? hex(ui.text) : '#ffffff';
   const sidebarIcon = isDark ? hex(ui.textFaint) : '#9FA09F';
   const sidebarIconSel = isDark ? hex(ui.text) : '#FFFFFF';
 
   // Highlighter colors — accessible tints derived from Opo palette
-  // Using the pass (blue) and fail (orange) semantic pair + purple/teal/amber
   const highlighters = isDark
     ? {
         default: { 'background color': '#3a4a2a', 'text color': '#d3ffa4' },

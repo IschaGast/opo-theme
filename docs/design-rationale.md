@@ -1,142 +1,94 @@
 # Design Rationale
 
-The research and reasoning behind every design decision in Opo.
+The reasoning behind every design decision in Opo 2. The spec, the search and its results are in [research/README.md](../research/README.md).
 
-## Backgrounds: Warm Creme, Not Pure White
+## Goal: Accessible for as Many People as Possible
 
-Opo uses warm off-white backgrounds (OKLCH hue 85°, L=0.94-0.98) instead of pure white (#ffffff).
+Opo 2 starts from requirements, not from colors. Every text color must be readable for people with low vision, every color that carries meaning must stay apart for people with any type of color vision deficiency (CVD), and the theme must pass both WCAG 2 and APCA, the contrast method proposed for WCAG 3. The colors were then found by a search that accepts a palette only when every requirement holds (see research/).
+
+Version 1 derived dark and high contrast from the light palette and met WCAG 2. Under APCA its secondary text in dark reached about Lc 50, and its semantic colors only just stayed apart under CVD. Version 2 defines each variant in full and meets both standards with a margin.
+
+## Contrast: WCAG 2 and APCA, by Tier
+
+| Tier | Colors | Light, dark | High contrast |
+|---|---|---|---|
+| Body | text, keywords, code, error, warning, success, info | APCA Lc 75, WCAG 4.5:1 | APCA Lc 75 (body text Lc 90), WCAG 7:1 |
+| Secondary | textMid, textFaint, comments, borders as text | APCA Lc 60, WCAG 4.5:1 | APCA Lc 75, WCAG 7:1 |
+| Fills | bg-colored text on badges (Lc 60) and on the selection (Lc 75) | WCAG 4.5:1 | WCAG 7:1 |
+| Non-text | fills, borders and focus ring vs background | 3:1 (WCAG 1.4.11), Lc 45 | 3:1, Lc 45 |
+
+**Why these levels:** APCA's readability guidance gives Lc 75 as the minimum for body text and Lc 90 as preferred, Lc 60 for other readable text, and Lc 45 for large text and non-text elements. Code is read like body text, so it gets the body level. APCA weighs polarity and lightness differently from WCAG 2: on a light background it asks for darker colors than WCAG does, on a dark background for lighter ones. Meeting both means satisfying the stricter of the two for every pair.
+
+Every pair is checked on all 10 surfaces: `bg`, `bgPanel`, `bgHover`, and the 7 tints tools draw text on (info, success, warning and error messages, text selection, list selection, neutral). APCA is implemented in `src/apca.js` from the published APCA-W3 constants.
+
+## Color Vision Deficiency
+
+Color pairs are compared by CIEDE2000 under normal vision and simulated deuteranopia, protanopia and tritanopia (Brettel, Viénot and Mollon at full severity, via culori); the smallest distance counts. Each minimum is raised by a margin of 2, for partial CVD, other displays and rounding.
+
+| Pair | Minimum |
+|---|---|
+| Error, warning, success and info, every pair | 9 + 2 |
+| Keyword (body text, bold) and comment (italic) vs type, function and string | 4.5 + 2 |
+| Info, success, warning and error message tints, every pair | 3 + 2 (and 8 under normal vision); tints stay calm, chroma 0.06 or less |
+| The six chromatic terminal colors of each set | 5 + 2 |
+
+**Why four semantic colors:** under protanopia and deuteranopia mostly a blue-yellow axis and lightness remain. At the lightness APCA requires, four colors fit with this margin; a fifth (a purple for keywords or types) could not stay both colored and apart from blue in dark. Keywords are therefore bold body text, which also keeps code calm.
+
+**Why red and green are back:** version 1 used blue and orange (after Okabe and Ito) because red and green collide for most CVD types. That holds for a typical bright red and green. Here the green is cool and the red warm, so they stay apart on the blue-yellow axis that protanopia and deuteranopia keep, and the build checks the actual distance under each simulation (at least 11). Red and green match what people expect for error and success, and every message also has a label.
+
+## Message Tints
+
+Each semantic color has its own tint (`--opo-error-bg` and so on), chosen independently of the text color: a light, clearly colored mint, yellow, blue and rose on light, and deep versions on dark. Version 1 mixed a small amount of each dark text color into the background, which made all message tints look alike. The tints must differ from each other by at least CIEDE2000 8 under normal vision and 7 under CVD, and be visible against the background.
+
+Tints are solid colors. Tools that draw highlights translucently over the editor (VS Code, Zed) get an overlay color with alpha that composites to exactly the checked tint (`src/variants.js`).
+
+## Text Hierarchy
+
+Body text, textMid and textFaint must each differ visibly from the next step (CIEDE2000 6 and 4), and comments must be visibly quieter than body text (8). This keeps a hierarchy even though secondary text must reach Lc 60, which leaves little room on a light background.
+
+## Backgrounds: Warm Paper
+
+Light uses a warm off-white (OKLCH L 0.985, hue 82°), dark a very dark warm brown (L 0.18), and high contrast a near-white (L 0.997) for the largest contrast.
 
 **Why:**
 
-- **CMU reading study** — warm-tinted backgrounds improve reading speed and reduce eye strain compared to pure white ([Buchner & Baumgartner, 2007](https://doi.org/10.1080/00140130701306413))
-- **British Dyslexia Association** — recommends "dark text on a light (not white) background" for dyslexia-friendly design ([BDA Style Guide](https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide))
-- **Established precedent** — Solarized, Kindle, and Apple Books all use warm off-white in the L=96-98% range
-
-The specific hue (85° — warm yellow-cream) was chosen to feel natural and paper-like without introducing noticeable color cast.
+- **Dark text on a light background** reads better than the reverse ([Buchner & Baumgartner, 2007](https://doi.org/10.1080/00140130701306413)); this supports light as the main variant, not the warm tint itself
+- **British Dyslexia Association** recommends "dark text on a light (not white) background" ([BDA Style Guide](https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide))
+- **Precedent**: Solarized, Kindle and Apple Books use warm off-white in the L 96-98% range
+- Warmth itself is a design judgment, not a measured effect. A yellower cream was tried and rejected: it reads as aged paper
 
 ## Color Space: OKLCH
 
-All colors are defined in [OKLCH](https://oklch.com/) (Oklab Lightness-Chroma-Hue), not hex or HSL.
+All colors are defined in [OKLCH](https://oklch.com/). Equal steps in lightness look like equal steps in brightness, unlike HSL ([Ottosson, 2020](https://bottosson.github.io/posts/oklab/)), which makes a search over lightness, chroma and hue meaningful. Every color is evaluated as the 8-bit hex that ships, and stored with enough precision to convert back to that exact hex.
 
-**Why:**
+## What the Limits Look Like
 
-- **Perceptual uniformity** — equal steps in L produce equal perceived brightness changes, unlike HSL where L=50% yellow looks much brighter than L=50% blue ([Bjorn Ottosson, 2020](https://bottosson.github.io/posts/oklab/))
-- **Predictable contrast** — lightness values directly correspond to perceived brightness, making WCAG contrast ratios predictable during design
-- **Clean variant derivation** — dark and high-contrast variants can be derived by remapping lightness values, preserving the perceptual relationships between colors
+- On a light background, Lc 75 needs dark colors (OKLCH L of about 0.41 or less). sRGB has little chroma for blue and amber at that lightness, so the light info color is a deep blue and the warning color an olive amber. A rule keeps the info color at least CIEDE2000 25 from body text, so blue headings and links still read as blue. The tints and badges carry the brighter identity.
+- On a dark background, Lc 75 needs L of about 0.83 or more, so dark semantic colors are light pastels.
+- High contrast needs Lc 90 for body text, which makes body text black.
 
-## Colorblind Safety: Blue/Orange, Not Red/Green
+## Syntax Highlighting
 
-Opo uses blue and orange as its primary semantic pair (pass/fail, success/error) instead of the traditional red and green.
+| Token | Color | Style |
+|---|---|---|
+| Keyword | Body text | bold |
+| Type | Warning (amber) | |
+| Comment | Comment gray | italic |
+| Function | Info (blue) | |
+| String | Success (green) | |
 
-**Why:**
+Bold and italic are a second, non-color signal (WCAG 1.4.1): bold for keywords gives language constructs weight, italic for comments signals "not code". Underlining functions was rejected: functions are frequent and underlines collide with descenders and look like links.
 
-- **Okabe & Ito (2008)** — the [Color Universal Design](https://jfly.uni-koeln.de/color/) guidelines identify blue and orange as the most universally distinguishable color pair across all types of color vision deficiency (CVD)
-- **Wong, B. (2011)** — ["Color blindness"](https://doi.org/10.1038/nmeth.1618) in Nature Methods 8(6) confirms blue-orange as the safest semantic pair
-- **8% of men** have some form of CVD, predominantly affecting red-green discrimination — the exact pair most themes rely on
+## Terminal Colors
 
-### ANSI Terminal Color Remapping
+Red, green, yellow and blue are the error, success, warning and info colors (in dark and high contrast the terminal green is chosen separately, so cyan fits between green and blue). Magenta, cyan and the bright set were searched with the same rules: each is body text in a terminal, so APCA Lc 75 and the WCAG target on the background and on the selection tint, and the six chromatic colors of each set apart under CVD.
 
-Traditional ANSI terminal colors (red, green, yellow, magenta) are remapped to colorblind-safe equivalents:
+On light and high contrast, bright colors are darker (bolder): lighter colors would lose contrast on a light background. On dark, bright colors are lighter. White and bright white on light, and black on dark, are surfaces by convention (reverse video, status bars) and are checked with the opposite text colors drawn on them.
 
-| ANSI Slot | Traditional | Opo        | Rationale                           |
-|-----------|-------------|------------|-------------------------------------|
-| 1 (red)   | Red         | Orange     | Universally distinct from blue      |
-| 2 (green) | Green       | Teal       | Distinguishable from orange for all CVD types |
-| 3 (yellow)| Yellow      | Amber      | Darker than orange, so the two stay apart under deuteranopia |
-| 5 (magenta)| Magenta    | Raspberry  | Purple collapses into blue under deuteranopia |
-| 6 (cyan)  | Cyan        | Blue-teal  | Distinct from teal and blue         |
+## Validation
 
-White and bright white on light, and black on dark, are surfaces by convention: programs draw them as backgrounds for reverse video and status bars. They stay close to the background (white is `bgHover` on light and high contrast, black is `bgHover` on dark) and are checked with the opposite text colors on them instead of against the background, at the same target as all other text.
-
-## Syntax Highlighting: Lightness Staircase
-
-Opo's 5 syntax token colors are placed at unique OKLCH lightness levels with widened gaps for CVD safety:
-
-| Token    | L     | Hex       | Color  | Style  |
-|----------|-------|-----------|--------|--------|
-| Keyword  | 0.33  | `#002c85` | Blue   | bold   |
-| Type     | 0.40  | `#75254e` | Plum   |        |
-| Comment  | 0.47  | `#5e5a55` | Gray   | italic |
-| Function | 0.50  | `#007570` | Teal   |        |
-| String   | 0.53  | `#a75000` | Orange |        |
-
-Lightness gaps: 0.07, 0.07, 0.03, 0.03.
-
-**Why:**
-
-- **CVD users can distinguish tokens by brightness alone** — even if two colors look identical due to a color vision deficiency, they remain distinguishable because they have different lightness
-- **Every syntax pair is checked at build time** under simulated deuteranopia, protanopia, and tritanopia using [culori](https://culorijs.org/) CVD simulation (Brettel-Vienot-Mollon model at severity 1.0): CIEDE2000 of at least 8 for pairs that differ only in color (type, function, string), and at least 4.5 for pairs where bold (keyword) or italic (comment) also differs, per WCAG 1.4.1
-- **Type and function hues are tuned for this** — type is plum (h352) rather than purple, because purple collapses into blue under deuteranopia, especially in the high contrast variant; h352 also keeps plum apart from navy under protanopia in high contrast
-- **Hue selection** uses maximally spread axes from the Okabe-Ito palette to maximize chromatic distance even for partial CVD
-
-### Font Style Differentiators (WCAG 1.4.1)
-
-Keywords use **bold** and comments use **italic** as non-color differentiators.
-
-**Why:** WCAG 1.4.1 (Use of Color) states that color must not be the only visual means of conveying information. Bold and italic provide a second, non-chromatic signal — useful for CVD users and in low-contrast viewing conditions.
-
-These font styles were chosen deliberately:
-
-- **Bold for keywords** — natural visual weight for language constructs (`if`, `return`, `const`), widely used in themes, does not interfere with readability
-- **Italic for comments** — conventional, immediately signals "not code", low visual noise
-- **No underline for functions** — considered and rejected; functions are too frequent in code, and underline interferes with descenders (g, j, p, q, y) and creates false link affordance, harming readability for all users
-
-## Contrast Validation
-
-Every foreground/background pairing is validated at build time:
-
-| Variant        | Target        | Standard   |
-|----------------|---------------|------------|
-| Light          | 4.5:1         | WCAG AA    |
-| Dark           | 4.5:1         | WCAG AA    |
-| High Contrast  | 7.0:1         | WCAG AAA   |
-
-The build fails if any pairing is below its target. This is enforced for:
-- 8 UI text colors and 5 syntax colors against 9 backgrounds (117 pairings): bg, panel, hover, and six tints that tools draw text on — list selection, editor selection, pass/fail/warn highlights (find matches, diff and merge lines) and a neutral tint
-- 3 inverted fills (accent, warn, fail) with bg-colored text, which must also stand out at 3:1 against the background (WCAG 1.4.11): used for selection where a tool can set the selected text color, and for search highlights
-- **Total: 120 contrast checks per variant, 360 total**
-- **CVD distance** for 12 UI and syntax color pairs per variant
-- **ANSI colors** against the terminal background and the terminal selection tint, plus CVD distance between the six chromatic colors
-
-Tint strengths live in `tintAlpha` in `src/palette.js`, per variant. Each is at or below the highest alpha at which every text color keeps its target, rounded to 8 bits as it ends up in `#rrggbbaa`. Tools that cannot set a separate selection text color (VS Code light/dark, Zed, Windows Terminal) use these tints; the light variant is the tightest, because the orange string color has the least headroom.
-
-Additionally, the following are checked outside the build pipeline:
-- **UI element contrast** — button/badge foregrounds adapt automatically to their background (dark text on light accent, white text on dark accent) using WCAG contrast comparison
-- **Generated files** — an audit of the files in `dist/` checks the actual foreground/background pairs each tool uses, and that no accessibility-relevant key is left to the tool's default (defaults such as Zed's yellow for modified files or VS Code's faded unused code fall below AA on Opo backgrounds)
-
-## Dark Variant: Lightness Remapping
-
-The dark variant is derived from the light palette by remapping OKLCH lightness, not by picking new colors.
-
-**Why:**
-
-- **Consistency** — the same hues and relative chroma ensure both variants feel like the same theme
-- **CVD safety preserved** — the lightness staircase is maintained in the dark range (L=0.74-0.85) using a widened 0.70x multiplier, preserving brightness-based token discrimination
-- **Non-linear curve** — backgrounds map to L=0.18-0.24 (dark but not true black, reducing halation and eye strain on OLED screens)
-- **Adaptive UI foregrounds** — buttons, badges, and status bar text automatically select dark or white foreground based on which has better WCAG contrast against the background color
-
-## High Contrast Variant: WCAG AAA
-
-The high-contrast variant pushes all lightness deltas by 25% and chroma by 15%.
-
-**Why:**
-
-- **WCAG AAA (7:1)** is the enhanced contrast standard, required by some accessibility policies and preferred by users with low vision
-- The same derivation approach (lightness remapping + chroma boost) preserves color relationships while increasing readability
-
-## ANSI Bright Colors: Variant-Aware Derivation
-
-Traditional ANSI bright colors (8-15) are high-lightness variants designed for dark backgrounds. On a light background terminal, applications may still emit bright ANSI codes, causing unreadable text.
-
-Opo derives the bright set differently per variant:
-
-| Variant | Bright strategy | Result |
-|---------|----------------|--------|
-| Light | Darken normal colors (L-0.08, chroma +15%) | "Bright" means bolder/more vivid, all pass AA |
-| Dark | Lighten bright source (L+0.12) | Standard bright-on-dark, all pass AA |
-| HC | Darken normal colors further (L*0.75-0.10, chroma +20%) | All pass AAA |
-
-This ensures bright terminal output is readable regardless of which variant is active.
+- **Build** (`npm run build`, `src/validate.js`): 286 checks per variant, 858 in total: 140 contrast pairs (WCAG and APCA), 18 CVD pairs, 66 design checks (including the focus ring) and 62 terminal checks. The build writes no files if any check fails.
+- **Audit** (`npm run audit`): reads the generated files back and checks the 3705 color pairs each tool actually draws, with WCAG and APCA, including tints composited the way the tool draws them. Where a tool fixes one side of a pair (Slack's white badge text, iA Presenter's single accent value for light and dark slides) APCA cannot be met together with WCAG; WCAG still passes there, and the audit lists these as known limits.
 
 ## Recommended Fonts
 
@@ -155,6 +107,8 @@ Opo defines colors only — font choice is left to the application. These fonts 
 
 ## References
 
+- Somers, A. (Myndex). [APCA: Accessible Perceptual Contrast Algorithm](https://github.com/Myndex/apca-w3), and its [readability criterion](https://readtech.org/ARC/).
+- Brettel, H., Viénot, F. & Mollon, J. (1997). Computerized simulation of color appearance for dichromats. JOSA A 14(10).
 - Okabe, M. & Ito, K. (2008). [Color Universal Design (CUD)](https://jfly.uni-koeln.de/color/). University of Tokyo.
 - Wong, B. (2011). [Color blindness](https://doi.org/10.1038/nmeth.1618). Nature Methods 8(6), 441.
 - Ottosson, B. (2020). [A perceptual color space for image processing](https://bottosson.github.io/posts/oklab/). OKLCH/Oklab.
@@ -164,3 +118,4 @@ Opo defines colors only — font choice is left to the application. These fonts 
 - British Dyslexia Association. [Dyslexia Friendly Style Guide](https://www.bdadyslexia.org.uk/advice/employers/creating-a-dyslexia-friendly-workplace/dyslexia-friendly-style-guide).
 - W3C. [WCAG 2.1 — 1.4.3 Contrast (Minimum)](https://www.w3.org/WAI/WCAG21/Understanding/contrast-minimum.html).
 - W3C. [WCAG 2.1 — 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG21/Understanding/use-of-color.html).
+- W3C. [WCAG 2.1 — 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html).

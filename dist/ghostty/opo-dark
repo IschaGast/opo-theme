@@ -1,25 +1,25 @@
 # Opo Dark — Colorblind-safe accessible theme
 # https://github.com/IschaGast/opo-theme
 
-background = #161410
-foreground = #d1d7df
-cursor-color = #79afff
-cursor-text = #161410
-selection-background = #79afff
-selection-foreground = #161410
-palette = 0=#1c1a14
-palette = 1=#e08440
-palette = 2=#33a397
-palette = 3=#dca331
-palette = 4=#498beb
-palette = 5=#cd718f
-palette = 6=#74acff
-palette = 7=#ffffff
-palette = 8=#96a0ab
-palette = 9=#ffaf7a
-palette = 10=#5fc9bc
-palette = 11=#ffcb70
-palette = 12=#7fb3ff
-palette = 13=#f696b4
-palette = 14=#b5d3ff
-palette = 15=#ffffff
+background = #130e0a
+foreground = #f0e7cf
+cursor-color = #abd5ff
+cursor-text = #130e0a
+selection-background = #abd5ff
+selection-foreground = #130e0a
+palette = 0=#1f1a15
+palette = 1=#ffc4aa
+palette = 2=#d0f0e4
+palette = 3=#f9cb00
+palette = 4=#abd5ff
+palette = 5=#e3c6d8
+palette = 6=#b2f8ff
+palette = 7=#d4d1ca
+palette = 8=#bebdbb
+palette = 9=#ffdfce
+palette = 10=#d6fff3
+palette = 11=#ffdd6b
+palette = 12=#b9d7ff
+palette = 13=#ffbdd3
+palette = 14=#acfbfa
+palette = 15=#f0e7cf

@@ -1,33 +1,33 @@
 # Opo Dark — Colorblind-safe accessible theme
 
 [colors.primary]
-background = "#161410"
-foreground = "#d1d7df"
+background = "#130e0a"
+foreground = "#f0e7cf"
 
 [colors.cursor]
-text = "#161410"
-cursor = "#79afff"
+text = "#130e0a"
+cursor = "#abd5ff"
 
 [colors.selection]
-text = "#161410"
-background = "#79afff"
+text = "#130e0a"
+background = "#abd5ff"
 
 [colors.normal]
-black   = "#1c1a14"
-red   = "#e08440"
-green   = "#33a397"
-yellow   = "#dca331"
-blue   = "#498beb"
-magenta   = "#cd718f"
-cyan   = "#74acff"
-white   = "#ffffff"
+black   = "#1f1a15"
+red   = "#ffc4aa"
+green   = "#d0f0e4"
+yellow   = "#f9cb00"
+blue   = "#abd5ff"
+magenta   = "#e3c6d8"
+cyan   = "#b2f8ff"
+white   = "#d4d1ca"
 
 [colors.bright]
-black   = "#96a0ab"
-red   = "#ffaf7a"
-green   = "#5fc9bc"
-yellow   = "#ffcb70"
-blue   = "#7fb3ff"
-magenta   = "#f696b4"
-cyan   = "#b5d3ff"
-white   = "#ffffff"
+black   = "#bebdbb"
+red   = "#ffdfce"
+green   = "#d6fff3"
+yellow   = "#ffdd6b"
+blue   = "#b9d7ff"
+magenta   = "#ffbdd3"
+cyan   = "#acfbfa"
+white   = "#f0e7cf"

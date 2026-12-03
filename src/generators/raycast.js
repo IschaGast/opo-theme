@@ -9,11 +9,10 @@
  *   red, orange, yellow, green, blue, purple, magenta
  *
  * Raycast draws the selection with its own transparency, so it takes the
- * solid accent (as GitHub Light does). The seven named colors follow the
- * colorblind-safe ANSI mapping (red is orange, green is teal), so every one
- * of them is a color that is validated as text on the background. Opo has
- * no separate orange or purple: orange is the bright red slot and purple
- * the cyan slot (accent blue).
+ * solid accent (as GitHub Light does). The seven named colors are ANSI
+ * slots, so every one of them is validated as text on the background. Opo
+ * has no separate orange or purple: orange is the bright red slot and
+ * purple the magenta slot.
  *
  * Open the link to add the theme (custom themes need Raycast Pro), then set
  * it under Settings > General > Appearance. Opo Light and Opo High Contrast
@@ -45,8 +44,8 @@ export function generateRaycastTheme(variant, ansi, mode) {
       yellow: slot(3),
       green: slot(2),
       blue: slot(4),
-      purple: slot(6),
-      magenta: slot(5),
+      purple: slot(5),
+      magenta: slot(13),
     },
   };
 }

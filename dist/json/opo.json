@@ -1,179 +1,173 @@
 {
   "light": {
     "hues": {
-      "blue": "#005ccc",
-      "navy": "#002c85",
-      "orange": "#a75000",
-      "amber": "#583500",
-      "teal": "#007570",
-      "plum": "#75254e"
+      "blue": "#00507f",
+      "green": "#003831",
+      "amber": "#534400",
+      "red": "#770800"
     },
     "ui": {
-      "bg": "#fbf8f2",
-      "bgPanel": "#f5f2eb",
-      "bgHover": "#eeeae2",
-      "text": "#24292f",
-      "textMid": "#57606a",
-      "textFaint": "#5c646d",
-      "accent": "#005ccc",
-      "pass": "#002c85",
-      "fail": "#a75000",
-      "warn": "#583500",
-      "neutral": "#57606a"
+      "bg": "#fffbf3",
+      "bgPanel": "#f8f5ec",
+      "bgHover": "#f0ece4",
+      "text": "#191715",
+      "textMid": "#5d5043",
+      "textFaint": "#6c655d",
+      "accent": "#00507f",
+      "pass": "#003831",
+      "fail": "#770800",
+      "warn": "#534400",
+      "neutral": "#5d5043"
     },
     "roles": {
-      "error": "#a75000",
-      "warning": "#583500",
-      "success": "#002c85",
-      "info": "#005ccc"
+      "error": "#770800",
+      "warning": "#534400",
+      "success": "#003831",
+      "info": "#00507f"
     },
     "syntax": {
-      "keyword": "#002c85",
-      "type": "#75254e",
-      "comment": "#5e5a55",
-      "function": "#007570",
-      "string": "#a75000"
+      "keyword": "#191715",
+      "type": "#534400",
+      "comment": "#615c57",
+      "function": "#00507f",
+      "string": "#003831"
     },
     "severity": {
-      "critical": "#a75000",
-      "major": "#583500",
-      "minor": "#005ccc"
+      "critical": "#770800",
+      "major": "#534400",
+      "minor": "#00507f"
     },
     "ansi": [
-      "#24292f",
-      "#a75000",
-      "#00756b",
-      "#6d3a00",
-      "#002c85",
-      "#782445",
-      "#005ccc",
-      "#eeeae2",
-      "#11161d",
-      "#844000",
-      "#005a52",
-      "#442e00",
-      "#001f4d",
-      "#610030",
-      "#00489f",
-      "#d4d0c6"
+      "#191715",
+      "#770800",
+      "#003634",
+      "#534400",
+      "#00507f",
+      "#6e006a",
+      "#284a4f",
+      "#f0ece4",
+      "#6c655d",
+      "#391400",
+      "#002821",
+      "#403510",
+      "#003064",
+      "#5b233c",
+      "#004748",
+      "#f8f5ec"
     ]
   },
   "dark": {
     "hues": {
-      "blue": "#79afff",
-      "navy": "#bad6ff",
-      "orange": "#ea8d4a",
-      "amber": "#f0c680",
-      "teal": "#55c2bc",
-      "plum": "#ffa4cc"
+      "blue": "#abd5ff",
+      "green": "#85fee8",
+      "amber": "#f9cb00",
+      "red": "#ffc4aa"
     },
     "ui": {
-      "bg": "#161410",
-      "bgPanel": "#191612",
-      "bgHover": "#1c1a14",
-      "text": "#d1d7df",
-      "textMid": "#99a3ae",
-      "textFaint": "#979fa9",
-      "accent": "#79afff",
-      "pass": "#bad6ff",
-      "fail": "#ea8d4a",
-      "warn": "#f0c680",
-      "neutral": "#99a3ae"
+      "bg": "#130e0a",
+      "bgPanel": "#19140f",
+      "bgHover": "#1f1a15",
+      "text": "#f0e7cf",
+      "textMid": "#d4d1ca",
+      "textFaint": "#bebdbb",
+      "accent": "#abd5ff",
+      "pass": "#85fee8",
+      "fail": "#ffc4aa",
+      "warn": "#f9cb00",
+      "neutral": "#d4d1ca"
     },
     "roles": {
-      "error": "#ea8d4a",
-      "warning": "#f0c680",
-      "success": "#bad6ff",
-      "info": "#79afff"
+      "error": "#ffc4aa",
+      "warning": "#f9cb00",
+      "success": "#85fee8",
+      "info": "#abd5ff"
     },
     "syntax": {
-      "keyword": "#bad6ff",
-      "type": "#ffa4cc",
-      "comment": "#b8b4ae",
-      "function": "#55c2bc",
-      "string": "#ea8d4a"
+      "keyword": "#f0e7cf",
+      "type": "#f9cb00",
+      "comment": "#cfccc5",
+      "function": "#abd5ff",
+      "string": "#85fee8"
     },
     "severity": {
-      "critical": "#ea8d4a",
-      "major": "#f0c680",
-      "minor": "#79afff"
+      "critical": "#ffc4aa",
+      "major": "#f9cb00",
+      "minor": "#abd5ff"
     },
     "ansi": [
-      "#1c1a14",
-      "#e08440",
-      "#33a397",
-      "#dca331",
-      "#498beb",
-      "#cd718f",
-      "#74acff",
-      "#ffffff",
-      "#96a0ab",
-      "#ffaf7a",
-      "#5fc9bc",
-      "#ffcb70",
-      "#7fb3ff",
-      "#f696b4",
-      "#b5d3ff",
-      "#ffffff"
+      "#1f1a15",
+      "#ffc4aa",
+      "#d0f0e4",
+      "#f9cb00",
+      "#abd5ff",
+      "#e3c6d8",
+      "#b2f8ff",
+      "#d4d1ca",
+      "#bebdbb",
+      "#ffdfce",
+      "#d6fff3",
+      "#ffdd6b",
+      "#b9d7ff",
+      "#ffbdd3",
+      "#acfbfa",
+      "#f0e7cf"
     ]
   },
   "hc": {
     "hues": {
-      "blue": "#003c88",
-      "navy": "#001e4b",
-      "orange": "#6f3500",
-      "amber": "#352300",
-      "teal": "#004c49",
-      "plum": "#570034"
+      "blue": "#004e85",
+      "green": "#003730",
+      "amber": "#4e4400",
+      "red": "#8c0000"
     },
     "ui": {
-      "bg": "#fdfaf3",
-      "bgPanel": "#f9f5ed",
-      "bgHover": "#f4efe5",
-      "text": "#13191f",
-      "textMid": "#353f4a",
-      "textFaint": "#3a424b",
-      "accent": "#003c88",
-      "pass": "#001e4b",
-      "fail": "#6f3500",
-      "warn": "#352300",
-      "neutral": "#353f4a"
+      "bg": "#fffefd",
+      "bgPanel": "#f9f7f5",
+      "bgHover": "#f1efec",
+      "text": "#000000",
+      "textMid": "#170c00",
+      "textFaint": "#3c342a",
+      "accent": "#004e85",
+      "pass": "#003730",
+      "fail": "#8c0000",
+      "warn": "#4e4400",
+      "neutral": "#170c00"
     },
     "roles": {
-      "error": "#6f3500",
-      "warning": "#352300",
-      "success": "#001e4b",
-      "info": "#003c88"
+      "error": "#8c0000",
+      "warning": "#4e4400",
+      "success": "#003730",
+      "info": "#004e85"
     },
     "syntax": {
-      "keyword": "#001e4b",
-      "type": "#570034",
-      "comment": "#3e3b35",
-      "function": "#004c49",
-      "string": "#6f3500"
+      "keyword": "#000000",
+      "type": "#4e4400",
+      "comment": "#3e311f",
+      "function": "#004e85",
+      "string": "#003730"
     },
     "severity": {
-      "critical": "#6f3500",
-      "major": "#352300",
-      "minor": "#003c88"
+      "critical": "#8c0000",
+      "major": "#4e4400",
+      "minor": "#004e85"
     },
     "ansi": [
-      "#13191f",
-      "#6f3500",
-      "#004c46",
-      "#3e2a00",
-      "#001e4b",
-      "#59002b",
-      "#003c88",
-      "#f4efe5",
-      "#020409",
-      "#492100",
-      "#002f2b",
-      "#201300",
-      "#000921",
-      "#300014",
-      "#002558",
-      "#e0dbd2"
+      "#000000",
+      "#8c0000",
+      "#062f2c",
+      "#4e4400",
+      "#004e85",
+      "#742e55",
+      "#004346",
+      "#f1efec",
+      "#3c342a",
+      "#6f0014",
+      "#002820",
+      "#493200",
+      "#004683",
+      "#59003b",
+      "#003d3b",
+      "#f9f7f5"
     ]
   }
 }

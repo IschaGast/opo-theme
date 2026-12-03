@@ -5,17 +5,17 @@
   "name": "Opo Dark",
   "appearance": "dark",
   "colors": {
-    "background": "#161410",
-    "backgroundSecondary": "#191612",
-    "text": "#d1d7df",
-    "selection": "#79afff",
-    "loader": "#79afff",
-    "red": "#e08440",
-    "orange": "#ffaf7a",
-    "yellow": "#dca331",
-    "green": "#33a397",
-    "blue": "#498beb",
-    "purple": "#74acff",
-    "magenta": "#cd718f"
+    "background": "#130e0a",
+    "backgroundSecondary": "#19140f",
+    "text": "#f0e7cf",
+    "selection": "#abd5ff",
+    "loader": "#abd5ff",
+    "red": "#ffc4aa",
+    "orange": "#ffdfce",
+    "yellow": "#f9cb00",
+    "green": "#d0f0e4",
+    "blue": "#abd5ff",
+    "purple": "#e3c6d8",
+    "magenta": "#ffbdd3"
   }
 }

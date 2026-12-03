@@ -11,149 +11,149 @@
 
 :root {
   /* Hues (primitive palette) */
-  --opo-blue: #005ccc;
-  --opo-navy: #002c85;
-  --opo-orange: #a75000;
-  --opo-amber: #583500;
-  --opo-teal: #007570;
-  --opo-plum: #75254e;
+  --opo-blue: #00507f;
+  --opo-green: #003831;
+  --opo-amber: #534400;
+  --opo-red: #770800;
 
   /* Surfaces, text and semantic base colors */
-  --opo-bg: #fbf8f2;
-  --opo-bg-panel: #f5f2eb;
-  --opo-bg-hover: #eeeae2;
-  --opo-text: #24292f;
-  --opo-text-mid: #57606a;
-  --opo-text-faint: #5c646d;
-  --opo-accent: #005ccc;
-  --opo-pass: #002c85;
-  --opo-fail: #a75000;
-  --opo-warn: #583500;
-  --opo-neutral: #57606a;
+  --opo-bg: #fffbf3;
+  --opo-bg-panel: #f8f5ec;
+  --opo-bg-hover: #f0ece4;
+  --opo-text: #191715;
+  --opo-text-mid: #5d5043;
+  --opo-text-faint: #6c655d;
+  --opo-accent: #00507f;
+  --opo-pass: #003831;
+  --opo-fail: #770800;
+  --opo-warn: #534400;
+  --opo-neutral: #5d5043;
 
   /* Syntax */
-  --opo-syntax-keyword: #002c85;
-  --opo-syntax-type: #75254e;
-  --opo-syntax-comment: #5e5a55;
-  --opo-syntax-function: #007570;
-  --opo-syntax-string: #a75000;
+  --opo-syntax-keyword: #191715;
+  --opo-syntax-type: #534400;
+  --opo-syntax-comment: #615c57;
+  --opo-syntax-function: #00507f;
+  --opo-syntax-string: #003831;
 
   /* Roles: error, warning, success and info, each with a tint */
-  --opo-error: #a75000;
-  --opo-error-bg: #f4ebde;
-  --opo-warning: #583500;
-  --opo-warning-bg: #eee9dd;
-  --opo-success: #002c85;
-  --opo-success-bg: #e6e8ea;
-  --opo-info: #005ccc;
-  --opo-info-bg: #e4eaef;
-  --opo-neutral-bg: #f1efea;
-  --opo-text-on-fill: #fbf8f2;
+  --opo-error: #770800;
+  --opo-error-bg: #ffe3dd;
+  --opo-warning: #534400;
+  --opo-warning-bg: #fff5d6;
+  --opo-success: #003831;
+  --opo-success-bg: #eafdf8;
+  --opo-info: #00507f;
+  --opo-info-bg: #d4ecff;
+  --opo-neutral-bg: #ffecda;
+  --opo-text-on-fill: #fffbf3;
 
   /* Interface */
-  --opo-border: #57606a;
-  --opo-border-muted: color-mix(in srgb, #57606a 35%, transparent);
-  --opo-focus: #005ccc;
-  --opo-link: #005ccc;
-  --opo-code-bg: #f5f2eb;
+  --opo-border: #5d5043;
+  --opo-border-muted: color-mix(in srgb, #5d5043 35%, transparent);
+  --opo-focus: #191715;
+  --opo-focus-inner: #fffbf3;
+  --opo-focus-band: #dbf0ff;
+  --opo-link: #00507f;
+  --opo-code-bg: #f8f5ec;
   --opo-shadow: color-mix(in srgb, #000 12%, transparent);
   --opo-shadow-strong: color-mix(in srgb, #000 18%, transparent);
   --opo-backdrop: color-mix(in srgb, #000 40%, transparent);
 
   /* Selection: solid with bg-colored text, or a tint where text keeps its color */
-  --opo-selection: #005ccc;
-  --opo-selection-text: #fbf8f2;
-  --opo-accent-selection: #e4eaef;
-  --opo-accent-bg: #e7e9e9;
-  --opo-accent-border: #005ccc;
+  --opo-selection: #00507f;
+  --opo-selection-text: #fffbf3;
+  --opo-accent-selection: #d4ecff;
+  --opo-accent-bg: #d8eeff;
+  --opo-accent-border: #00507f;
 
-  /* Severity scale for issues and findings (critical and major differ mostly in lightness: add a label or icon) */
-  --opo-severity-critical: #a75000;
-  --opo-severity-critical-bg: #f4ebde;
-  --opo-severity-major: #583500;
-  --opo-severity-major-bg: #eee9dd;
-  --opo-severity-minor: #005ccc;
-  --opo-severity-minor-bg: #e4eaef;
+  /* Severity scale for issues and findings (pair each with a label or icon) */
+  --opo-severity-critical: #770800;
+  --opo-severity-critical-bg: #ffe3dd;
+  --opo-severity-major: #534400;
+  --opo-severity-major-bg: #fff5d6;
+  --opo-severity-minor: #00507f;
+  --opo-severity-minor-bg: #d4ecff;
 
   /* Earlier names, kept so existing code keeps working (prefer the roles above) */
-  --opo-pass-bg: #e6e8ea;
-  --opo-fail-bg: #f4ebde;
-  --opo-warn-bg: #eee9dd;
-  --opo-border-light: color-mix(in srgb, #57606a 35%, transparent);
+  --opo-pass-bg: #eafdf8;
+  --opo-fail-bg: #ffe3dd;
+  --opo-warn-bg: #fff5d6;
+  --opo-border-light: color-mix(in srgb, #5d5043 35%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     /* Hues (primitive palette) */
-    --opo-blue: #79afff;
-    --opo-navy: #bad6ff;
-    --opo-orange: #ea8d4a;
-    --opo-amber: #f0c680;
-    --opo-teal: #55c2bc;
-    --opo-plum: #ffa4cc;
+    --opo-blue: #abd5ff;
+    --opo-green: #85fee8;
+    --opo-amber: #f9cb00;
+    --opo-red: #ffc4aa;
 
     /* Surfaces, text and semantic base colors */
-    --opo-bg: #161410;
-    --opo-bg-panel: #191612;
-    --opo-bg-hover: #1c1a14;
-    --opo-text: #d1d7df;
-    --opo-text-mid: #99a3ae;
-    --opo-text-faint: #979fa9;
-    --opo-accent: #79afff;
-    --opo-pass: #bad6ff;
-    --opo-fail: #ea8d4a;
-    --opo-warn: #f0c680;
-    --opo-neutral: #99a3ae;
+    --opo-bg: #130e0a;
+    --opo-bg-panel: #19140f;
+    --opo-bg-hover: #1f1a15;
+    --opo-text: #f0e7cf;
+    --opo-text-mid: #d4d1ca;
+    --opo-text-faint: #bebdbb;
+    --opo-accent: #abd5ff;
+    --opo-pass: #85fee8;
+    --opo-fail: #ffc4aa;
+    --opo-warn: #f9cb00;
+    --opo-neutral: #d4d1ca;
 
     /* Syntax */
-    --opo-syntax-keyword: #bad6ff;
-    --opo-syntax-type: #ffa4cc;
-    --opo-syntax-comment: #b8b4ae;
-    --opo-syntax-function: #55c2bc;
-    --opo-syntax-string: #ea8d4a;
+    --opo-syntax-keyword: #f0e7cf;
+    --opo-syntax-type: #f9cb00;
+    --opo-syntax-comment: #cfccc5;
+    --opo-syntax-function: #abd5ff;
+    --opo-syntax-string: #85fee8;
 
     /* Roles: error, warning, success and info, each with a tint */
-    --opo-error: #ea8d4a;
-    --opo-error-bg: #382719;
-    --opo-warning: #f0c680;
-    --opo-warning-bg: #393122;
-    --opo-success: #bad6ff;
-    --opo-success-bg: #303337;
-    --opo-info: #79afff;
-    --opo-info-bg: #2a3340;
-    --opo-neutral-bg: #303130;
-    --opo-text-on-fill: #161410;
+    --opo-error: #ffc4aa;
+    --opo-error-bg: #290800;
+    --opo-warning: #f9cb00;
+    --opo-warning-bg: #2d2100;
+    --opo-success: #85fee8;
+    --opo-success-bg: #002721;
+    --opo-info: #abd5ff;
+    --opo-info-bg: #021626;
+    --opo-neutral-bg: #201c13;
+    --opo-text-on-fill: #130e0a;
 
     /* Interface */
-    --opo-border: #99a3ae;
-    --opo-border-muted: color-mix(in srgb, #99a3ae 35%, transparent);
-    --opo-focus: #79afff;
-    --opo-link: #79afff;
-    --opo-code-bg: #191612;
+    --opo-border: #d4d1ca;
+    --opo-border-muted: color-mix(in srgb, #d4d1ca 35%, transparent);
+    --opo-focus: #f0e7cf;
+    --opo-focus-inner: #130e0a;
+    --opo-focus-band: #0074a4;
+    --opo-link: #abd5ff;
+    --opo-code-bg: #19140f;
     --opo-shadow: color-mix(in srgb, #000 40%, transparent);
     --opo-shadow-strong: color-mix(in srgb, #000 60%, transparent);
     --opo-backdrop: color-mix(in srgb, #000 60%, transparent);
 
     /* Selection: solid with bg-colored text, or a tint where text keeps its color */
-    --opo-selection: #79afff;
-    --opo-selection-text: #161410;
-    --opo-accent-selection: #2a3340;
-    --opo-accent-bg: #2c3541;
-    --opo-accent-border: #79afff;
+    --opo-selection: #abd5ff;
+    --opo-selection-text: #130e0a;
+    --opo-accent-selection: #001729;
+    --opo-accent-bg: #001b2e;
+    --opo-accent-border: #abd5ff;
 
-    /* Severity scale for issues and findings (critical and major differ mostly in lightness: add a label or icon) */
-    --opo-severity-critical: #ea8d4a;
-    --opo-severity-critical-bg: #382719;
-    --opo-severity-major: #f0c680;
-    --opo-severity-major-bg: #393122;
-    --opo-severity-minor: #79afff;
-    --opo-severity-minor-bg: #2a3340;
+    /* Severity scale for issues and findings (pair each with a label or icon) */
+    --opo-severity-critical: #ffc4aa;
+    --opo-severity-critical-bg: #290800;
+    --opo-severity-major: #f9cb00;
+    --opo-severity-major-bg: #2d2100;
+    --opo-severity-minor: #abd5ff;
+    --opo-severity-minor-bg: #021626;
 
     /* Earlier names, kept so existing code keeps working (prefer the roles above) */
-    --opo-pass-bg: #303337;
-    --opo-fail-bg: #382719;
-    --opo-warn-bg: #393122;
-    --opo-border-light: color-mix(in srgb, #99a3ae 35%, transparent);
+    --opo-pass-bg: #002721;
+    --opo-fail-bg: #290800;
+    --opo-warn-bg: #2d2100;
+    --opo-border-light: color-mix(in srgb, #d4d1ca 35%, transparent);
   }
 }
 
@@ -185,7 +185,16 @@
   p { margin: 0; }
   a { color: var(--opo-link); text-underline-offset: 0.15em; }
   a:focus-visible, button:focus-visible, select:focus-visible {
-    outline: 3px solid var(--opo-focus); outline-offset: 2px; border-radius: 4px;
+    outline: 3px solid var(--opo-focus); outline-offset: 6px;
+    box-shadow: 0 0 0 3px var(--opo-focus-inner), 0 0 0 6px var(--opo-focus-band);
+  }
+  /* Links in running text: a thinner band and outline (2px, still WCAG 2.4.13)
+     leave room for air inside the ring, within the same outer size, so it does
+     not cover the lines or words next to it. Inline padding does not move the
+     line; the negative margin keeps the words beside it in place. */
+  p a:focus-visible, li a:focus-visible {
+    padding: 5px 2px; margin-inline: -2px;
+    outline-width: 2px; outline-offset: 2px; box-shadow: 0 0 0 2px var(--opo-focus-band);
   }
   .mono { font-family: var(--mono); }
   .muted { color: var(--opo-text-mid); }
@@ -206,7 +215,7 @@
   .hero .meaning { color: var(--opo-text-mid); margin-top: 12px; max-width: 60ch; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .button {
-    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px;
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 6px;
     font-weight: 700; text-decoration: none; border: 1px solid var(--opo-accent);
   }
   .button.primary { background: var(--opo-accent); color: var(--opo-text-on-fill); }
@@ -216,7 +225,12 @@
   .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; margin-top: 40px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
   .field > span { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--opo-text-mid); }
-  .segmented { display: inline-flex; border: 1px solid var(--opo-text-faint); border-radius: 8px; overflow: hidden; }
+  /* No overflow: hidden, which would clip the focus ring; the end buttons are
+     rounded instead, at the inner radius (6px outer minus the 1px border) */
+  .segmented { display: inline-flex; border: 1px solid var(--opo-text-faint); border-radius: 6px; }
+  .segmented button:first-child { border-radius: 5px 0 0 5px; }
+  .segmented button:last-child { border-radius: 0 5px 5px 0; }
+  .segmented button:focus-visible { position: relative; z-index: 1; }
   .segmented button {
     font: inherit; font-size: 0.95rem; padding: 8px 14px; border: 0; cursor: pointer;
     background: var(--opo-bg); color: var(--opo-text);
@@ -224,7 +238,7 @@
   .segmented button + button { border-left: 1px solid var(--opo-text-faint); }
   .segmented button[aria-pressed="true"] { background: var(--opo-accent); color: var(--opo-text-on-fill); font-weight: 700; }
   select {
-    font: inherit; font-size: 0.95rem; padding: 8px 12px; border-radius: 8px;
+    font: inherit; font-size: 0.95rem; padding: 8px 12px; border-radius: 6px;
     border: 1px solid var(--opo-text-faint); background: var(--opo-bg); color: var(--opo-text);
   }
 
@@ -357,7 +371,7 @@
 
   <section id="principles" class="wrap" aria-labelledby="principles-title">
     <h2 id="principles-title">How it is built</h2>
-    <p class="intro">Opo starts from a single light palette in OKLCH. Dark and High Contrast are derived from it, and every variant has to pass the same checks before any theme file is written.</p>
+    <p class="intro">Opo starts from a written accessibility spec. Each variant is defined in full in OKLCH, found by a search against that spec, and has to pass the same checks before any theme file is written.</p>
     <div class="principles" id="principle-cards"></div>
   </section>
 
@@ -366,7 +380,7 @@
     <p class="intro">Two layers, as in most current themes: named hues, and the roles built on them (error, warning, success, info and the surfaces and text). Each color has its hex and OKLCH value per variant and its contrast against that variant's background. The selected variant is highlighted.</p>
     <div class="scroll"><table id="palette-table"></table></div>
     <h3 style="margin-top: 40px">Terminal colors</h3>
-    <p class="intro" style="margin-bottom: 0">Red, green and magenta are remapped to orange, teal and raspberry, which stay apart under every type of color vision deficiency. Shown for the selected variant.</p>
+    <p class="intro" style="margin-bottom: 0">Red, green, yellow and blue are the error, success, warning and info colors. Every color is body text in a terminal (APCA Lc 75), and the six colors of each set stay apart under every type of color vision deficiency. Shown for the selected variant.</p>
     <div class="ansi" id="ansi"></div>
   </section>
 
@@ -386,7 +400,7 @@
 <noscript><p style="text-align:center">This page needs JavaScript to draw the previews and palette.</p></noscript>
 
 <script>
-const DATA = {"modes":{"light":{"name":"Opo Light","target":4.5,"label":"AA (4.5:1)","ui":{"bg":"#fbf8f2","bgPanel":"#f5f2eb","bgHover":"#eeeae2","text":"#24292f","textMid":"#57606a","textFaint":"#5c646d","accent":"#005ccc","pass":"#002c85","fail":"#a75000","warn":"#583500","neutral":"#57606a"},"syntax":{"keyword":"#002c85","type":"#75254e","comment":"#5e5a55","function":"#007570","string":"#a75000"},"hues":{"blue":"#005ccc","navy":"#002c85","orange":"#a75000","amber":"#583500","teal":"#007570","plum":"#75254e"},"oklch":{"hues":{"blue":[0.5,0.189,258],"navy":[0.33,0.16,258],"orange":[0.53,0.14,54],"amber":[0.36,0.1,80],"teal":[0.5,0.1,190],"plum":[0.4,0.12,352]},"ui":{"bg":[0.98,0.008,85],"bgPanel":[0.962,0.01,85],"bgHover":[0.938,0.012,85],"text":[0.279,0.013,253],"textMid":[0.485,0.02,251],"textFaint":[0.5,0.017,251],"accent":[0.5,0.189,258],"pass":[0.33,0.16,258],"fail":[0.53,0.14,54],"warn":[0.36,0.1,80],"neutral":[0.485,0.02,251]},"syntax":{"keyword":[0.33,0.16,258],"type":[0.4,0.12,352],"comment":[0.47,0.01,80],"function":[0.5,0.1,190],"string":[0.53,0.14,54]}},"ratio":{"hues":{"blue":5.82,"navy":11.66,"orange":5.23,"amber":10.3,"teal":5.24,"plum":9.3},"ui":{"bg":1,"bgPanel":1.05,"bgHover":1.13,"text":13.82,"textMid":6.03,"textFaint":5.66,"accent":5.82,"pass":11.66,"fail":5.23,"warn":10.3,"neutral":6.03},"syntax":{"keyword":11.66,"type":9.3,"comment":6.45,"function":5.24,"string":5.23}},"ansi":["#24292f","#a75000","#00756b","#6d3a00","#002c85","#782445","#005ccc","#eeeae2","#11161d","#844000","#005a52","#442e00","#001f4d","#610030","#00489f","#d4d0c6"],"selection":"#e4eaef","stats":{"contrast":[121,121],"cvd":[21,21],"ansi":[62,62]},"raycast":"raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20Light&appearance=light&colors=%23fbf8f2,%23f5f2eb,%2324292f,%23005ccc,%23005ccc,%23a75000,%23844000,%236d3a00,%2300756b,%23002c85,%23005ccc,%23782445"},"dark":{"name":"Opo Dark","target":4.5,"label":"AA (4.5:1)","ui":{"bg":"#161410","bgPanel":"#191612","bgHover":"#1c1a14","text":"#d1d7df","textMid":"#99a3ae","textFaint":"#979fa9","accent":"#79afff","pass":"#bad6ff","fail":"#ea8d4a","warn":"#f0c680","neutral":"#99a3ae"},"syntax":{"keyword":"#bad6ff","type":"#ffa4cc","comment":"#b8b4ae","function":"#55c2bc","string":"#ea8d4a"},"hues":{"blue":"#79afff","navy":"#bad6ff","orange":"#ea8d4a","amber":"#f0c680","teal":"#55c2bc","plum":"#ffa4cc"},"oklch":{"hues":{"blue":[0.75,0.129,258],"navy":[0.869,0.065,258],"orange":[0.729,0.14,54],"amber":[0.848,0.1,80],"teal":[0.75,0.1,190],"plum":[0.82,0.118,352]},"ui":{"bg":[0.192,0.008,85],"bgPanel":[0.203,0.01,85],"bgHover":[0.217,0.012,85],"text":[0.877,0.013,253],"textMid":[0.712,0.02,251],"textFaint":[0.7,0.017,251],"accent":[0.75,0.129,258],"pass":[0.869,0.065,258],"fail":[0.729,0.14,54],"warn":[0.848,0.1,80],"neutral":[0.712,0.02,251]},"syntax":{"keyword":[0.869,0.065,258],"type":[0.82,0.118,352],"comment":[0.771,0.01,80],"function":[0.75,0.1,190],"string":[0.729,0.14,54]}},"ratio":{"hues":{"blue":8.22,"navy":12.39,"orange":7.36,"amber":11.47,"teal":8.61,"plum":10.02},"ui":{"bg":1,"bgPanel":1.02,"bgHover":1.06,"text":12.7,"textMid":7.19,"textFaint":6.87,"accent":8.22,"pass":12.39,"fail":7.36,"warn":11.47,"neutral":7.19},"syntax":{"keyword":12.39,"type":10.02,"comment":8.91,"function":8.61,"string":7.36}},"ansi":["#1c1a14","#e08440","#33a397","#dca331","#498beb","#cd718f","#74acff","#ffffff","#96a0ab","#ffaf7a","#5fc9bc","#ffcb70","#7fb3ff","#f696b4","#b5d3ff","#ffffff"],"selection":"#2a3340","stats":{"contrast":[121,121],"cvd":[21,21],"ansi":[62,62]},"raycast":"raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20Dark&appearance=dark&colors=%23161410,%23191612,%23d1d7df,%2379afff,%2379afff,%23e08440,%23ffaf7a,%23dca331,%2333a397,%23498beb,%2374acff,%23cd718f"},"hc":{"name":"Opo High Contrast","target":7,"label":"AAA (7:1)","ui":{"bg":"#fdfaf3","bgPanel":"#f9f5ed","bgHover":"#f4efe5","text":"#13191f","textMid":"#353f4a","textFaint":"#3a424b","accent":"#003c88","pass":"#001e4b","fail":"#6f3500","warn":"#352300","neutral":"#353f4a"},"syntax":{"keyword":"#001e4b","type":"#570034","comment":"#3e3b35","function":"#004c49","string":"#6f3500"},"hues":{"blue":"#003c88","navy":"#001e4b","orange":"#6f3500","amber":"#352300","teal":"#004c49","plum":"#570034"},"oklch":{"hues":{"blue":[0.375,0.139,258],"navy":[0.247,0.092,258],"orange":[0.398,0.1,54],"amber":[0.27,0.056,80],"teal":[0.375,0.065,190],"plum":[0.3,0.124,352]},"ui":{"bg":[0.985,0.009,85],"bgPanel":[0.972,0.011,85],"bgHover":[0.954,0.014,85],"text":[0.209,0.015,253],"textMid":[0.364,0.023,251],"textFaint":[0.375,0.02,251],"accent":[0.375,0.139,258],"pass":[0.247,0.092,258],"fail":[0.398,0.1,54],"warn":[0.27,0.056,80],"neutral":[0.364,0.023,251]},"syntax":{"keyword":[0.247,0.092,258],"type":[0.3,0.124,352],"comment":[0.352,0.011,80],"function":[0.375,0.065,190],"string":[0.398,0.1,54]}},"ratio":{"hues":{"blue":10.06,"navy":15.65,"orange":9.22,"amber":14.47,"teal":9.46,"plum":13.85},"ui":{"bg":1,"bgPanel":1.04,"bgHover":1.1,"text":16.98,"textMid":10.27,"textFaint":9.78,"accent":10.06,"pass":15.65,"fail":9.22,"warn":14.47,"neutral":10.27},"syntax":{"keyword":15.65,"type":13.85,"comment":10.71,"function":9.46,"string":9.22}},"ansi":["#13191f","#6f3500","#004c46","#3e2a00","#001e4b","#59002b","#003c88","#f4efe5","#020409","#492100","#002f2b","#201300","#000921","#300014","#002558","#e0dbd2"],"selection":"#d9dfe4","stats":{"contrast":[121,121],"cvd":[21,21],"ansi":[62,62]},"raycast":"raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20High%20Contrast&appearance=light&colors=%23fdfaf3,%23f9f5ed,%2313191f,%23003c88,%23003c88,%236f3500,%23492100,%233e2a00,%23004c46,%23001e4b,%23003c88,%2359002b"}},"apps":[["Editors",[{"name":"VS Code","how":"Install the extension folder or a packaged .vsix.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/vscode","readme":"https://github.com/IschaGast/opo-theme#vs-code"},{"name":"Zed","how":"Run the install command, then pick Opo in the theme selector.","copy":[{"label":"install command","value":"mkdir -p ~/.config/zed/themes && curl -fsSL https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/zed/opo.json -o ~/.config/zed/themes/opo.json"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/zed","readme":"https://github.com/IschaGast/opo-theme#zed"},{"name":"JetBrains","how":"Download a scheme, then import it under Settings > Editor > Color Scheme.","download":[{"mode":"light","href":"downloads/jetbrains/Opo Light.icls"},{"mode":"dark","href":"downloads/jetbrains/Opo Dark.icls"},{"mode":"hc","href":"downloads/jetbrains/Opo High Contrast.icls"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/jetbrains","readme":"https://github.com/IschaGast/opo-theme#jetbrains-intellij-webstorm-etc"},{"name":"Neovim","how":"Add opo.nvim with your plugin manager, then :colorscheme opo.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/neovim/opo.nvim","readme":"https://github.com/IschaGast/opo-theme#neovim"}]],["Terminals",[{"name":"Ghostty","how":"Run the install command and add the config line to ~/.config/ghostty/config.","copy":[{"label":"install command","value":"mkdir -p ~/.config/ghostty/themes && cd ~/.config/ghostty/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/ghostty/opo-$v; done"},{"label":"config line","value":"theme = dark:opo-dark,light:opo-light"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/ghostty","readme":"https://github.com/IschaGast/opo-theme#ghostty"},{"name":"cmux","how":"Reads the Ghostty config: install the Ghostty themes and add the config line.","copy":[{"label":"install command","value":"mkdir -p ~/.config/ghostty/themes && cd ~/.config/ghostty/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/ghostty/opo-$v; done"},{"label":"config line","value":"theme = dark:opo-dark,light:opo-light"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/ghostty","readme":"https://github.com/IschaGast/opo-theme#cmux"},{"name":"Alacritty","how":"Run the install command and add the import to alacritty.toml.","copy":[{"label":"install command","value":"mkdir -p ~/.config/alacritty/themes && cd ~/.config/alacritty/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/alacritty/opo-$v.toml; done"},{"label":"import","byMode":{"light":"[general]\nimport = [\"~/.config/alacritty/themes/opo-light.toml\"]","dark":"[general]\nimport = [\"~/.config/alacritty/themes/opo-dark.toml\"]","hc":"[general]\nimport = [\"~/.config/alacritty/themes/opo-hc.toml\"]"}}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/alacritty","readme":"https://github.com/IschaGast/opo-theme#alacritty"},{"name":"iTerm2","how":"Download a preset and double-click it, or import it under Settings > Profiles > Colors.","download":[{"mode":"light","href":"downloads/iterm/Opo Light.itermcolors"},{"mode":"dark","href":"downloads/iterm/Opo Dark.itermcolors"},{"mode":"hc","href":"downloads/iterm/Opo High Contrast.itermcolors"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/iterm","readme":"https://github.com/IschaGast/opo-theme#iterm2"},{"name":"Windows Terminal","how":"Paste the schemes into the schemes array of settings.json.","copy":[{"label":"schemes","value":"  {\n    \"name\": \"Opo Light\",\n    \"background\": \"#fbf8f2\",\n    \"foreground\": \"#24292f\",\n    \"cursorColor\": \"#005ccc\",\n    \"selectionBackground\": \"#e9edf0\",\n    \"black\": \"#24292f\",\n    \"red\": \"#a75000\",\n    \"green\": \"#00756b\",\n    \"yellow\": \"#6d3a00\",\n    \"blue\": \"#002c85\",\n    \"purple\": \"#782445\",\n    \"cyan\": \"#005ccc\",\n    \"white\": \"#eeeae2\",\n    \"brightBlack\": \"#11161d\",\n    \"brightRed\": \"#844000\",\n    \"brightGreen\": \"#005a52\",\n    \"brightYellow\": \"#442e00\",\n    \"brightBlue\": \"#001f4d\",\n    \"brightPurple\": \"#610030\",\n    \"brightCyan\": \"#00489f\",\n    \"brightWhite\": \"#d4d0c6\"\n  },\n  {\n    \"name\": \"Opo Dark\",\n    \"background\": \"#161410\",\n    \"foreground\": \"#d1d7df\",\n    \"cursorColor\": \"#79afff\",\n    \"selectionBackground\": \"#202428\",\n    \"black\": \"#1c1a14\",\n    \"red\": \"#e08440\",\n    \"green\": \"#33a397\",\n    \"yellow\": \"#dca331\",\n    \"blue\": \"#498beb\",\n    \"purple\": \"#cd718f\",\n    \"cyan\": \"#74acff\",\n    \"white\": \"#ffffff\",\n    \"brightBlack\": \"#96a0ab\",\n    \"brightRed\": \"#ffaf7a\",\n    \"brightGreen\": \"#5fc9bc\",\n    \"brightYellow\": \"#ffcb70\",\n    \"brightBlue\": \"#7fb3ff\",\n    \"brightPurple\": \"#f696b4\",\n    \"brightCyan\": \"#b5d3ff\",\n    \"brightWhite\": \"#ffffff\"\n  },\n  {\n    \"name\": \"Opo High Contrast\",\n    \"background\": \"#fdfaf3\",\n    \"foreground\": \"#13191f\",\n    \"cursorColor\": \"#003c88\",\n    \"selectionBackground\": \"#dfe3e6\",\n    \"black\": \"#13191f\",\n    \"red\": \"#6f3500\",\n    \"green\": \"#004c46\",\n    \"yellow\": \"#3e2a00\",\n    \"blue\": \"#001e4b\",\n    \"purple\": \"#59002b\",\n    \"cyan\": \"#003c88\",\n    \"white\": \"#f4efe5\",\n    \"brightBlack\": \"#020409\",\n    \"brightRed\": \"#492100\",\n    \"brightGreen\": \"#002f2b\",\n    \"brightYellow\": \"#201300\",\n    \"brightBlue\": \"#000921\",\n    \"brightPurple\": \"#300014\",\n    \"brightCyan\": \"#002558\",\n    \"brightWhite\": \"#e0dbd2\"\n  }"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/windows-terminal","readme":"https://github.com/IschaGast/opo-theme#windows-terminal"},{"name":"Warp","how":"Run the install command, then pick Opo under Appearance > Themes.","copy":[{"label":"install command","value":"mkdir -p ~/.warp/themes && cd ~/.warp/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/warp/opo-$v.yaml; done"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/warp","readme":"https://github.com/IschaGast/opo-theme#warp"}]],["Apps",[{"name":"Raycast","how":"Add with one click (needs Raycast Pro), then pick it under Appearance.","raycast":true,"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/raycast","readme":"https://github.com/IschaGast/opo-theme#raycast"},{"name":"Firefox","how":"One add-on that follows the Firefox light/dark setting.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/firefox","readme":"https://github.com/IschaGast/opo-theme#firefox"},{"name":"Slack","how":"Copy the colors, then in Slack: Preferences > Appearance > Custom theme > Import.","copy":[{"label":"colors","each":true,"byMode":{"light":"#fbf8f2, #005ccc, #002c85, #a75000","dark":"#161410, #79afff, #bad6ff, #ab5300","hc":"#fdfaf3, #003c88, #001e4b, #6f3500"}}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/slack","readme":"https://github.com/IschaGast/opo-theme#slack"},{"name":"Bear","how":"Replaces one of Bear’s bundled themes, as Bear only lists its own.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/bear","readme":"https://github.com/IschaGast/opo-theme#bear"},{"name":"Typora","how":"Run the install command, restart Typora and pick Opo from the Themes menu.","copy":[{"label":"install command","value":"mkdir -p ~/Library/\"Application Support\"/abnerworks.Typora/themes && cd ~/Library/\"Application Support\"/abnerworks.Typora/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/typora/opo-$v.css; done"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/typora","readme":"https://github.com/IschaGast/opo-theme#typora"}]],["Design",[{"name":"macOS colors","how":"Download a palette into ~/Library/Colors, then pick it in the color picker of any Mac app.","download":[{"mode":"light","href":"downloads/macos/Opo Light.clr"},{"mode":"dark","href":"downloads/macos/Opo Dark.clr"},{"mode":"hc","href":"downloads/macos/Opo High Contrast.clr"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/macos","readme":"https://github.com/IschaGast/opo-theme#macos-color-picker"},{"name":"Adobe","how":"Download swatches, then open them from the Swatches panel menu.","download":[{"mode":"light","href":"downloads/adobe/Opo Light.ase"},{"mode":"dark","href":"downloads/adobe/Opo Dark.ase"},{"mode":"hc","href":"downloads/adobe/Opo High Contrast.ase"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/adobe","readme":"https://github.com/IschaGast/opo-theme#adobe-illustrator-photoshop-indesign"},{"name":"Figma","how":"Download the tokens, then import them as variables, one file per mode.","download":[{"mode":"light","href":"downloads/figma/Opo Light.tokens.json"},{"mode":"dark","href":"downloads/figma/Opo Dark.tokens.json"},{"mode":"hc","href":"downloads/figma/Opo High Contrast.tokens.json"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/figma","readme":"https://github.com/IschaGast/opo-theme#figma"}]],["Slides and web",[{"name":"iA Presenter","how":"A custom theme folder with light and dark presets.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/ia-presenter","readme":"https://github.com/IschaGast/opo-theme#ia-presenter"},{"name":"Slidev","how":"A local Slidev theme: theme: ./path/to/dist/slidev.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/slidev","readme":"https://github.com/IschaGast/opo-theme#slidev"},{"name":"CSS","how":"Link opo.css for automatic light and dark, then use the --opo- custom properties.","copy":[{"label":"link tag","value":"\u003clink rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/IschaGast/opo-theme@v1.3.1/dist/css/opo.css\">"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/css","readme":"https://github.com/IschaGast/opo-theme#css"},{"name":"npm package","how":"Install from GitHub, then import the CSS in a bundler or read opo.json.","copy":[{"label":"install command","value":"npm install \"github:IschaGast/opo-theme#semver:^1.3.1\""},{"label":"CSS import","value":"@import \"opo-theme/dist/css/opo-light.css\";"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/json","readme":"https://github.com/IschaGast/opo-theme#use-in-another-project"}]]],"repo":"https://github.com/IschaGast/opo-theme","vars":{"light":{"--opo-blue":"#005ccc","--opo-navy":"#002c85","--opo-orange":"#a75000","--opo-amber":"#583500","--opo-teal":"#007570","--opo-plum":"#75254e","--opo-bg":"#fbf8f2","--opo-bg-panel":"#f5f2eb","--opo-bg-hover":"#eeeae2","--opo-text":"#24292f","--opo-text-mid":"#57606a","--opo-text-faint":"#5c646d","--opo-accent":"#005ccc","--opo-pass":"#002c85","--opo-fail":"#a75000","--opo-warn":"#583500","--opo-neutral":"#57606a","--opo-syntax-keyword":"#002c85","--opo-syntax-type":"#75254e","--opo-syntax-comment":"#5e5a55","--opo-syntax-function":"#007570","--opo-syntax-string":"#a75000","--opo-error":"#a75000","--opo-error-bg":"#f4ebde","--opo-warning":"#583500","--opo-warning-bg":"#eee9dd","--opo-success":"#002c85","--opo-success-bg":"#e6e8ea","--opo-info":"#005ccc","--opo-info-bg":"#e4eaef","--opo-neutral-bg":"#f1efea","--opo-text-on-fill":"#fbf8f2","--opo-border":"#57606a","--opo-border-muted":"color-mix(in srgb, #57606a 35%, transparent)","--opo-focus":"#005ccc","--opo-link":"#005ccc","--opo-code-bg":"#f5f2eb","--opo-shadow":"color-mix(in srgb, #000 12%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 18%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 40%, transparent)","--opo-selection":"#005ccc","--opo-selection-text":"#fbf8f2","--opo-accent-selection":"#e4eaef","--opo-accent-bg":"#e7e9e9","--opo-accent-border":"#005ccc","--opo-severity-critical":"#a75000","--opo-severity-critical-bg":"#f4ebde","--opo-severity-major":"#583500","--opo-severity-major-bg":"#eee9dd","--opo-severity-minor":"#005ccc","--opo-severity-minor-bg":"#e4eaef","--opo-pass-bg":"#e6e8ea","--opo-fail-bg":"#f4ebde","--opo-warn-bg":"#eee9dd","--opo-border-light":"color-mix(in srgb, #57606a 35%, transparent)"},"dark":{"--opo-blue":"#79afff","--opo-navy":"#bad6ff","--opo-orange":"#ea8d4a","--opo-amber":"#f0c680","--opo-teal":"#55c2bc","--opo-plum":"#ffa4cc","--opo-bg":"#161410","--opo-bg-panel":"#191612","--opo-bg-hover":"#1c1a14","--opo-text":"#d1d7df","--opo-text-mid":"#99a3ae","--opo-text-faint":"#979fa9","--opo-accent":"#79afff","--opo-pass":"#bad6ff","--opo-fail":"#ea8d4a","--opo-warn":"#f0c680","--opo-neutral":"#99a3ae","--opo-syntax-keyword":"#bad6ff","--opo-syntax-type":"#ffa4cc","--opo-syntax-comment":"#b8b4ae","--opo-syntax-function":"#55c2bc","--opo-syntax-string":"#ea8d4a","--opo-error":"#ea8d4a","--opo-error-bg":"#382719","--opo-warning":"#f0c680","--opo-warning-bg":"#393122","--opo-success":"#bad6ff","--opo-success-bg":"#303337","--opo-info":"#79afff","--opo-info-bg":"#2a3340","--opo-neutral-bg":"#303130","--opo-text-on-fill":"#161410","--opo-border":"#99a3ae","--opo-border-muted":"color-mix(in srgb, #99a3ae 35%, transparent)","--opo-focus":"#79afff","--opo-link":"#79afff","--opo-code-bg":"#191612","--opo-shadow":"color-mix(in srgb, #000 40%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 60%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 60%, transparent)","--opo-selection":"#79afff","--opo-selection-text":"#161410","--opo-accent-selection":"#2a3340","--opo-accent-bg":"#2c3541","--opo-accent-border":"#79afff","--opo-severity-critical":"#ea8d4a","--opo-severity-critical-bg":"#382719","--opo-severity-major":"#f0c680","--opo-severity-major-bg":"#393122","--opo-severity-minor":"#79afff","--opo-severity-minor-bg":"#2a3340","--opo-pass-bg":"#303337","--opo-fail-bg":"#382719","--opo-warn-bg":"#393122","--opo-border-light":"color-mix(in srgb, #99a3ae 35%, transparent)"},"hc":{"--opo-blue":"#003c88","--opo-navy":"#001e4b","--opo-orange":"#6f3500","--opo-amber":"#352300","--opo-teal":"#004c49","--opo-plum":"#570034","--opo-bg":"#fdfaf3","--opo-bg-panel":"#f9f5ed","--opo-bg-hover":"#f4efe5","--opo-text":"#13191f","--opo-text-mid":"#353f4a","--opo-text-faint":"#3a424b","--opo-accent":"#003c88","--opo-pass":"#001e4b","--opo-fail":"#6f3500","--opo-warn":"#352300","--opo-neutral":"#353f4a","--opo-syntax-keyword":"#001e4b","--opo-syntax-type":"#570034","--opo-syntax-comment":"#3e3b35","--opo-syntax-function":"#004c49","--opo-syntax-string":"#6f3500","--opo-error":"#6f3500","--opo-error-bg":"#ece2d6","--opo-warning":"#352300","--opo-warning-bg":"#e5e0d6","--opo-success":"#001e4b","--opo-success-bg":"#dedfdf","--opo-info":"#003c88","--opo-info-bg":"#d9dfe4","--opo-neutral-bg":"#e5e3df","--opo-text-on-fill":"#fdfaf3","--opo-border":"#353f4a","--opo-border-muted":"color-mix(in srgb, #353f4a 35%, transparent)","--opo-focus":"#003c88","--opo-link":"#003c88","--opo-code-bg":"#f9f5ed","--opo-shadow":"color-mix(in srgb, #000 12%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 18%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 40%, transparent)","--opo-selection":"#003c88","--opo-selection-text":"#fdfaf3","--opo-accent-selection":"#d9dfe4","--opo-accent-bg":"#dbdfe1","--opo-accent-border":"#003c88","--opo-severity-critical":"#6f3500","--opo-severity-critical-bg":"#ece2d6","--opo-severity-major":"#352300","--opo-severity-major-bg":"#e5e0d6","--opo-severity-minor":"#003c88","--opo-severity-minor-bg":"#d9dfe4","--opo-pass-bg":"#dedfdf","--opo-fail-bg":"#ece2d6","--opo-warn-bg":"#e5e0d6","--opo-border-light":"color-mix(in srgb, #353f4a 35%, transparent)"}},"sims":{"deuteranopia":{"#fbf8f2":"#faf9f2","#f5f2eb":"#f5f3eb","#eeeae2":"#edebe2","#24292f":"#26282f","#57606a":"#5a5e6a","#5c646d":"#5f626d","#005ccc":"#2148ca","#002c85":"#082483","#a75000":"#826501","#583500":"#4e3c01","#75254e":"#393d4c","#5e5a55":"#5d5b55","#007570":"#4b5472","#00756b":"#4c546d","#6d3a00":"#5a4601","#782445":"#3b3d43","#11161d":"#13151d","#844000":"#685001","#005a52":"#3b4053","#442e00":"#413201","#001f4d":"#09184c","#610030":"#191d2d","#00489f":"#1a389d","#d4d0c6":"#d4d1c6","#e4eaef":"#e7e9ef","#161410":"#161410","#191612":"#181712","#1c1a14":"#1c1a14","#d1d7df":"#d3d6df","#99a3ae":"#9da1ae","#979fa9":"#9a9da9","#79afff":"#89a4fd","#bad6ff":"#c2d0fe","#ea8d4a":"#bea44b","#f0c680":"#e5ce82","#ffa4cc":"#bcbfca","#b8b4ae":"#b7b5ae","#55c2bc":"#9ba3bd","#e08440":"#b59b41","#33a397":"#7d8399","#dca331":"#d2ae34","#498beb":"#5d7de9","#cd718f":"#8c8c8d","#74acff":"#85a0fd","#ffffff":"#ffffff","#96a0ab":"#9a9eab","#ffaf7a":"#d8c37b","#5fc9bc":"#a5abbe","#ffcb70":"#f3d572","#7fb3ff":"#8fa8fd","#f696b4":"#b2b2b2","#b5d3ff":"#becdfe","#2a3340":"#2d3140","#fdfaf3":"#fdfbf3","#f9f5ed":"#f8f6ed","#f4efe5":"#f3f0e5","#13191f":"#15181f","#353f4a":"#393d4a","#3a424b":"#3d404b","#003c88":"#152f86","#001e4b":"#09184a","#6f3500":"#564301","#352300":"#322601","#570034":"#141b31","#3e3b35":"#3d3c35","#004c49":"#31374a","#004c46":"#313647","#3e2a00":"#3b2e01","#59002b":"#171b29","#020409":"#020409","#492100":"#372b01","#002f2b":"#1f222c","#201300":"#1c1600","#000921":"#000820","#300014":"#0d0e13","#002558":"#0c1d57","#e0dbd2":"#dfdcd2","#d9dfe4":"#dcdee4","#e9edf0":"#ebecf0","#202428":"#222328","#dfe3e6":"#e1e2e6","#ab5300":"#866802","#f4ebde":"#f1edde","#eee9dd":"#eeeadd","#e6e8ea":"#e7e8ea","#f1efea":"#f1efea","#e7e9e9":"#e8e8e9","#382719":"#302b19","#393122":"#373322","#303337":"#313237","#303130":"#313130","#2c3541":"#2f3341","#ece2d6":"#e8e4d6","#e5e0d6":"#e4e1d6","#dedfdf":"#dfdfdf","#e5e3df":"#e5e3df","#dbdfe1":"#dddee1"},"protanopia":{"#fbf8f2":"#faf8f2","#f5f2eb":"#f4f2eb","#eeeae2":"#eceae2","#24292f":"#27292f","#57606a":"#5d606b","#5c646d":"#61646d","#005ccc":"#375dd2","#002c85":"#13308a","#a75000":"#6e5200","#583500":"#453400","#75254e":"#293250","#5e5a55":"#5c5a55","#007570":"#646770","#00756b":"#65676b","#6d3a00":"#4e3a00","#782445":"#2a3146","#11161d":"#14161d","#844000":"#574100","#005a52":"#4e4f52","#442e00":"#3b2c00","#001f4d":"#112050","#610030":"#051032","#00489f":"#2b48a4","#d4d0c6":"#d3cfc5","#e4eaef":"#e8eaef","#161410":"#151410","#191612":"#171612","#1c1a14":"#1c1a14","#d1d7df":"#d4d7df","#99a3ae":"#9fa3af","#979fa9":"#9c9faa","#79afff":"#96b1ff","#bad6ff":"#c9d7ff","#ea8d4a":"#a99146","#f0c680":"#dbc47c","#ffa4cc":"#aab2ce","#b8b4ae":"#b6b4ae","#55c2bc":"#b3b5bc","#e08440":"#a0883c","#33a397":"#949597","#dca331":"#c39e2b","#498beb":"#6d8df0","#cd718f":"#797f90","#74acff":"#92aeff","#ffffff":"#ffffff","#96a0ab":"#9ca0ac","#ffaf7a":"#c6b377","#5fc9bc":"#bcbcbc","#ffcb70":"#e6c86b","#7fb3ff":"#9cb5ff","#f696b4":"#9ea4b5","#b5d3ff":"#c5d4ff","#2a3340":"#2f3341","#fdfaf3":"#fcfaf3","#f9f5ed":"#f7f5ed","#f4efe5":"#f2efe4","#13191f":"#17191f","#353f4a":"#3b3f4b","#3a424b":"#3f424b","#003c88":"#233d8c","#001e4b":"#101f4d","#6f3500":"#493600","#352300":"#2d2200","#570034":"#030f36","#3e3b35":"#3d3b35","#004c49":"#414349","#004c46":"#424346","#3e2a00":"#362800","#59002b":"#050e2d","#020409":"#030409","#492100":"#2e2200","#002f2b":"#29292b","#201300":"#191300","#000921":"#030a22","#300014":"#030715","#002558":"#15265b","#e0dbd2":"#dedbd2","#d9dfe4":"#dddfe4","#e9edf0":"#ecedf0","#202428":"#232428","#dfe3e6":"#e2e3e6","#ab5300":"#715500","#f4ebde":"#efebdd","#eee9dd":"#ece8dc","#e6e8ea":"#e7e8ea","#f1efea":"#f0efea","#e7e9e9":"#e9e9e9","#382719":"#2c2818","#393122":"#353021","#303337":"#323337","#303130":"#313130","#2c3541":"#313542","#ece2d6":"#e6e2d5","#e5e0d6":"#e3e0d5","#dedfdf":"#dfdfdf","#e5e3df":"#e4e3df","#dbdfe1":"#dedfe1"},"tritanopia":{"#fbf8f2":"#fdf7f6","#f5f2eb":"#f7f1f0","#eeeae2":"#f0e9e8","#24292f":"#222a2b","#57606a":"#536263","#5c646d":"#586667","#005ccc":"#00747e","#002c85":"#003d47","#a75000":"#cc3d38","#583500":"#6a2a25","#75254e":"#822532","#5e5a55":"#605958","#007570":"#007d73","#00756b":"#007d71","#6d3a00":"#842d29","#782445":"#88222e","#11161d":"#0e1718","#844000":"#a1312d","#005a52":"#006057","#442e00":"#522520","#001f4d":"#00282d","#610030":"#71000f","#00489f":"#005a62","#d4d0c6":"#d7cecd","#e4eaef":"#e2ebeb","#161410":"#171313","#191612":"#1a1515","#1c1a14":"#1e1918","#d1d7df":"#ced9d9","#99a3ae":"#94a5a6","#979fa9":"#93a1a2","#79afff":"#5dbfc7","#bad6ff":"#acdee2","#ea8d4a":"#ff7c79","#f0c680":"#ffb8b1","#ffa4cc":"#ffa3b1","#b8b4ae":"#bab3b2","#55c2bc":"#3acac0","#e08440":"#ff7370","#33a397":"#19aa9f","#dca331":"#ff8e81","#498beb":"#279ea8","#cd718f":"#df6e7b","#74acff":"#57bdc5","#ffffff":"#ffffff","#96a0ab":"#91a2a3","#ffaf7a":"#ffa19f","#5fc9bc":"#46cfc5","#ffcb70":"#ffb9b0","#7fb3ff":"#64c2ca","#f696b4":"#ff93a0","#b5d3ff":"#a5dce0","#2a3340":"#253637","#fdfaf3":"#fff9f8","#f9f5ed":"#fbf4f3","#f4efe5":"#f7edec","#13191f":"#101a1b","#353f4a":"#304142","#3a424b":"#364445","#003c88":"#004c53","#001e4b":"#00272c","#6f3500":"#872925","#352300":"#401c18","#570034":"#640110","#3e3b35":"#403a39","#004c49":"#00524b","#004c46":"#00514a","#3e2a00":"#4b221d","#59002b":"#68000d","#020409":"#010506","#492100":"#591917","#002f2b":"#00322e","#201300":"#270f0d","#000921":"#000d10","#300014":"#390006","#002558":"#002f34","#e0dbd2":"#e3d9d8","#d9dfe4":"#d7e0e0","#e9edf0":"#e7eeee","#202428":"#1e2525","#dfe3e6":"#dde4e4","#ab5300":"#d0403a","#f4ebde":"#f9e8e7","#eee9dd":"#f1e7e5","#e6e8ea":"#e5e8e9","#f1efea":"#f2eeed","#e7e9e9":"#e6e9e9","#382719":"#3f2423","#393122":"#3e2e2c","#303337":"#2f3434","#303130":"#303131","#2c3541":"#283739","#ece2d6":"#f1dfde","#e5e0d6":"#e8dedd","#dedfdf":"#dedfdf","#e5e3df":"#e6e2e2","#dbdfe1":"#dae0e0"}}};
+const DATA = {"modes":{"light":{"name":"Opo Light","target":4.5,"label":"AA (4.5:1), APCA Lc 60-75","ui":{"bg":"#fffbf3","bgPanel":"#f8f5ec","bgHover":"#f0ece4","text":"#191715","textMid":"#5d5043","textFaint":"#6c655d","accent":"#00507f","pass":"#003831","fail":"#770800","warn":"#534400","neutral":"#5d5043"},"syntax":{"keyword":"#191715","type":"#534400","comment":"#615c57","function":"#00507f","string":"#003831"},"hues":{"blue":"#00507f","green":"#003831","amber":"#534400","red":"#770800"},"oklch":{"hues":{"blue":[0.416,0.103,244],"green":[0.306,0.055,181.5],"amber":[0.391,0.08,94.6],"red":[0.362,0.143,30.6]},"ui":{"bg":[0.989,0.011,84.6],"bgPanel":[0.97,0.012,91.5],"bgHover":[0.944,0.012,84.6],"text":[0.206,0.005,67.5],"textMid":[0.44,0.027,67],"textFaint":[0.511,0.015,71.2],"accent":[0.416,0.103,244],"pass":[0.306,0.055,181.5],"fail":[0.362,0.143,30.6],"warn":[0.391,0.08,94.6],"neutral":[0.44,0.027,67]},"syntax":{"keyword":[0.206,0.005,67.5],"type":[0.391,0.08,94.6],"comment":[0.478,0.01,67.6],"function":[0.416,0.103,244],"string":[0.306,0.055,181.5]}},"ratio":{"hues":{"blue":8.29,"green":12.64,"amber":9.27,"red":11.18},"ui":{"bg":1,"bgPanel":1.06,"bgHover":1.14,"text":17.32,"textMid":7.55,"textFaint":5.56,"accent":8.29,"pass":12.64,"fail":11.18,"warn":9.27,"neutral":7.55},"syntax":{"keyword":17.32,"type":9.27,"comment":6.4,"function":8.29,"string":12.64}},"ansi":["#191715","#770800","#003634","#534400","#00507f","#6e006a","#284a4f","#f0ece4","#6c655d","#391400","#002821","#403510","#003064","#5b233c","#004748","#f8f5ec"],"selection":"#d4ecff","stats":{"contrast":[140,140],"cvd":[18,18],"design":[66,66],"ansi":[62,62]},"raycast":"raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20Light&appearance=light&colors=%23fffbf3,%23f8f5ec,%23191715,%2300507f,%2300507f,%23770800,%23391400,%23534400,%23003634,%2300507f,%236e006a,%235b233c"},"dark":{"name":"Opo Dark","target":4.5,"label":"AA (4.5:1), APCA Lc 60-75","ui":{"bg":"#130e0a","bgPanel":"#19140f","bgHover":"#1f1a15","text":"#f0e7cf","textMid":"#d4d1ca","textFaint":"#bebdbb","accent":"#abd5ff","pass":"#85fee8","fail":"#ffc4aa","warn":"#f9cb00","neutral":"#d4d1ca"},"syntax":{"keyword":"#f0e7cf","type":"#f9cb00","comment":"#cfccc5","function":"#abd5ff","string":"#85fee8"},"hues":{"blue":"#abd5ff","green":"#85fee8","amber":"#f9cb00","red":"#ffc4aa"},"oklch":{"hues":{"blue":[0.858,0.074,248.7],"green":[0.92,0.114,180.3],"amber":[0.857,0.175,92.2],"red":[0.867,0.077,44.9]},"ui":{"bg":[0.169,0.012,60.5],"bgPanel":[0.196,0.013,67],"bgHover":[0.222,0.012,67.1],"text":[0.929,0.033,89.9],"textMid":[0.861,0.01,87.5],"textFaint":[0.799,0.003,84.6],"accent":[0.858,0.074,248.7],"pass":[0.92,0.114,180.3],"fail":[0.867,0.077,44.9],"warn":[0.857,0.175,92.2],"neutral":[0.861,0.01,87.5]},"syntax":{"keyword":[0.929,0.033,89.9],"type":[0.857,0.175,92.2],"comment":[0.846,0.01,87.5],"function":[0.858,0.074,248.7],"string":[0.92,0.114,180.3]}},"ratio":{"hues":{"blue":12.51,"green":15.84,"amber":12.39,"red":12.54},"ui":{"bg":1,"bgPanel":1.05,"bgHover":1.11,"text":15.56,"textMid":12.58,"textFaint":10.22,"accent":12.51,"pass":15.84,"fail":12.54,"warn":12.39,"neutral":12.58},"syntax":{"keyword":15.56,"type":12.39,"comment":11.96,"function":12.51,"string":15.84}},"ansi":["#1f1a15","#ffc4aa","#d0f0e4","#f9cb00","#abd5ff","#e3c6d8","#b2f8ff","#d4d1ca","#bebdbb","#ffdfce","#d6fff3","#ffdd6b","#b9d7ff","#ffbdd3","#acfbfa","#f0e7cf"],"selection":"#001729","stats":{"contrast":[140,140],"cvd":[18,18],"design":[66,66],"ansi":[62,62]},"raycast":"raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20Dark&appearance=dark&colors=%23130e0a,%2319140f,%23f0e7cf,%23abd5ff,%23abd5ff,%23ffc4aa,%23ffdfce,%23f9cb00,%23d0f0e4,%23abd5ff,%23e3c6d8,%23ffbdd3"},"hc":{"name":"Opo High Contrast","target":7,"label":"AAA (7:1), APCA Lc 75-90","ui":{"bg":"#fffefd","bgPanel":"#f9f7f5","bgHover":"#f1efec","text":"#000000","textMid":"#170c00","textFaint":"#3c342a","accent":"#004e85","pass":"#003730","fail":"#8c0000","warn":"#4e4400","neutral":"#170c00"},"syntax":{"keyword":"#000000","type":"#4e4400","comment":"#3e311f","function":"#004e85","string":"#003730"},"hues":{"blue":"#004e85","green":"#003730","amber":"#4e4400","red":"#8c0000"},"oklch":{"hues":{"blue":[0.414,0.112,248.3],"green":[0.302,0.054,181.4],"amber":[0.385,0.08,99.8],"red":[0.402,0.165,29.2]},"ui":{"bg":[0.998,0.002,67.8],"bgPanel":[0.977,0.003,67.8],"bgHover":[0.953,0.005,78.3],"text":[0,0,0],"textMid":[0.166,0.035,75.9],"textFaint":[0.33,0.02,73.2],"accent":[0.414,0.112,248.3],"pass":[0.302,0.054,181.4],"fail":[0.402,0.165,29.2],"warn":[0.385,0.08,99.8],"neutral":[0.166,0.035,75.9]},"syntax":{"keyword":[0,0,0],"type":[0.385,0.08,99.8],"comment":[0.323,0.035,75.1],"function":[0.414,0.112,248.3],"string":[0.302,0.054,181.4]}},"ratio":{"hues":{"blue":8.58,"green":13.12,"amber":9.69,"red":9.86},"ui":{"bg":1,"bgPanel":1.06,"bgHover":1.14,"text":20.85,"textMid":19.14,"textFaint":12.14,"accent":8.58,"pass":13.12,"fail":9.86,"warn":9.69,"neutral":19.14},"syntax":{"keyword":20.85,"type":9.69,"comment":12.53,"function":8.58,"string":13.12}},"ansi":["#000000","#8c0000","#062f2c","#4e4400","#004e85","#742e55","#004346","#f1efec","#3c342a","#6f0014","#002820","#493200","#004683","#59003b","#003d3b","#f9f7f5"],"selection":"#d5ecff","stats":{"contrast":[140,140],"cvd":[18,18],"design":[66,66],"ansi":[62,62]},"raycast":"raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20High%20Contrast&appearance=light&colors=%23fffefd,%23f9f7f5,%23000000,%23004e85,%23004e85,%238c0000,%236f0014,%234e4400,%23062f2c,%23004e85,%23742e55,%2359003b"}},"apps":[["Editors",[{"name":"VS Code","how":"Install the extension folder or a packaged .vsix.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/vscode","readme":"https://github.com/IschaGast/opo-theme#vs-code"},{"name":"Zed","how":"Run the install command, then pick Opo in the theme selector.","copy":[{"label":"install command","value":"mkdir -p ~/.config/zed/themes && curl -fsSL https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/zed/opo.json -o ~/.config/zed/themes/opo.json"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/zed","readme":"https://github.com/IschaGast/opo-theme#zed"},{"name":"JetBrains","how":"Download a scheme, then import it under Settings > Editor > Color Scheme.","download":[{"mode":"light","href":"downloads/jetbrains/Opo Light.icls"},{"mode":"dark","href":"downloads/jetbrains/Opo Dark.icls"},{"mode":"hc","href":"downloads/jetbrains/Opo High Contrast.icls"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/jetbrains","readme":"https://github.com/IschaGast/opo-theme#jetbrains-intellij-webstorm-etc"},{"name":"Neovim","how":"Add opo.nvim with your plugin manager, then :colorscheme opo.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/neovim/opo.nvim","readme":"https://github.com/IschaGast/opo-theme#neovim"}]],["Terminals",[{"name":"Ghostty","how":"Run the install command and add the config line to ~/.config/ghostty/config.","copy":[{"label":"install command","value":"mkdir -p ~/.config/ghostty/themes && cd ~/.config/ghostty/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/ghostty/opo-$v; done"},{"label":"config line","value":"theme = dark:opo-dark,light:opo-light"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/ghostty","readme":"https://github.com/IschaGast/opo-theme#ghostty"},{"name":"cmux","how":"Reads the Ghostty config: install the Ghostty themes and add the config line.","copy":[{"label":"install command","value":"mkdir -p ~/.config/ghostty/themes && cd ~/.config/ghostty/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/ghostty/opo-$v; done"},{"label":"config line","value":"theme = dark:opo-dark,light:opo-light"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/ghostty","readme":"https://github.com/IschaGast/opo-theme#cmux"},{"name":"Alacritty","how":"Run the install command and add the import to alacritty.toml.","copy":[{"label":"install command","value":"mkdir -p ~/.config/alacritty/themes && cd ~/.config/alacritty/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/alacritty/opo-$v.toml; done"},{"label":"import","byMode":{"light":"[general]\nimport = [\"~/.config/alacritty/themes/opo-light.toml\"]","dark":"[general]\nimport = [\"~/.config/alacritty/themes/opo-dark.toml\"]","hc":"[general]\nimport = [\"~/.config/alacritty/themes/opo-hc.toml\"]"}}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/alacritty","readme":"https://github.com/IschaGast/opo-theme#alacritty"},{"name":"iTerm2","how":"Download a preset and double-click it, or import it under Settings > Profiles > Colors.","download":[{"mode":"light","href":"downloads/iterm/Opo Light.itermcolors"},{"mode":"dark","href":"downloads/iterm/Opo Dark.itermcolors"},{"mode":"hc","href":"downloads/iterm/Opo High Contrast.itermcolors"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/iterm","readme":"https://github.com/IschaGast/opo-theme#iterm2"},{"name":"Windows Terminal","how":"Paste the schemes into the schemes array of settings.json.","copy":[{"label":"schemes","value":"  {\n    \"name\": \"Opo Light\",\n    \"background\": \"#fffbf3\",\n    \"foreground\": \"#191715\",\n    \"cursorColor\": \"#00507f\",\n    \"selectionBackground\": \"#d4ecff\",\n    \"black\": \"#191715\",\n    \"red\": \"#770800\",\n    \"green\": \"#003634\",\n    \"yellow\": \"#534400\",\n    \"blue\": \"#00507f\",\n    \"purple\": \"#6e006a\",\n    \"cyan\": \"#284a4f\",\n    \"white\": \"#f0ece4\",\n    \"brightBlack\": \"#6c655d\",\n    \"brightRed\": \"#391400\",\n    \"brightGreen\": \"#002821\",\n    \"brightYellow\": \"#403510\",\n    \"brightBlue\": \"#003064\",\n    \"brightPurple\": \"#5b233c\",\n    \"brightCyan\": \"#004748\",\n    \"brightWhite\": \"#f8f5ec\"\n  },\n  {\n    \"name\": \"Opo Dark\",\n    \"background\": \"#130e0a\",\n    \"foreground\": \"#f0e7cf\",\n    \"cursorColor\": \"#abd5ff\",\n    \"selectionBackground\": \"#001729\",\n    \"black\": \"#1f1a15\",\n    \"red\": \"#ffc4aa\",\n    \"green\": \"#d0f0e4\",\n    \"yellow\": \"#f9cb00\",\n    \"blue\": \"#abd5ff\",\n    \"purple\": \"#e3c6d8\",\n    \"cyan\": \"#b2f8ff\",\n    \"white\": \"#d4d1ca\",\n    \"brightBlack\": \"#bebdbb\",\n    \"brightRed\": \"#ffdfce\",\n    \"brightGreen\": \"#d6fff3\",\n    \"brightYellow\": \"#ffdd6b\",\n    \"brightBlue\": \"#b9d7ff\",\n    \"brightPurple\": \"#ffbdd3\",\n    \"brightCyan\": \"#acfbfa\",\n    \"brightWhite\": \"#f0e7cf\"\n  },\n  {\n    \"name\": \"Opo High Contrast\",\n    \"background\": \"#fffefd\",\n    \"foreground\": \"#000000\",\n    \"cursorColor\": \"#004e85\",\n    \"selectionBackground\": \"#d5ecff\",\n    \"black\": \"#000000\",\n    \"red\": \"#8c0000\",\n    \"green\": \"#062f2c\",\n    \"yellow\": \"#4e4400\",\n    \"blue\": \"#004e85\",\n    \"purple\": \"#742e55\",\n    \"cyan\": \"#004346\",\n    \"white\": \"#f1efec\",\n    \"brightBlack\": \"#3c342a\",\n    \"brightRed\": \"#6f0014\",\n    \"brightGreen\": \"#002820\",\n    \"brightYellow\": \"#493200\",\n    \"brightBlue\": \"#004683\",\n    \"brightPurple\": \"#59003b\",\n    \"brightCyan\": \"#003d3b\",\n    \"brightWhite\": \"#f9f7f5\"\n  }"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/windows-terminal","readme":"https://github.com/IschaGast/opo-theme#windows-terminal"},{"name":"Warp","how":"Run the install command, then pick Opo under Appearance > Themes.","copy":[{"label":"install command","value":"mkdir -p ~/.warp/themes && cd ~/.warp/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/warp/opo-$v.yaml; done"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/warp","readme":"https://github.com/IschaGast/opo-theme#warp"}]],["Apps",[{"name":"Raycast","how":"Add with one click (needs Raycast Pro), then pick it under Appearance.","raycast":true,"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/raycast","readme":"https://github.com/IschaGast/opo-theme#raycast"},{"name":"Firefox","how":"One add-on that follows the Firefox light/dark setting.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/firefox","readme":"https://github.com/IschaGast/opo-theme#firefox"},{"name":"Slack","how":"Copy the colors, then in Slack: Preferences > Appearance > Custom theme > Import.","copy":[{"label":"colors","each":true,"byMode":{"light":"#fffbf3, #00507f, #003831, #770800","dark":"#130e0a, #abd5ff, #85fee8, #946049","hc":"#fffefd, #004e85, #003730, #8c0000"}}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/slack","readme":"https://github.com/IschaGast/opo-theme#slack"},{"name":"Bear","how":"Replaces one of Bear’s bundled themes, as Bear only lists its own.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/bear","readme":"https://github.com/IschaGast/opo-theme#bear"},{"name":"Typora","how":"Run the install command, restart Typora and pick Opo from the Themes menu.","copy":[{"label":"install command","value":"mkdir -p ~/Library/\"Application Support\"/abnerworks.Typora/themes && cd ~/Library/\"Application Support\"/abnerworks.Typora/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/typora/opo-$v.css; done"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/typora","readme":"https://github.com/IschaGast/opo-theme#typora"}]],["Design",[{"name":"macOS colors","how":"Download a palette into ~/Library/Colors, then pick it in the color picker of any Mac app.","download":[{"mode":"light","href":"downloads/macos/Opo Light.clr"},{"mode":"dark","href":"downloads/macos/Opo Dark.clr"},{"mode":"hc","href":"downloads/macos/Opo High Contrast.clr"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/macos","readme":"https://github.com/IschaGast/opo-theme#macos-color-picker"},{"name":"Adobe","how":"Download swatches, then open them from the Swatches panel menu.","download":[{"mode":"light","href":"downloads/adobe/Opo Light.ase"},{"mode":"dark","href":"downloads/adobe/Opo Dark.ase"},{"mode":"hc","href":"downloads/adobe/Opo High Contrast.ase"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/adobe","readme":"https://github.com/IschaGast/opo-theme#adobe-illustrator-photoshop-indesign"},{"name":"Figma","how":"Download the tokens, then import them as variables, one file per mode.","download":[{"mode":"light","href":"downloads/figma/Opo Light.tokens.json"},{"mode":"dark","href":"downloads/figma/Opo Dark.tokens.json"},{"mode":"hc","href":"downloads/figma/Opo High Contrast.tokens.json"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/figma","readme":"https://github.com/IschaGast/opo-theme#figma"}]],["Slides and web",[{"name":"iA Presenter","how":"A custom theme folder with light and dark presets.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/ia-presenter","readme":"https://github.com/IschaGast/opo-theme#ia-presenter"},{"name":"Slidev","how":"A local Slidev theme: theme: ./path/to/dist/slidev.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/slidev","readme":"https://github.com/IschaGast/opo-theme#slidev"},{"name":"CSS","how":"Link opo.css for automatic light and dark, then use the --opo- custom properties.","copy":[{"label":"link tag","value":"\u003clink rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/IschaGast/opo-theme@v2.0.0/dist/css/opo.css\">"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/css","readme":"https://github.com/IschaGast/opo-theme#css"},{"name":"npm package","how":"Install from GitHub, then import the CSS in a bundler or read opo.json.","copy":[{"label":"install command","value":"npm install \"github:IschaGast/opo-theme#semver:^2.0.0\""},{"label":"CSS import","value":"@import \"opo-theme/dist/css/opo-light.css\";"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/json","readme":"https://github.com/IschaGast/opo-theme#use-in-another-project"}]]],"repo":"https://github.com/IschaGast/opo-theme","vars":{"light":{"--opo-blue":"#00507f","--opo-green":"#003831","--opo-amber":"#534400","--opo-red":"#770800","--opo-bg":"#fffbf3","--opo-bg-panel":"#f8f5ec","--opo-bg-hover":"#f0ece4","--opo-text":"#191715","--opo-text-mid":"#5d5043","--opo-text-faint":"#6c655d","--opo-accent":"#00507f","--opo-pass":"#003831","--opo-fail":"#770800","--opo-warn":"#534400","--opo-neutral":"#5d5043","--opo-syntax-keyword":"#191715","--opo-syntax-type":"#534400","--opo-syntax-comment":"#615c57","--opo-syntax-function":"#00507f","--opo-syntax-string":"#003831","--opo-error":"#770800","--opo-error-bg":"#ffe3dd","--opo-warning":"#534400","--opo-warning-bg":"#fff5d6","--opo-success":"#003831","--opo-success-bg":"#eafdf8","--opo-info":"#00507f","--opo-info-bg":"#d4ecff","--opo-neutral-bg":"#ffecda","--opo-text-on-fill":"#fffbf3","--opo-border":"#5d5043","--opo-border-muted":"color-mix(in srgb, #5d5043 35%, transparent)","--opo-focus":"#191715","--opo-focus-inner":"#fffbf3","--opo-focus-band":"#dbf0ff","--opo-link":"#00507f","--opo-code-bg":"#f8f5ec","--opo-shadow":"color-mix(in srgb, #000 12%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 18%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 40%, transparent)","--opo-selection":"#00507f","--opo-selection-text":"#fffbf3","--opo-accent-selection":"#d4ecff","--opo-accent-bg":"#d8eeff","--opo-accent-border":"#00507f","--opo-severity-critical":"#770800","--opo-severity-critical-bg":"#ffe3dd","--opo-severity-major":"#534400","--opo-severity-major-bg":"#fff5d6","--opo-severity-minor":"#00507f","--opo-severity-minor-bg":"#d4ecff","--opo-pass-bg":"#eafdf8","--opo-fail-bg":"#ffe3dd","--opo-warn-bg":"#fff5d6","--opo-border-light":"color-mix(in srgb, #5d5043 35%, transparent)"},"dark":{"--opo-blue":"#abd5ff","--opo-green":"#85fee8","--opo-amber":"#f9cb00","--opo-red":"#ffc4aa","--opo-bg":"#130e0a","--opo-bg-panel":"#19140f","--opo-bg-hover":"#1f1a15","--opo-text":"#f0e7cf","--opo-text-mid":"#d4d1ca","--opo-text-faint":"#bebdbb","--opo-accent":"#abd5ff","--opo-pass":"#85fee8","--opo-fail":"#ffc4aa","--opo-warn":"#f9cb00","--opo-neutral":"#d4d1ca","--opo-syntax-keyword":"#f0e7cf","--opo-syntax-type":"#f9cb00","--opo-syntax-comment":"#cfccc5","--opo-syntax-function":"#abd5ff","--opo-syntax-string":"#85fee8","--opo-error":"#ffc4aa","--opo-error-bg":"#290800","--opo-warning":"#f9cb00","--opo-warning-bg":"#2d2100","--opo-success":"#85fee8","--opo-success-bg":"#002721","--opo-info":"#abd5ff","--opo-info-bg":"#021626","--opo-neutral-bg":"#201c13","--opo-text-on-fill":"#130e0a","--opo-border":"#d4d1ca","--opo-border-muted":"color-mix(in srgb, #d4d1ca 35%, transparent)","--opo-focus":"#f0e7cf","--opo-focus-inner":"#130e0a","--opo-focus-band":"#0074a4","--opo-link":"#abd5ff","--opo-code-bg":"#19140f","--opo-shadow":"color-mix(in srgb, #000 40%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 60%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 60%, transparent)","--opo-selection":"#abd5ff","--opo-selection-text":"#130e0a","--opo-accent-selection":"#001729","--opo-accent-bg":"#001b2e","--opo-accent-border":"#abd5ff","--opo-severity-critical":"#ffc4aa","--opo-severity-critical-bg":"#290800","--opo-severity-major":"#f9cb00","--opo-severity-major-bg":"#2d2100","--opo-severity-minor":"#abd5ff","--opo-severity-minor-bg":"#021626","--opo-pass-bg":"#002721","--opo-fail-bg":"#290800","--opo-warn-bg":"#2d2100","--opo-border-light":"color-mix(in srgb, #d4d1ca 35%, transparent)"},"hc":{"--opo-blue":"#004e85","--opo-green":"#003730","--opo-amber":"#4e4400","--opo-red":"#8c0000","--opo-bg":"#fffefd","--opo-bg-panel":"#f9f7f5","--opo-bg-hover":"#f1efec","--opo-text":"#000000","--opo-text-mid":"#170c00","--opo-text-faint":"#3c342a","--opo-accent":"#004e85","--opo-pass":"#003730","--opo-fail":"#8c0000","--opo-warn":"#4e4400","--opo-neutral":"#170c00","--opo-syntax-keyword":"#000000","--opo-syntax-type":"#4e4400","--opo-syntax-comment":"#3e311f","--opo-syntax-function":"#004e85","--opo-syntax-string":"#003730","--opo-error":"#8c0000","--opo-error-bg":"#ffe6de","--opo-warning":"#4e4400","--opo-warning-bg":"#f2eacb","--opo-success":"#003730","--opo-success-bg":"#ebfffc","--opo-info":"#004e85","--opo-info-bg":"#d3ecff","--opo-neutral-bg":"#fff1de","--opo-text-on-fill":"#fffefd","--opo-border":"#170c00","--opo-border-muted":"color-mix(in srgb, #170c00 35%, transparent)","--opo-focus":"#000000","--opo-focus-inner":"#fffefd","--opo-focus-band":"#cceaff","--opo-link":"#004e85","--opo-code-bg":"#f9f7f5","--opo-shadow":"color-mix(in srgb, #000 12%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 18%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 40%, transparent)","--opo-selection":"#004e85","--opo-selection-text":"#fffefd","--opo-accent-selection":"#d5ecff","--opo-accent-bg":"#d4ecff","--opo-accent-border":"#004e85","--opo-severity-critical":"#8c0000","--opo-severity-critical-bg":"#ffe6de","--opo-severity-major":"#4e4400","--opo-severity-major-bg":"#f2eacb","--opo-severity-minor":"#004e85","--opo-severity-minor-bg":"#d3ecff","--opo-pass-bg":"#ebfffc","--opo-fail-bg":"#ffe6de","--opo-warn-bg":"#f2eacb","--opo-border-light":"color-mix(in srgb, #170c00 35%, transparent)"}},"sims":{"deuteranopia":{"#fffbf3":"#fefcf3","#f8f5ec":"#f8f5ec","#f0ece4":"#efede4","#191715":"#181715","#5d5043":"#585343","#6c655d":"#69675d","#00507f":"#283c7e","#003831":"#252832","#770800":"#332700","#534400":"#594502","#615c57":"#5f5d57","#003634":"#232735","#6e006a":"#102465","#284a4f":"#3c414f","#391400":"#261d00","#002821":"#1b1c22","#403510":"#413611","#003064":"#132563","#5b233c":"#32343b","#004748":"#2d3349","#d4ecff":"#dfe6ff","#130e0a":"#110f0a","#19140f":"#17150f","#1f1a15":"#1d1b15","#f0e7cf":"#f0e8d0","#d4d1ca":"#d4d2ca","#bebdbb":"#bebdbb","#abd5ff":"#bccbfe","#85fee8":"#d7dbea","#ffc4aa":"#e0d3aa","#f9cb00":"#ffce06","#cfccc5":"#cfcdc5","#d0f0e4":"#e7e6e5","#e3c6d8":"#cdcfd7","#b2f8ff":"#dde5ff","#ffdfce":"#efe7ce","#d6fff3":"#f3f3f4","#ffdd6b":"#ffe16e","#b9d7ff":"#c3d0fe","#ffbdd3":"#d0d1d2","#acfbfa":"#dee5fb","#001729":"#0a1129","#fffefd":"#fffefd","#f9f7f5":"#f8f7f5","#f1efec":"#f0efec","#000000":"#000000","#170c00":"#130f00","#3c342a":"#39362a","#004e85":"#253b84","#003730":"#242731","#8c0000":"#332700","#4e4400":"#574402","#3e311f":"#3a341f","#062f2c":"#21232d","#742e55":"#3f4353","#004346":"#2a3047","#6f0014":"#242012","#002820":"#1b1c21","#493200":"#463601","#004683":"#1e3582","#59003b":"#131c38","#003d3b":"#272c3c","#d5ecff":"#dfe6ff","#946049":"#786d49","#ffe3dd":"#efebdd","#fff5d6":"#fff6d7","#eafdf8":"#f7f7f8","#ffecda":"#f7f0da","#dbf0ff":"#e5ebff","#d8eeff":"#e2e9ff","#290800":"#161100","#2d2100":"#2d2301","#002721":"#1a1c22","#021626":"#0b1126","#201c13":"#201d13","#0074a4":"#3e56a4","#001b2e":"#0d142e","#ffe6de":"#f1edde","#f2eacb":"#f4ebcc","#ebfffc":"#f8f9fc","#d3ecff":"#dee6ff","#fff1de":"#faf4de","#cceaff":"#dae3ff"},"protanopia":{"#fffbf3":"#fdfbf3","#f8f5ec":"#f7f4ec","#f0ece4":"#eeece4","#191715":"#181715","#5d5043":"#555042","#6c655d":"#68655d","#00507f":"#3a4c82","#003831":"#313131","#770800":"#1b1400","#534400":"#543f00","#615c57":"#5e5c57","#003634":"#2e3034","#6e006a":"#00176f","#284a4f":"#44474f","#391400":"#1e1600","#002821":"#232321","#403510":"#3e330e","#003064":"#1e3067","#5b233c":"#262c3d","#004748":"#3c3f48","#d4ecff":"#e4ebff","#130e0a":"#100e0a","#19140f":"#16140f","#1f1a15":"#1c1a15","#f0e7cf":"#ede6ce","#d4d1ca":"#d3d1ca","#bebdbb":"#bebdbb","#abd5ff":"#c6d4ff","#85fee8":"#f0eee7","#ffc4aa":"#d2c8a8","#f9cb00":"#fcbc00","#cfccc5":"#ceccc5","#d0f0e4":"#eeebe4","#e3c6d8":"#c7cbd9","#b2f8ff":"#ecf1ff","#ffdfce":"#e7e1cd","#d6fff3":"#fbf9f3","#ffdd6b":"#fad665","#b9d7ff":"#cad8ff","#ffbdd3":"#c3c7d4","#acfbfa":"#eff2fa","#001729":"#10162a","#fffefd":"#fefefd","#f9f7f5":"#f8f7f5","#f1efec":"#f0efec","#000000":"#000000","#170c00":"#100c00","#3c342a":"#373429","#004e85":"#374b88","#003730":"#303030","#8c0000":"#151000","#4e4400":"#533e00","#3e311f":"#37311e","#062f2c":"#292a2c","#742e55":"#313a57","#004346":"#383c46","#6f0014":"#0d0f15","#002820":"#242320","#493200":"#403000","#004683":"#2f4486","#59003b":"#01103e","#003d3b":"#34363b","#d5ecff":"#e5ebff","#946049":"#6d6448","#ffe3dd":"#e8e6dd","#fff5d6":"#fdf3d4","#eafdf8":"#fbfaf8","#ffecda":"#f3ecd9","#dbf0ff":"#eaefff","#d8eeff":"#e7edff","#290800":"#0f0b00","#2d2100":"#2a1f00","#002721":"#222221","#021626":"#101527","#201c13":"#1e1c13","#0074a4":"#596ba7","#001b2e":"#131a2f","#ffe6de":"#ebe8dd","#f2eacb":"#f2e8c9","#ebfffc":"#fdfcfc","#d3ecff":"#e4ebff","#fff1de":"#f7f1dd","#cceaff":"#e1e9ff"},"tritanopia":{"#fffbf3":"#fffaf9","#f8f5ec":"#faf3f2","#f0ece4":"#f2ebea","#191715":"#1a1716","#5d5043":"#634d4c","#6c655d":"#6f6363","#00507f":"#005d5e","#003831":"#003b36","#770800":"#950006","#534400":"#63392f","#615c57":"#635b5b","#003634":"#003a35","#6e006a":"#770721","#284a4f":"#1e4d4b","#391400":"#460e0e","#002821":"#002a26","#403510":"#492f2a","#003064":"#003b40","#5b233c":"#65222b","#004748":"#004d47","#d4ecff":"#caf1f2","#130e0a":"#150d0d","#19140f":"#1b1313","#1f1a15":"#211919","#f0e7cf":"#f7e3e0","#d4d1ca":"#d6d0cf","#bebdbb":"#bfbdbc","#abd5ff":"#99dee2","#85fee8":"#6afff7","#ffc4aa":"#ffbcbc","#f9cb00":"#ffa98e","#cfccc5":"#d1cbca","#d0f0e4":"#caf1ec","#e3c6d8":"#e7c6cc","#b2f8ff":"#9ffffa","#ffdfce":"#ffdada","#d6fff3":"#cefffb","#ffdd6b":"#ffcabb","#b9d7ff":"#aadfe3","#ffbdd3":"#ffbbc4","#acfbfa":"#98fffa","#001729":"#001b1c","#fffefd":"#fffefe","#f9f7f5":"#faf7f6","#f1efec":"#f2eeee","#000000":"#000000","#170c00":"#1c0908","#3c342a":"#403231","#004e85":"#005c5e","#003730":"#003a35","#8c0000":"#b00001","#4e4400":"#5d392f","#3e311f":"#452d2c","#062f2c":"#00322e","#742e55":"#7f2e3a","#004346":"#004944","#6f0014":"#880007","#002820":"#002a25","#493200":"#582923","#004683":"#005458","#59003b":"#650212","#003d3b":"#00413c","#d5ecff":"#ccf1f2","#946049":"#a55959","#ffe3dd":"#ffe0e1","#fff5d6":"#fff0ec","#eafdf8":"#e6fefb","#ffecda":"#ffe8e7","#dbf0ff":"#d3f4f4","#d8eeff":"#cff2f3","#290800":"#330406","#2d2100":"#361b17","#002721":"#002925","#021626":"#001a1b","#201c13":"#231a19","#0074a4":"#008482","#001b2e":"#002021","#ffe6de":"#ffe3e4","#f2eacb":"#fae5e1","#ebfffc":"#e6fffe","#d3ecff":"#c9f1f2","#fff1de":"#ffedeb","#cceaff":"#c1eff0"}}};
 
 const MODES = { light: 'Light', dark: 'Dark', hc: 'High Contrast' };
 const STYLE = { keyword: 'bold', comment: 'italic' };
@@ -397,15 +411,15 @@ const UI_ROLES = [
   ['warn', 'Warning', 'Warnings (warn)'], ['neutral', 'Neutral', 'Borders, muted UI'],
 ];
 const HUE_ROLES = [
-  ['blue', 'Blue', 'Accent, info'], ['navy', 'Navy', 'Success, keywords'], ['orange', 'Orange', 'Error, strings'],
-  ['amber', 'Amber', 'Warning'], ['teal', 'Teal', 'Functions'], ['plum', 'Plum', 'Types'],
+  ['blue', 'Blue', 'Accent, info, functions'], ['green', 'Green', 'Success, strings'],
+  ['amber', 'Amber', 'Warning, types'], ['red', 'Red', 'Error'],
 ];
 const SYNTAX_ROLES = [
-  ['keyword', 'Keyword', 'Bold'], ['type', 'Type', 'Plum'], ['comment', 'Comment', 'Italic'],
-  ['function', 'Function', 'Teal'], ['string', 'String', 'Orange'],
+  ['keyword', 'Keyword', 'Text, bold'], ['type', 'Type', 'Amber'], ['comment', 'Comment', 'Italic'],
+  ['function', 'Function', 'Blue'], ['string', 'String', 'Green'],
 ];
 const ANSI_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
-const ANSI_AS = ['', 'orange', 'teal', 'amber', 'blue', 'raspberry', 'accent blue', ''];
+const ANSI_AS = ['', 'error', 'success', 'warning', 'info', '', '', ''];
 const BG_KEYS = ['bg', 'bgPanel', 'bgHover'];
 
 const state = { mode: 'light', vision: 'normal', file: 0 };
@@ -560,9 +574,9 @@ function renderTerminal(v) {
       'zsh'),
     el('div', { class: 'terminal', style: { background: see(v.ui.bg), color: see(v.ui.text) } },
       line(prompt(), t('npm run build')),
-      line(t('Validating contrast ratios...', 8)),
+      line(t('Validating contrast, color vision and design...', 8)),
       line(t('\u2713 ', 2), t(`${total} contrast checks pass`)),
-      line(t('\u2713 ', 2), t('CVD distance for every pair')),
+      line(t('\u2713 ', 2), t('WCAG 2 and APCA for every pair')),
       line(t('! ', 3, true), t('dist/ is out of date', 3)),
       line(),
       line(prompt(), t('git status --short')),
@@ -579,12 +593,12 @@ function renderTerminal(v) {
 
 function renderPrinciples(v) {
   const sum = (key) => Object.values(DATA.modes).reduce((n, m) => n + m.stats[key][1], 0);
-  const checks = sum('contrast') + sum('cvd') + sum('ansi');
+  const checks = sum('contrast') + sum('cvd') + sum('design') + sum('ansi');
   const cards = [
-    { title: 'Colorblind-safe', text: 'Blue and orange instead of green and red, after Okabe and Ito. Pairs that carry meaning stay apart under deuteranopia, protanopia and tritanopia.' },
-    { title: 'Perceptual by design', text: 'Every color is defined in OKLCH. Dark and High Contrast are derived by remapping lightness, so the relationships between colors hold in every variant.' },
-    { big: String(checks), title: 'checks at build time', text: `Contrast, color vision distance and terminal colors for all three variants. ${v.name} targets ${v.label}; the build fails if any pair drops below.`, link: ['Open the contrast grid', 'contrast/#variant=' + state.mode] },
-    { title: 'More than color', text: 'Five syntax colors on a lightness staircase, with bold keywords and italic comments, so tokens stay apart without relying on color (WCAG 1.4.1).' },
+    { title: 'Colorblind-safe', text: 'Error, warning, success and info, their message tints and the syntax colors stay apart under deuteranopia, protanopia and tritanopia, with a margin above the minimum.' },
+    { title: 'Ready for WCAG 3', text: 'Every color is defined in OKLCH and meets WCAG 2 and APCA, the contrast method proposed for WCAG 3: Lc 75 for body text and code in every variant, Lc 90 for body text in High Contrast.' },
+    { big: String(checks), title: 'checks at build time', text: `Contrast (WCAG and APCA), color vision distance, design checks and terminal colors for all three variants. ${v.name} targets ${v.label}; the build fails if any pair drops below.`, link: ['Open the contrast grid', 'contrast/#variant=' + state.mode] },
+    { title: 'More than color', text: 'Bold keywords and italic comments keep tokens apart without relying on color (WCAG 1.4.1), and every message has a label next to its color.' },
   ];
   $('principle-cards').replaceChildren(...cards.map(c => el('div', { class: 'card' },
     c.big ? el('div', { class: 'big' }, c.big) : null,

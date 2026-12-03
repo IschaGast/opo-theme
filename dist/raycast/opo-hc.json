@@ -5,17 +5,17 @@
   "name": "Opo High Contrast",
   "appearance": "light",
   "colors": {
-    "background": "#fdfaf3",
-    "backgroundSecondary": "#f9f5ed",
-    "text": "#13191f",
-    "selection": "#003c88",
-    "loader": "#003c88",
-    "red": "#6f3500",
-    "orange": "#492100",
-    "yellow": "#3e2a00",
-    "green": "#004c46",
-    "blue": "#001e4b",
-    "purple": "#003c88",
-    "magenta": "#59002b"
+    "background": "#fffefd",
+    "backgroundSecondary": "#f9f7f5",
+    "text": "#000000",
+    "selection": "#004e85",
+    "loader": "#004e85",
+    "red": "#8c0000",
+    "orange": "#6f0014",
+    "yellow": "#4e4400",
+    "green": "#062f2c",
+    "blue": "#004e85",
+    "purple": "#742e55",
+    "magenta": "#59003b"
   }
 }

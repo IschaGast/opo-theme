@@ -2,7 +2,7 @@
   "Name": "OPO-theme",
   "Version": 1,
   "Author": "Ischa Gast",
-  "Description": "Colorblind-safe, OKLCH-based accessible theme. Blue/orange instead of green/red (Okabe-Ito), warm off-white background, WCAG AA+ contrast throughout. https://github.com/IschaGast/opo-theme",
+  "Description": "Accessible, OKLCH-based theme: WCAG AA and APCA Lc 75 for all text, colorblind-safe semantic colors, warm off-white background. https://github.com/IschaGast/opo-theme",
   "Css": "opo-theme.css",
   "TitleFont": "Atkinson Hyperlegible Next",
   "BodyFont": "Atkinson Hyperlegible Next"

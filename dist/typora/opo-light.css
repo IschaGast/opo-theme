@@ -2,22 +2,22 @@
 /* https://github.com/IschaGast/opo-theme */
 
 :root {
-    --bg-color: #fbf8f2;
-    --text-color: #24292f;
-    --md-char-color: #5c646d;
-    --meta-content-color: #57606a;
-    --primary-color: #005ccc;
-    --primary-btn-border-color: #002c85;
+    --bg-color: #fffbf3;
+    --text-color: #191715;
+    --md-char-color: #6c655d;
+    --meta-content-color: #5d5043;
+    --primary-color: #00507f;
+    --primary-btn-border-color: #003831;
     --primary-btn-text-color: #ffffff;
-    --window-border: 1px solid #eeeae2;
-    --active-file-bg-color: #eeeae2;
-    --active-file-text-color: #24292f;
-    --active-file-border-color: #005ccc;
-    --side-bar-bg-color: #f5f2eb;
-    --item-hover-bg-color: #eeeae2;
-    --item-hover-text-color: #24292f;
-    --control-text-color: #57606a;
-    --select-text-bg-color: #005ccc;
+    --window-border: 1px solid #f0ece4;
+    --active-file-bg-color: #f0ece4;
+    --active-file-text-color: #191715;
+    --active-file-border-color: #00507f;
+    --side-bar-bg-color: #f8f5ec;
+    --item-hover-bg-color: #f0ece4;
+    --item-hover-text-color: #191715;
+    --control-text-color: #5d5043;
+    --select-text-bg-color: #00507f;
     --monospace: "Atkinson Hyperlegible Mono", "JetBrains Mono", "Fira Code", monospace;
 }
 
@@ -57,12 +57,12 @@ h1, h2, h3, h4, h5, h6 {
     cursor: text;
 }
 
-h1 { font-size: 2rem; padding-bottom: 0.3rem; border-bottom: 1px solid #eeeae2; }
-h2 { font-size: 1.625rem; padding-bottom: 0.3rem; border-bottom: 1px solid #eeeae2; }
+h1 { font-size: 2rem; padding-bottom: 0.3rem; border-bottom: 1px solid #f0ece4; }
+h2 { font-size: 1.625rem; padding-bottom: 0.3rem; border-bottom: 1px solid #f0ece4; }
 h3 { font-size: 1.375rem; }
 h4 { font-size: 1.125rem; }
 h5 { font-size: 1rem; }
-h6 { font-size: 1rem; color: #57606a; }
+h6 { font-size: 1rem; color: #5d5043; }
 
 /* ── Block elements ── */
 
@@ -71,16 +71,16 @@ p, blockquote, ul, ol, dl, table {
 }
 
 blockquote {
-    border-left: 4px solid #005ccc;
+    border-left: 4px solid #00507f;
     padding: 0 15px;
-    color: #57606a;
+    color: #5d5043;
 }
 
 hr {
     height: 2px;
     padding: 0;
     margin: 24px 0;
-    background-color: #eeeae2;
+    background-color: #f0ece4;
     border: 0 none;
 }
 
@@ -96,22 +96,22 @@ ol { padding-left: 30px; }
 
 /* ── Links and inline ── */
 
-a { color: #005ccc; text-decoration: none; }
+a { color: #00507f; text-decoration: none; }
 a:hover { text-decoration: underline; }
 
 strong { font-weight: bold; }
 
 /* Highlight: solid warn with bg-colored text, readable and clearly visible */
 mark {
-    background: #583500;
-    color: #fbf8f2;
+    background: #534400;
+    color: #fffbf3;
     padding: 1px 3px;
     border-radius: 2px;
 }
 
 sup.md-footnote {
-    background-color: #57606a;
-    color: #fbf8f2;
+    background-color: #5d5043;
+    color: #fffbf3;
     padding: 0 4px;
     border-radius: 2px;
     font-size: 0.8em;
@@ -126,25 +126,25 @@ table {
     border-spacing: 0;
 }
 
-table tr { border: 1px solid #eeeae2; }
-table tr:nth-child(2n), thead { background-color: #f5f2eb; }
+table tr { border: 1px solid #f0ece4; }
+table tr:nth-child(2n), thead { background-color: #f8f5ec; }
 
 table th {
     font-weight: bold;
-    border: 1px solid #eeeae2;
+    border: 1px solid #f0ece4;
     padding: 6px 13px;
 }
 
 table td {
-    border: 1px solid #eeeae2;
+    border: 1px solid #f0ece4;
     padding: 6px 13px;
 }
 
 /* ── Code ── */
 
 code, tt {
-    border: 1px solid #eeeae2;
-    background-color: #f5f2eb;
+    border: 1px solid #f0ece4;
+    background-color: #f8f5ec;
     border-radius: 3px;
     padding: 0 4px;
     font-size: 0.9em;
@@ -152,8 +152,8 @@ code, tt {
 }
 
 .md-fences, pre.md-fences {
-    background-color: #f5f2eb;
-    border: 1px solid #eeeae2;
+    background-color: #f8f5ec;
+    border: 1px solid #f0ece4;
     border-radius: 4px;
     margin: 15px 0;
     padding: 10px 10px 10px 30px;
@@ -163,38 +163,38 @@ code, tt {
 }
 
 .CodeMirror-gutters {
-    background: #f5f2eb;
-    border-right: 1px solid #eeeae2;
+    background: #f8f5ec;
+    border-right: 1px solid #f0ece4;
 }
 
 /* ── Syntax highlighting (CodeMirror) ── */
 
-.cm-s-inner .cm-keyword    { color: #002c85; font-weight: bold; }
-.cm-s-inner .cm-string     { color: #a75000; }
-.cm-s-inner .cm-string-2   { color: #a75000; }
-.cm-s-inner .cm-comment    { color: #5e5a55; font-style: italic; }
-.cm-s-inner .cm-number     { color: #a75000; }
-.cm-s-inner .cm-atom       { color: #002c85; }
-.cm-s-inner .cm-def        { color: #007570; }
-.cm-s-inner .cm-variable   { color: #24292f; }
-.cm-s-inner .cm-variable-2 { color: #75254e; }
-.cm-s-inner .cm-variable-3 { color: #75254e; }
-.cm-s-inner .cm-property   { color: #007570; }
-.cm-s-inner .cm-operator   { color: #57606a; }
-.cm-s-inner .cm-builtin    { color: #007570; }
-.cm-s-inner .cm-tag        { color: #002c85; }
-.cm-s-inner .cm-attribute  { color: #75254e; }
-.cm-s-inner .cm-header     { color: #002c85; font-weight: bold; }
-.cm-s-inner .cm-quote      { color: #5e5a55; }
-.cm-s-inner .cm-hr         { color: #eeeae2; }
-.cm-s-inner .cm-link       { color: #005ccc; }
-.cm-s-inner .cm-meta       { color: #5c646d; }
-.cm-s-inner .cm-bracket    { color: #57606a; }
-.cm-s-inner .cm-negative   { color: #a75000; }
-.cm-s-inner .cm-positive   { color: #007570; }
+.cm-s-inner .cm-keyword    { color: #191715; font-weight: bold; }
+.cm-s-inner .cm-string     { color: #003831; }
+.cm-s-inner .cm-string-2   { color: #003831; }
+.cm-s-inner .cm-comment    { color: #615c57; font-style: italic; }
+.cm-s-inner .cm-number     { color: #003831; }
+.cm-s-inner .cm-atom       { color: #191715; }
+.cm-s-inner .cm-def        { color: #00507f; }
+.cm-s-inner .cm-variable   { color: #191715; }
+.cm-s-inner .cm-variable-2 { color: #534400; }
+.cm-s-inner .cm-variable-3 { color: #534400; }
+.cm-s-inner .cm-property   { color: #00507f; }
+.cm-s-inner .cm-operator   { color: #5d5043; }
+.cm-s-inner .cm-builtin    { color: #00507f; }
+.cm-s-inner .cm-tag        { color: #191715; }
+.cm-s-inner .cm-attribute  { color: #534400; }
+.cm-s-inner .cm-header     { color: #191715; font-weight: bold; }
+.cm-s-inner .cm-quote      { color: #615c57; }
+.cm-s-inner .cm-hr         { color: #f0ece4; }
+.cm-s-inner .cm-link       { color: #00507f; }
+.cm-s-inner .cm-meta       { color: #6c655d; }
+.cm-s-inner .cm-bracket    { color: #5d5043; }
+.cm-s-inner .cm-negative   { color: #770800; }
+.cm-s-inner .cm-positive   { color: #00507f; }
 
 .CodeMirror div.CodeMirror-cursor {
-    border-left: 1px solid #005ccc;
+    border-left: 1px solid #00507f;
 }
 
 /* ── YAML front matter ── */
@@ -203,10 +203,10 @@ code, tt {
     padding: 1rem;
     font-size: 85%;
     line-height: 1.45;
-    background-color: #f5f2eb;
-    border: 1px solid #eeeae2;
+    background-color: #f8f5ec;
+    border: 1px solid #f0ece4;
     border-radius: 4px;
-    color: #57606a;
+    color: #5d5043;
     font-family: var(--monospace);
     margin-top: 0 !important;
 }
@@ -215,18 +215,18 @@ code, tt {
 
 *.in-text-selection, ::selection {
     background: var(--select-text-bg-color);
-    color: #fbf8f2;
+    color: #fffbf3;
 }
 
 .CodeMirror-selected {
-    background: #005ccc0f !important;
+    background: #d7eefff9 !important;
 }
 
 /* ── Sidebar ── */
 
 #typora-sidebar {
     box-shadow: none;
-    border-right: 1px solid #eeeae2;
+    border-right: 1px solid #f0ece4;
 }
 
 .mac-seamless-mode #typora-sidebar {
@@ -245,7 +245,7 @@ code, tt {
 /* ── Focus mode ── */
 
 .on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) * {
-    color: #5c646d !important;
+    color: #6c655d !important;
 }
 
 .on-focus-mode .md-end-block:not(.md-focus) img,
@@ -258,11 +258,11 @@ code, tt {
 kbd {
     padding: 2px 6px;
     font-size: 90%;
-    color: #24292f;
-    background-color: #f5f2eb;
-    border: 1px solid #eeeae2;
+    color: #191715;
+    background-color: #f8f5ec;
+    border: 1px solid #f0ece4;
     border-radius: 3px;
-    box-shadow: inset 0 -1px 0 #eeeae2;
+    box-shadow: inset 0 -1px 0 #f0ece4;
 }
 
 /* ── Scrollbars ── */

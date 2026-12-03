@@ -5,7 +5,7 @@
  * The page shows the palette per variant with OKLCH values and contrast,
  * live previews of an editor and a terminal, the build-time checks and the
  * supported apps with links to their files and install instructions. All
- * colors come from the derived variants, so the page cannot drift from the
+ * colors come from the variants, so the page cannot drift from the
  * themes. The contrast grid is published next to it at contrast/.
  *
  * The page itself lives in src/site/template.html; this file computes the
@@ -16,7 +16,7 @@
 import { readFileSync } from 'node:fs';
 import { formatHex, wcagContrast } from 'culori';
 import { hues } from '../palette.js';
-import { ansiPairs, contrastPairs, cvdPairs } from '../validate.js';
+import { ansiPairs, contrastPairs, cvdPairs, designChecks } from '../validate.js';
 import { fillTemplate, opoPageData } from './contrast.js';
 import { generateRaycastLink, generateRaycastTheme } from './raycast.js';
 import { slackStrings } from './slack.js';
@@ -142,6 +142,7 @@ function variantData(variant, ansi, mode) {
     stats: {
       contrast: count(results),
       cvd: count(cvdPairs(variant)),
+      design: count(designChecks(variant, mode)),
       ansi: count([...ansiResult.contrast, ...ansiResult.cvd]),
     },
     raycast: generateRaycastLink(generateRaycastTheme(variant, ansi, mode)),

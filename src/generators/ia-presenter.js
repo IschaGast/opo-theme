@@ -38,17 +38,17 @@ import { clampChroma, formatHex } from 'culori';
 
 const FONT = 'Atkinson Hyperlegible Next';
 
-// Accent2-6 have a single value for both light and dark slides, so each
-// uses an Opo hue at a mid lightness that keeps it at 3.4:1+ on both the
-// light and the dark background (WCAG 1.4.11 for charts, and slide text is
-// large text). Teal and gray differ in lightness so they stay apart under
-// protanopia; min CIEDE2000 between all accents under CVD simulation is 6.2.
+// Accent2-6 have a single value for both light and dark slides. WCAG 3:1
+// (1.4.11, for charts) holds on both backgrounds; APCA Lc 45 cannot hold on
+// both at once next to 3:1, so lightness and chroma are chosen for the
+// highest APCA on both sides (min Lc 41.6) with a CVD distance of 10.8
+// between all accents. The audit lists this as a known limit.
 const ACCENT_KEYS = [
-  ['Accent2', (ui) => ui.pass, 0.575],           // blue
-  ['Accent3', (ui) => ui.fail, 0.585],           // orange
-  ['Accent4', (ui, syn) => syn.function, 0.52],  // teal
-  ['Accent5', (ui, syn) => syn.type, 0.585],     // plum
-  ['Accent6', (ui) => ui.neutral, 0.62],         // gray
+  ['Accent2', (ui) => ui.pass, 0.63, 0.14],     // green
+  ['Accent3', (ui) => ui.fail, 0.67, 0.18],     // red
+  ['Accent4', (ui) => ui.warn, 0.65, 0.14],     // amber
+  ['Accent5', (ui) => ui.accent, 0.65, 0.06],   // blue
+  ['Accent6', (ui) => ui.neutral, 0.65, null],  // gray
 ];
 
 // Theme name must match the app-scaffolded folder name exactly
@@ -62,7 +62,7 @@ export function generateTemplateJson() {
     Version: 1,
     Author: 'Ischa Gast',
     Description:
-      'Colorblind-safe, OKLCH-based accessible theme. Blue/orange instead of green/red (Okabe-Ito), warm off-white background, WCAG AA+ contrast throughout. https://github.com/IschaGast/opo-theme',
+      'Accessible, OKLCH-based theme: WCAG AA and APCA Lc 75 for all text, colorblind-safe semantic colors, warm off-white background. https://github.com/IschaGast/opo-theme',
     Css: CSS_FILENAME,
     TitleFont: FONT,
     BodyFont: FONT,
@@ -96,8 +96,9 @@ function buildPreset(name, appearance, variants) {
   };
 
   // Accent2-6 are flat only, per the verified scaffold shape
-  for (const [slot, pick, l] of ACCENT_KEYS) {
-    preset[slot] = hex(clampChroma({ ...pick(light, lightSyn), l }, 'oklch'));
+  for (const [slot, pick, l, c] of ACCENT_KEYS) {
+    const base = pick(light, lightSyn);
+    preset[slot] = hex(clampChroma({ ...base, l, c: c ?? base.c }, 'oklch'));
   }
 
   return preset;

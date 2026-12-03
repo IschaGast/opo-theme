@@ -15,24 +15,22 @@
 
 import { readFileSync } from 'node:fs';
 import { formatHex, parse } from 'culori';
-import { tintAlpha } from '../palette.js';
 import { ansiPairs, contrastPairs, cvdPairs, CVD_SIMULATIONS } from '../validate.js';
 import { cssVariables, generateCssCombined } from './css.js';
 
 const TEMPLATE = new URL('../contrast/template.html', import.meta.url);
 const NAMES = { light: 'Light', dark: 'Dark', hc: 'High Contrast' };
 
-// How each composited background is drawn (see tintAlpha in palette.js)
-function backgroundNotes(mode) {
-  const t = tintAlpha[mode];
-  const pct = (a) => `${Math.round(Math.round(a * 255) / 255 * 100)}%`;
+// What each tinted background is (all are solid colors, see palette.js)
+function backgroundNotes() {
   return {
-    listSelection: `accent ${pct(t.listSelection)} over bgPanel`,
-    textSelection: `accent ${pct(t.textSelection)} over bg`,
-    passTint: `pass ${pct(t.highlight)} over bg`,
-    failTint: `fail ${pct(t.highlight)} over bg`,
-    warnTint: `warn ${pct(t.highlight)} over bg`,
-    neutralTint: `neutral ${pct(t.listSelection)} over bg`,
+    listSelection: 'list selection, drawn on bgPanel',
+    textSelection: 'text selection',
+    infoTint: 'info message',
+    passTint: 'success message, added line',
+    failTint: 'error message, removed line',
+    warnTint: 'warning message, search match',
+    neutralTint: 'neutral message',
   };
 }
 
@@ -48,7 +46,7 @@ function variantData(variant, ansi, mode) {
     label,
     ui: hex('ui'),
     syntax: hex('syntax'),
-    notes: backgroundNotes(mode),
+    notes: backgroundNotes(),
     contrast: results.map(r => ({ ...r, ratio: round(r.ratio) })),
     cvd: cvdPairs(variant).map(p => ({ ...p, d: round(p.d) })),
     ansi: {

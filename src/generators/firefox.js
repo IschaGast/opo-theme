@@ -14,7 +14,7 @@
  */
 
 import { formatHex } from 'culori';
-import { tintAlpha } from '../palette.js';
+import { tintHex } from '../variants.js';
 
 function hexAlpha(hexColor, a) {
   const aa = Math.round(a * 255).toString(16).padStart(2, '0');
@@ -62,7 +62,7 @@ function themeColors(variant, mode) {
     icons: p.textMid,
     icons_attention: p.accent,
     button_background_hover: p.bgHover,
-    button_background_active: hexAlpha(p.accent, tintAlpha[mode].textSelection),
+    button_background_active: tintHex(variant, 'textSelection'),
   };
 }
 

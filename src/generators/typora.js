@@ -8,7 +8,7 @@
  */
 
 import { formatHex } from 'culori';
-import { tintAlpha } from '../palette.js';
+import { tintHex } from '../variants.js';
 
 export function generateTypora(variant, mode) {
   const hex = (color) => formatHex(color);
@@ -20,10 +20,9 @@ export function generateTypora(variant, mode) {
 
   // Text selection is solid accent with bg-colored text (validated as
   // 'inverted'). Code blocks (bgPanel) draw selection behind syntax colors,
-  // so they get the accent tint validated over bgPanel instead.
-  const alpha = (a) => Math.round(a * 255).toString(16).padStart(2, '0');
+  // so they get the list selection tint, validated as drawn over bgPanel.
   const selectionBg = hex(ui.accent);
-  const codeSelectionBg = hex(ui.accent) + alpha(tintAlpha[mode].listSelection);
+  const codeSelectionBg = tintHex(variant, 'listSelection');
 
   return `/* Opo ${label} — Colorblind-safe accessible theme for Typora */
 /* https://github.com/IschaGast/opo-theme */

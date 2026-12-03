@@ -1,1 +1,1 @@
-raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20Dark&appearance=dark&colors=%23161410,%23191612,%23d1d7df,%2379afff,%2379afff,%23e08440,%23ffaf7a,%23dca331,%2333a397,%23498beb,%2374acff,%23cd718f
+raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20Dark&appearance=dark&colors=%23130e0a,%2319140f,%23f0e7cf,%23abd5ff,%23abd5ff,%23ffc4aa,%23ffdfce,%23f9cb00,%23d0f0e4,%23abd5ff,%23e3c6d8,%23ffbdd3

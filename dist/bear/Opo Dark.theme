@@ -1,16 +1,16 @@
 {
   "base": {
-    "text color": "#d1d7df",
-    "text secondary color": "#99a3ae",
-    "text tertiary color": "#979fa9",
-    "background color": "#161410",
-    "background secondary color": "#191612",
-    "background tertiary color": "#1c1a14",
-    "stroke color": "#1c1a14",
-    "accent color": "#79afff",
-    "search primary color": "#393122",
+    "text color": "#f0e7cf",
+    "text secondary color": "#d4d1ca",
+    "text tertiary color": "#bebdbb",
+    "background color": "#130e0a",
+    "background secondary color": "#19140f",
+    "background tertiary color": "#1f1a15",
+    "stroke color": "#1f1a15",
+    "accent color": "#abd5ff",
+    "search primary color": "#2d2100",
     "search secondary color": "$base.selection color",
-    "selection color": "#2a3340"
+    "selection color": "#001729"
   },
   "notes": {
     "title color": "$base.text color",
@@ -22,7 +22,7 @@
     "search background color": "$base.search primary color",
     "attachment background color": "$base.background secondary color",
     "encrypted token color": "$base.background tertiary color",
-    "selection background color": "#2a3340",
+    "selection background color": "#001b2e",
     "ribbon color": "$base.accent color",
     "toolbar": {
       "background color": "$base.background color",
@@ -32,14 +32,14 @@
     }
   },
   "sidebar": {
-    "text color": "#99a3ae",
-    "text secondary color": "#d1d7df",
-    "background color": "#191612",
-    "background secondary color": "#1c1a14",
+    "text color": "#d4d1ca",
+    "text secondary color": "#f0e7cf",
+    "background color": "#19140f",
+    "background secondary color": "#1f1a15",
     "stroke color": "$sidebar.background color",
-    "accent color": "#79afff",
-    "icon color": "#979fa9",
-    "selected icon color": "#d1d7df",
+    "accent color": "#abd5ff",
+    "icon color": "#bebdbb",
+    "selected icon color": "#f0e7cf",
     "toolbar": {
       "background color": "$sidebar.background color",
       "icon color": "$sidebar.icon color",
@@ -49,7 +49,7 @@
   "placeholder": {
     "background color": "$base.background color",
     "background stroke color": "$base.background tertiary color",
-    "shadow color": "#191612",
+    "shadow color": "#19140f",
     "stroke color": "$base.text tertiary color"
   },
   "editor": {
@@ -81,14 +81,14 @@
       "background color": "$base.background secondary color",
       "font": "RobotoMono-Regular",
       "syntax highlight": {
-        "comment": "#b8b4ae",
-        "constant": "#79afff",
-        "number": "#79afff",
-        "string": "#ea8d4a",
-        "entity": "#55c2bc",
-        "keyword": "#bad6ff",
-        "function": "#55c2bc",
-        "variable": "#ffa4cc"
+        "comment": "#cfccc5",
+        "constant": "#abd5ff",
+        "number": "#abd5ff",
+        "string": "#85fee8",
+        "entity": "#abd5ff",
+        "keyword": "#f0e7cf",
+        "function": "#abd5ff",
+        "variable": "#f9cb00"
       }
     },
     "task": {

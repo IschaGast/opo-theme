@@ -4,7 +4,7 @@
  */
 
 import { formatHex } from 'culori';
-import { tintAlpha } from '../palette.js';
+import { tintHex } from '../variants.js';
 
 function hex8(hexColor, alpha = 1.0) {
   const aa = Math.round(alpha * 255).toString(16).padStart(2, '0');
@@ -13,11 +13,11 @@ function hex8(hexColor, alpha = 1.0) {
 
 // Git and diagnostic status colors; the background is a validated tint
 // because Zed draws text on it (e.g. inline diagnostics)
-function statusColors(colors, tint) {
+function statusColors(colors, T) {
   const out = {};
-  for (const [name, color] of Object.entries(colors)) {
+  for (const [name, [color, tint]] of Object.entries(colors)) {
     out[name] = hex8(color);
-    out[`${name}.background`] = hex8(color, tint.highlight);
+    out[`${name}.background`] = T(tint);
     out[`${name}.border`] = hex8(color);
   }
   return out;
@@ -31,8 +31,8 @@ function generateZedVariant(variant, ansi, mode) {
 
   const label = mode === 'hc' ? 'High Contrast' : mode.charAt(0).toUpperCase() + mode.slice(1);
   const isDark = mode === 'dark';
-  // Tints with text on top stay within the validated alphas (palette.js)
-  const tint = tintAlpha[mode];
+  // Tints with text on top: translucent forms of the validated solid tints
+  const T = (name, strength = 1) => tintHex(variant, name, strength);
   const transparent = '#00000000';
 
   return {
@@ -54,9 +54,9 @@ function generateZedVariant(variant, ansi, mode) {
       'editor.indent_guide': hex8(p.neutral, 0.2),
       'editor.indent_guide_active': hex8(p.neutral),
       'editor.subheader.background': hex8(p.bgPanel),
-      'editor.document_highlight.read_background': hex8(p.accent, tint.textSelection / 2),
-      'editor.document_highlight.write_background': hex8(p.accent, tint.textSelection / 2),
-      'editor.document_highlight.bracket_background': hex8(p.accent, tint.textSelection / 2),
+      'editor.document_highlight.read_background': T('textSelection', 0.5),
+      'editor.document_highlight.write_background': T('textSelection', 0.5),
+      'editor.document_highlight.bracket_background': T('textSelection', 0.5),
 
       border: hex8(p.neutral, 0.35),
       'border.variant': hex8(p.neutral, 0.2),
@@ -72,17 +72,17 @@ function generateZedVariant(variant, ansi, mode) {
       'surface.background': hex8(p.bgPanel),
       'element.background': hex8(p.bgHover),
       'element.hover': hex8(p.bgHover),
-      'element.selected': hex8(p.accent, tint.listSelection),
-      'element.active': hex8(p.accent, tint.listSelection),
+      'element.selected': T('listSelection'),
+      'element.active': T('listSelection'),
       'element.disabled': hex8(p.bgHover),
       // Ghost elements are list rows and buttons without their own
       // background, e.g. the project panel
       'ghost_element.background': transparent,
       'ghost_element.hover': hex8(p.bgHover),
-      'ghost_element.selected': hex8(p.accent, tint.listSelection),
-      'ghost_element.active': hex8(p.accent, tint.listSelection),
+      'ghost_element.selected': T('listSelection'),
+      'ghost_element.active': T('listSelection'),
       'ghost_element.disabled': transparent,
-      'drop_target.background': hex8(p.accent, tint.listSelection),
+      'drop_target.background': T('listSelection'),
 
       'text': hex8(p.text),
       'text.muted': hex8(p.textMid),
@@ -108,18 +108,19 @@ function generateZedVariant(variant, ansi, mode) {
       // Cursor and selection; selection stays a tint because syntax colors
       // are drawn on top of it
       players: [
-        { cursor: hex8(p.accent), background: hex8(p.accent), selection: hex8(p.accent, tint.textSelection) },
+        { cursor: hex8(p.accent), background: hex8(p.accent), selection: T('textSelection') },
       ],
       // Rainbow brackets
-      accents: [p.accent, s.type, s.function, p.warn, p.textMid, s.keyword].map(c => hex8(c)),
+      accents: [p.accent, p.warn, p.pass, p.textMid, p.fail, s.keyword].map(c => hex8(c)),
 
       // Git and diagnostic status — mirrors the VS Code mapping so Zed
       // does not fall back to its low-contrast default yellow
       ...statusColors({
-        created: p.pass, modified: p.accent, deleted: p.fail, conflict: p.fail,
-        renamed: p.accent, ignored: p.textFaint, hidden: p.textFaint,
-        error: p.fail, warning: p.warn, info: p.accent, hint: p.textMid, success: p.pass,
-      }, tint),
+        created: [p.pass, 'passTint'], modified: [p.accent, 'infoTint'], deleted: [p.fail, 'failTint'],
+        conflict: [p.fail, 'failTint'], renamed: [p.accent, 'infoTint'], ignored: [p.textFaint, 'neutralTint'],
+        hidden: [p.textFaint, 'neutralTint'], error: [p.fail, 'failTint'], warning: [p.warn, 'warnTint'],
+        info: [p.accent, 'infoTint'], hint: [p.textMid, 'neutralTint'], success: [p.pass, 'passTint'],
+      }, T),
 
       'status_bar.background': hex8(p.bgPanel),
       'title_bar.background': hex8(p.bgPanel),
@@ -127,7 +128,7 @@ function generateZedVariant(variant, ansi, mode) {
       'tab_bar.background': hex8(p.bgPanel),
       'tab.active_background': hex8(p.bg),
       'tab.inactive_background': hex8(p.bgPanel),
-      'search.match_background': hex8(p.accent, 0.25),
+      'search.match_background': T('warnTint'),
       'panel.background': hex8(p.bgPanel),
       'scrollbar.thumb.background': hex8(p.neutral, 0.2),
       'scrollbar.thumb.hover_background': hex8(p.neutral, 0.35),

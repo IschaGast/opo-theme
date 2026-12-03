@@ -1,16 +1,16 @@
 {
   "base": {
-    "text color": "#13191f",
-    "text secondary color": "#353f4a",
-    "text tertiary color": "#3a424b",
-    "background color": "#fdfaf3",
-    "background secondary color": "#f9f5ed",
-    "background tertiary color": "#f4efe5",
-    "stroke color": "#f4efe5",
-    "accent color": "#003c88",
-    "search primary color": "#e5e0d6",
+    "text color": "#000000",
+    "text secondary color": "#170c00",
+    "text tertiary color": "#3c342a",
+    "background color": "#fffefd",
+    "background secondary color": "#f9f7f5",
+    "background tertiary color": "#f1efec",
+    "stroke color": "#f1efec",
+    "accent color": "#004e85",
+    "search primary color": "#f2eacb",
     "search secondary color": "$base.selection color",
-    "selection color": "#dadfe4"
+    "selection color": "#d5ecff"
   },
   "notes": {
     "title color": "$base.text color",
@@ -22,7 +22,7 @@
     "search background color": "$base.search primary color",
     "attachment background color": "$base.background secondary color",
     "encrypted token color": "$base.background tertiary color",
-    "selection background color": "#dfe3e6",
+    "selection background color": "#d4ecff",
     "ribbon color": "$base.accent color",
     "toolbar": {
       "background color": "$base.background color",
@@ -32,12 +32,12 @@
     }
   },
   "sidebar": {
-    "text color": "#d1d1d1",
+    "text color": "#dcdcdc",
     "text secondary color": "#ffffff",
     "background color": "#2e3235",
     "background secondary color": "#474747",
     "stroke color": "$sidebar.background color",
-    "accent color": "#003c88",
+    "accent color": "#004e85",
     "icon color": "#9FA09F",
     "selected icon color": "#FFFFFF",
     "toolbar": {
@@ -49,7 +49,7 @@
   "placeholder": {
     "background color": "$base.background color",
     "background stroke color": "$base.background tertiary color",
-    "shadow color": "#f9f5ed",
+    "shadow color": "#f9f7f5",
     "stroke color": "$base.text tertiary color"
   },
   "editor": {
@@ -81,14 +81,14 @@
       "background color": "$base.background secondary color",
       "font": "RobotoMono-Regular",
       "syntax highlight": {
-        "comment": "#3e3b35",
-        "constant": "#003c88",
-        "number": "#003c88",
-        "string": "#6f3500",
-        "entity": "#004c49",
-        "keyword": "#001e4b",
-        "function": "#004c49",
-        "variable": "#570034"
+        "comment": "#3e311f",
+        "constant": "#004e85",
+        "number": "#004e85",
+        "string": "#003730",
+        "entity": "#004e85",
+        "keyword": "#000000",
+        "function": "#004e85",
+        "variable": "#4e4400"
       }
     },
     "task": {

@@ -35,7 +35,16 @@ __OPO_CSS__
   p { margin: 0; }
   a { color: var(--opo-link); text-underline-offset: 0.15em; }
   a:focus-visible, button:focus-visible, select:focus-visible {
-    outline: 3px solid var(--opo-focus); outline-offset: 2px; border-radius: 4px;
+    outline: 3px solid var(--opo-focus); outline-offset: 6px;
+    box-shadow: 0 0 0 3px var(--opo-focus-inner), 0 0 0 6px var(--opo-focus-band);
+  }
+  /* Links in running text: a thinner band and outline (2px, still WCAG 2.4.13)
+     leave room for air inside the ring, within the same outer size, so it does
+     not cover the lines or words next to it. Inline padding does not move the
+     line; the negative margin keeps the words beside it in place. */
+  p a:focus-visible, li a:focus-visible {
+    padding: 5px 2px; margin-inline: -2px;
+    outline-width: 2px; outline-offset: 2px; box-shadow: 0 0 0 2px var(--opo-focus-band);
   }
   .mono { font-family: var(--mono); }
   .muted { color: var(--opo-text-mid); }
@@ -56,7 +65,7 @@ __OPO_CSS__
   .hero .meaning { color: var(--opo-text-mid); margin-top: 12px; max-width: 60ch; }
   .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   .button {
-    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 8px;
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 6px;
     font-weight: 700; text-decoration: none; border: 1px solid var(--opo-accent);
   }
   .button.primary { background: var(--opo-accent); color: var(--opo-text-on-fill); }
@@ -66,7 +75,12 @@ __OPO_CSS__
   .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; margin-top: 40px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
   .field > span { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--opo-text-mid); }
-  .segmented { display: inline-flex; border: 1px solid var(--opo-text-faint); border-radius: 8px; overflow: hidden; }
+  /* No overflow: hidden, which would clip the focus ring; the end buttons are
+     rounded instead, at the inner radius (6px outer minus the 1px border) */
+  .segmented { display: inline-flex; border: 1px solid var(--opo-text-faint); border-radius: 6px; }
+  .segmented button:first-child { border-radius: 5px 0 0 5px; }
+  .segmented button:last-child { border-radius: 0 5px 5px 0; }
+  .segmented button:focus-visible { position: relative; z-index: 1; }
   .segmented button {
     font: inherit; font-size: 0.95rem; padding: 8px 14px; border: 0; cursor: pointer;
     background: var(--opo-bg); color: var(--opo-text);
@@ -74,7 +88,7 @@ __OPO_CSS__
   .segmented button + button { border-left: 1px solid var(--opo-text-faint); }
   .segmented button[aria-pressed="true"] { background: var(--opo-accent); color: var(--opo-text-on-fill); font-weight: 700; }
   select {
-    font: inherit; font-size: 0.95rem; padding: 8px 12px; border-radius: 8px;
+    font: inherit; font-size: 0.95rem; padding: 8px 12px; border-radius: 6px;
     border: 1px solid var(--opo-text-faint); background: var(--opo-bg); color: var(--opo-text);
   }
 
@@ -207,7 +221,7 @@ __OPO_CSS__
 
   <section id="principles" class="wrap" aria-labelledby="principles-title">
     <h2 id="principles-title">How it is built</h2>
-    <p class="intro">Opo starts from a single light palette in OKLCH. Dark and High Contrast are derived from it, and every variant has to pass the same checks before any theme file is written.</p>
+    <p class="intro">Opo starts from a written accessibility spec. Each variant is defined in full in OKLCH, found by a search against that spec, and has to pass the same checks before any theme file is written.</p>
     <div class="principles" id="principle-cards"></div>
   </section>
 
@@ -216,7 +230,7 @@ __OPO_CSS__
     <p class="intro">Two layers, as in most current themes: named hues, and the roles built on them (error, warning, success, info and the surfaces and text). Each color has its hex and OKLCH value per variant and its contrast against that variant's background. The selected variant is highlighted.</p>
     <div class="scroll"><table id="palette-table"></table></div>
     <h3 style="margin-top: 40px">Terminal colors</h3>
-    <p class="intro" style="margin-bottom: 0">Red, green and magenta are remapped to orange, teal and raspberry, which stay apart under every type of color vision deficiency. Shown for the selected variant.</p>
+    <p class="intro" style="margin-bottom: 0">Red, green, yellow and blue are the error, success, warning and info colors. Every color is body text in a terminal (APCA Lc 75), and the six colors of each set stay apart under every type of color vision deficiency. Shown for the selected variant.</p>
     <div class="ansi" id="ansi"></div>
   </section>
 
@@ -247,15 +261,15 @@ const UI_ROLES = [
   ['warn', 'Warning', 'Warnings (warn)'], ['neutral', 'Neutral', 'Borders, muted UI'],
 ];
 const HUE_ROLES = [
-  ['blue', 'Blue', 'Accent, info'], ['navy', 'Navy', 'Success, keywords'], ['orange', 'Orange', 'Error, strings'],
-  ['amber', 'Amber', 'Warning'], ['teal', 'Teal', 'Functions'], ['plum', 'Plum', 'Types'],
+  ['blue', 'Blue', 'Accent, info, functions'], ['green', 'Green', 'Success, strings'],
+  ['amber', 'Amber', 'Warning, types'], ['red', 'Red', 'Error'],
 ];
 const SYNTAX_ROLES = [
-  ['keyword', 'Keyword', 'Bold'], ['type', 'Type', 'Plum'], ['comment', 'Comment', 'Italic'],
-  ['function', 'Function', 'Teal'], ['string', 'String', 'Orange'],
+  ['keyword', 'Keyword', 'Text, bold'], ['type', 'Type', 'Amber'], ['comment', 'Comment', 'Italic'],
+  ['function', 'Function', 'Blue'], ['string', 'String', 'Green'],
 ];
 const ANSI_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
-const ANSI_AS = ['', 'orange', 'teal', 'amber', 'blue', 'raspberry', 'accent blue', ''];
+const ANSI_AS = ['', 'error', 'success', 'warning', 'info', '', '', ''];
 const BG_KEYS = ['bg', 'bgPanel', 'bgHover'];
 
 const state = { mode: 'light', vision: 'normal', file: 0 };
@@ -410,9 +424,9 @@ function renderTerminal(v) {
       'zsh'),
     el('div', { class: 'terminal', style: { background: see(v.ui.bg), color: see(v.ui.text) } },
       line(prompt(), t('npm run build')),
-      line(t('Validating contrast ratios...', 8)),
+      line(t('Validating contrast, color vision and design...', 8)),
       line(t('\u2713 ', 2), t(`${total} contrast checks pass`)),
-      line(t('\u2713 ', 2), t('CVD distance for every pair')),
+      line(t('\u2713 ', 2), t('WCAG 2 and APCA for every pair')),
       line(t('! ', 3, true), t('dist/ is out of date', 3)),
       line(),
       line(prompt(), t('git status --short')),
@@ -429,12 +443,12 @@ function renderTerminal(v) {
 
 function renderPrinciples(v) {
   const sum = (key) => Object.values(DATA.modes).reduce((n, m) => n + m.stats[key][1], 0);
-  const checks = sum('contrast') + sum('cvd') + sum('ansi');
+  const checks = sum('contrast') + sum('cvd') + sum('design') + sum('ansi');
   const cards = [
-    { title: 'Colorblind-safe', text: 'Blue and orange instead of green and red, after Okabe and Ito. Pairs that carry meaning stay apart under deuteranopia, protanopia and tritanopia.' },
-    { title: 'Perceptual by design', text: 'Every color is defined in OKLCH. Dark and High Contrast are derived by remapping lightness, so the relationships between colors hold in every variant.' },
-    { big: String(checks), title: 'checks at build time', text: `Contrast, color vision distance and terminal colors for all three variants. ${v.name} targets ${v.label}; the build fails if any pair drops below.`, link: ['Open the contrast grid', 'contrast/#variant=' + state.mode] },
-    { title: 'More than color', text: 'Five syntax colors on a lightness staircase, with bold keywords and italic comments, so tokens stay apart without relying on color (WCAG 1.4.1).' },
+    { title: 'Colorblind-safe', text: 'Error, warning, success and info, their message tints and the syntax colors stay apart under deuteranopia, protanopia and tritanopia, with a margin above the minimum.' },
+    { title: 'Ready for WCAG 3', text: 'Every color is defined in OKLCH and meets WCAG 2 and APCA, the contrast method proposed for WCAG 3: Lc 75 for body text and code in every variant, Lc 90 for body text in High Contrast.' },
+    { big: String(checks), title: 'checks at build time', text: `Contrast (WCAG and APCA), color vision distance, design checks and terminal colors for all three variants. ${v.name} targets ${v.label}; the build fails if any pair drops below.`, link: ['Open the contrast grid', 'contrast/#variant=' + state.mode] },
+    { title: 'More than color', text: 'Bold keywords and italic comments keep tokens apart without relying on color (WCAG 1.4.1), and every message has a label next to its color.' },
   ];
   $('principle-cards').replaceChildren(...cards.map(c => el('div', { class: 'card' },
     c.big ? el('div', { class: 'big' }, c.big) : null,

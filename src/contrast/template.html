@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Opo Contrast Grid</title>
-<meta name="description" content="Every color pair in the Opo theme, with the WCAG contrast ratio and color vision deficiency checks enforced at build time.">
+<meta name="description" content="Every color pair in the Opo theme, with the WCAG contrast ratio, the APCA contrast and the color vision deficiency checks enforced at build time.">
 <style>
 __OPO_CSS__
 </style>
@@ -43,18 +43,26 @@ __OPO_CSS__
   .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; margin-top: 24px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
   .field > span { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--opo-text-mid); }
-  .segmented { display: inline-flex; border: 1px solid var(--opo-text-faint); border-radius: 8px; overflow: hidden; }
+  /* No overflow: hidden, which would clip the focus ring; the end buttons are
+     rounded instead, at the inner radius (6px outer minus the 1px border) */
+  .segmented { display: inline-flex; border: 1px solid var(--opo-text-faint); border-radius: 6px; }
+  .segmented button:first-child { border-radius: 5px 0 0 5px; }
+  .segmented button:last-child { border-radius: 0 5px 5px 0; }
+  .segmented button:focus-visible { position: relative; z-index: 1; }
   .segmented button {
     font: inherit; font-size: 0.95rem; padding: 8px 14px; border: 0; cursor: pointer;
     background: var(--opo-bg); color: var(--opo-text);
   }
   .segmented button + button { border-left: 1px solid var(--opo-text-faint); }
   .segmented button[aria-pressed="true"] { background: var(--opo-accent); color: var(--opo-text-on-fill); font-weight: 700; }
-  button:focus-visible, select:focus-visible, td:focus-visible {
-    outline: 3px solid var(--opo-focus); outline-offset: 2px;
+  button:focus-visible, select:focus-visible {
+    outline: 3px solid var(--opo-focus); outline-offset: 6px;
+    box-shadow: 0 0 0 3px var(--opo-focus-inner), 0 0 0 6px var(--opo-focus-band);
   }
+  /* Grid cells sit edge to edge: no gap, so the ring does not cover neighbors */
+  td:focus-visible { outline: 3px solid var(--opo-focus); outline-offset: 0; box-shadow: inset 0 0 0 3px var(--opo-focus-band); }
   select {
-    font: inherit; font-size: 0.95rem; padding: 8px 12px; border-radius: 8px;
+    font: inherit; font-size: 0.95rem; padding: 8px 12px; border-radius: 6px;
     border: 1px solid var(--opo-text-faint); background: var(--opo-bg); color: var(--opo-text);
   }
 
@@ -173,7 +181,7 @@ __OPO_CSS__
 
   <section aria-labelledby="grid-title">
     <h2 id="grid-title">Text on backgrounds</h2>
-    <p>Rows are text colors, columns are the surfaces they are drawn on, including selection and diff tints composited the way editors draw them. Each cell shows the WCAG 2 contrast ratio and the level it reaches.</p>
+    <p>Rows are text colors, columns are the surfaces they are drawn on, including selection and diff tints composited the way editors draw them. Each cell shows the WCAG 2 contrast ratio with the level it reaches, and the APCA contrast (Lc), proposed for WCAG 3. Body text and code need Lc 75 (High Contrast: Lc 90 for body text), secondary text Lc 60 (High Contrast: 75).</p>
     <div class="scroll"><table id="grid"></table></div>
     <div class="legend">
       <span><i class="l-tight"></i>5 lowest ratios in this variant</span>
@@ -302,11 +310,11 @@ function renderStats(v) {
 
   const tight = tightest(v);
   $('tightest').textContent = 'Closest to the target: ' +
-    tight.map(r => `${r.fg} on ${r.bg} (${r.ratio.toFixed(2)})`).join(', ') + '.';
+    tight.map(r => `${r.fg} on ${r.bg} (Lc ${r.lc.toFixed(1)}, needs ${r.lcMin})`).join(', ') + '.';
 }
 
 function tightest(v, n = 5) {
-  return [...v.contrast].filter(r => r.kind !== 'inverted').sort((a, b) => a.ratio - b.ratio).slice(0, n);
+  return [...v.contrast].filter(r => r.kind === 'ui' || r.kind === 'syntax').sort((a, b) => (a.lc - a.lcMin) - (b.lc - b.lcMin)).slice(0, n);
 }
 
 function cell(r, v, tightSet) {
@@ -317,18 +325,19 @@ function cell(r, v, tightSet) {
   if (!r.ok) classes.push('fail');
   if (tightSet.has(r)) classes.push('tight');
   if (state.onlyTight && headroom >= 1) classes.push('dim');
-  const label = `${r.fg} ${r.fgHex} on ${r.bg} ${r.bgHex}: ${r.ratio.toFixed(2)} to 1, ${grade(r.ratio)}, ${r.ok ? 'passes' : 'fails'} target ${v.target}`;
+  const label = `${r.fg} ${r.fgHex} on ${r.bg} ${r.bgHex}: ${r.ratio.toFixed(2)} to 1, ${grade(r.ratio)}, APCA Lc ${r.lc.toFixed(1)} (needs ${r.lcMin}), ${r.ok ? 'passes' : 'fails'}`;
   return el('td', {
     class: classes.join(' '), tabindex: '0', title: label, 'aria-label': label,
     style: { background: bg, color: fg },
   },
     el('span', { class: 'sample', style: { fontWeight: STYLE[r.fg] === 'bold' ? '700' : '', fontStyle: STYLE[r.fg] === 'italic' ? 'italic' : '' } }, 'Aa'),
     el('span', { class: 'ratio' }, r.ratio.toFixed(2) + ' ', el('span', { class: 'grade' }, r.ok ? grade(r.ratio) : 'Fail')),
+    el('span', { class: 'ratio' }, 'Lc ' + r.lc.toFixed(0)),
   );
 }
 
 function renderGrid(v) {
-  const main = v.contrast.filter(r => r.kind !== 'inverted');
+  const main = v.contrast.filter(r => r.kind === 'ui' || r.kind === 'syntax');
   const bgs = [...new Set(main.map(r => r.bg))];
   const tightSet = new Set(tightest(v));
   const byPair = new Map(main.map(r => [r.fg + '|' + r.bg, r]));

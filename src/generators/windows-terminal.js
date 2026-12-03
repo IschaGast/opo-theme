@@ -4,8 +4,7 @@
  * Note: Windows Terminal uses 'purple' instead of 'magenta'
  */
 
-import { formatHex, interpolate } from 'culori';
-import { tintAlpha } from '../palette.js';
+import { formatHex } from 'culori';
 
 function generateScheme(variant, ansi, mode) {
   const label = mode === 'hc' ? 'High Contrast' : mode.charAt(0).toUpperCase() + mode.slice(1);
@@ -16,8 +15,8 @@ function generateScheme(variant, ansi, mode) {
     foreground: formatHex(variant.ui.text),
     cursorColor: formatHex(variant.ui.accent),
     // No selection foreground here, so text keeps its color: use the
-    // validated accent tint, precomposited because the value is opaque
-    selectionBackground: formatHex(interpolate([variant.ui.bg, variant.ui.accent])(tintAlpha[mode].terminalSelection)),
+    // the validated selection tint (ANSI colors are checked on it)
+    selectionBackground: formatHex(variant.tints.textSelection),
     black: formatHex(ansi.normal[0]),
     red: formatHex(ansi.normal[1]),
     green: formatHex(ansi.normal[2]),

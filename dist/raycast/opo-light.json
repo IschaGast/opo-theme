@@ -5,17 +5,17 @@
   "name": "Opo Light",
   "appearance": "light",
   "colors": {
-    "background": "#fbf8f2",
-    "backgroundSecondary": "#f5f2eb",
-    "text": "#24292f",
-    "selection": "#005ccc",
-    "loader": "#005ccc",
-    "red": "#a75000",
-    "orange": "#844000",
-    "yellow": "#6d3a00",
-    "green": "#00756b",
-    "blue": "#002c85",
-    "purple": "#005ccc",
-    "magenta": "#782445"
+    "background": "#fffbf3",
+    "backgroundSecondary": "#f8f5ec",
+    "text": "#191715",
+    "selection": "#00507f",
+    "loader": "#00507f",
+    "red": "#770800",
+    "orange": "#391400",
+    "yellow": "#534400",
+    "green": "#003634",
+    "blue": "#00507f",
+    "purple": "#6e006a",
+    "magenta": "#5b233c"
   }
 }

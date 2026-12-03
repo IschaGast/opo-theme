@@ -10,9 +10,7 @@
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Source data
-import { light, syntax } from './src/palette.js';
-import { normal, bright } from './src/ansi.js';
+// Source data: every variant is defined in full in src/palette.js and src/ansi.js
 import { deriveVariant, deriveAnsi } from './src/variants.js';
 import { validateAll } from './src/validate.js';
 
@@ -62,25 +60,25 @@ function write(filePath, content) {
 }
 
 // ── Step 1: Derive variants ──
-console.log('\n🎨 Deriving variants from OKLCH palette...');
+console.log('\nLoading variants from the OKLCH palette...');
 const variants = {};
 const ansiSets = {};
 
 for (const mode of MODES) {
-  variants[mode] = deriveVariant(light, syntax, mode);
-  ansiSets[mode] = deriveAnsi(normal, bright, mode);
+  variants[mode] = deriveVariant(mode);
+  ansiSets[mode] = deriveAnsi(mode);
 }
 console.log('  Light, Dark, High Contrast — done');
 
 // ── Step 2: Validate contrast ratios ──
-console.log('\n🔍 Validating contrast ratios...');
+console.log('\nValidating contrast (WCAG 2 and APCA), color vision and design checks...');
 const allPassed = validateAll(variants, ansiSets);
 
 if (!allPassed) {
-  console.error('\n❌ Contrast validation FAILED. Fix palette before generating themes.');
+  console.error('\nValidation FAILED. Fix the palette (research/) before generating themes.');
   process.exit(1);
 }
-console.log('\n✅ All contrast ratios pass.');
+console.log('\nAll checks pass.');
 
 // ── Step 3: Generate all formats ──
 console.log('\n📦 Generating theme files...');

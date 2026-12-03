@@ -7,7 +7,7 @@
 
 import { formatHex, wcagContrast } from 'culori';
 import { scopeMap } from '../scopes.js';
-import { tintAlpha } from '../palette.js';
+import { tintHex } from '../variants.js';
 
 function hexAlpha(hexColor, a) {
   const aa = Math.round(a * 255).toString(16).padStart(2, '0');
@@ -35,16 +35,17 @@ export function generateTheme(variant, ansi, mode) {
     wcagContrast('#ffffff', bg) >= wcagContrast(p.bg, bg) ? '#ffffff' : p.bg;
 
   // Derive alpha colors
-  // Tints with text on top stay within the validated alphas (palette.js)
-  const tint = tintAlpha[mode];
-  const accentBg = hexAlpha(p.accent, tint.listSelection);
-  const accentSelection = hexAlpha(p.accent, tint.textSelection);
+  // Tints with text on top: translucent forms of the validated solid tints
+  // (palette.js), which composite to exactly those tints over the editor
+  const T = (name, strength = 1) => tintHex(variant, name, strength);
+  const accentBg = T('listSelection');
+  const accentSelection = T('textSelection');
   // Diff and merge draw a text tint on top of a line tint, so each gets half
-  const halfTint = (color) => hexAlpha(color, tint.highlight / 2);
+  const halfTint = (name) => T(name, 0.5);
   const borderLight = hexAlpha(p.neutral, 0.35);
-  const passBg = hexAlpha(p.pass, 0.08);
-  const failBg = hexAlpha(p.fail, 0.08);
-  const neutralBg = hexAlpha(p.neutral, 0.08);
+  const passBg = T('passTint', 0.5);
+  const failBg = T('failTint', 0.5);
+  const neutralBg = T('neutralTint', 0.5);
   const transparent = '#00000000';
   const shadow = isDark ? hexAlpha('#000000', 0.3) : hexAlpha('#000000', 0.08);
 
@@ -62,20 +63,20 @@ export function generateTheme(variant, ansi, mode) {
       // is solid accent with bg-colored text instead of a tint
       'editor.selectionBackground': isHc ? p.accent : accentSelection,
       ...(isHc ? { 'editor.selectionForeground': p.bg } : {}),
-      'editor.inactiveSelectionBackground': hexAlpha(p.accent, tint.textSelection / 2),
-      'editor.selectionHighlightBackground': hexAlpha(p.accent, tint.textSelection / 2),
+      'editor.inactiveSelectionBackground': T('textSelection', 0.5),
+      'editor.selectionHighlightBackground': T('textSelection', 0.5),
       'editor.selectionHighlightBorder': p.neutral,
-      'editor.wordHighlightBackground': hexAlpha(p.accent, tint.textSelection / 2),
+      'editor.wordHighlightBackground': T('textSelection', 0.5),
       'editor.wordHighlightBorder': p.neutral,
-      'editor.wordHighlightStrongBackground': hexAlpha(p.accent, tint.textSelection / 2),
+      'editor.wordHighlightStrongBackground': T('textSelection', 0.5),
       'editor.wordHighlightStrongBorder': p.accent,
       // Find matches: the current match is also selected, so it gets only a
       // border on top of the selection tint; other matches a light warn tint
       'editor.findMatchBackground': transparent,
       'editor.findMatchBorder': p.accent,
-      'editor.findMatchHighlightBackground': hexAlpha(p.warn, tint.highlight / 2),
+      'editor.findMatchHighlightBackground': T('warnTint', 0.5),
       'editor.findMatchHighlightBorder': p.warn,
-      'editor.findRangeHighlightBackground': hexAlpha(p.accent, tint.textSelection / 2),
+      'editor.findRangeHighlightBackground': T('textSelection', 0.5),
       'editorLink.activeForeground': p.accent,
       'editorInlayHint.foreground': p.textMid,
       'editorInlayHint.background': p.bgPanel,
@@ -86,9 +87,9 @@ export function generateTheme(variant, ansi, mode) {
       'editorUnnecessaryCode.border': p.textFaint,
       'editorHint.foreground': p.textMid,
       'editorBracketHighlight.foreground1': p.accent,
-      'editorBracketHighlight.foreground2': s.type,
-      'editorBracketHighlight.foreground3': s.function,
-      'editorBracketHighlight.foreground4': p.warn,
+      'editorBracketHighlight.foreground2': p.warn,
+      'editorBracketHighlight.foreground3': p.pass,
+      'editorBracketHighlight.foreground4': p.fail,
       'editorBracketHighlight.foreground5': p.textMid,
       'editorBracketHighlight.foreground6': s.keyword,
       'editorBracketHighlight.unexpectedBracket.foreground': p.fail,
@@ -98,7 +99,7 @@ export function generateTheme(variant, ansi, mode) {
       'editorIndentGuide.activeBackground': p.neutral,
       'editorLineNumber.foreground': p.textFaint,
       'editorLineNumber.activeForeground': p.text,
-      'editorBracketMatch.background': hexAlpha(p.accent, tint.textSelection / 2),
+      'editorBracketMatch.background': T('textSelection', 0.5),
       'editorBracketMatch.border': p.accent,
       'editorGutter.addedBackground': p.pass,
       'editorGutter.deletedBackground': p.fail,
@@ -108,20 +109,20 @@ export function generateTheme(variant, ansi, mode) {
       'editorInfo.foreground': p.accent,
 
       // Diff
-      'diffEditor.insertedTextBackground': halfTint(p.pass),
-      'diffEditor.removedTextBackground': halfTint(p.fail),
-      'diffEditor.insertedLineBackground': halfTint(p.pass),
-      'diffEditor.removedLineBackground': halfTint(p.fail),
-      'diffEditorGutter.insertedLineBackground': halfTint(p.pass),
-      'diffEditorGutter.removedLineBackground': halfTint(p.fail),
+      'diffEditor.insertedTextBackground': halfTint('passTint'),
+      'diffEditor.removedTextBackground': halfTint('failTint'),
+      'diffEditor.insertedLineBackground': halfTint('passTint'),
+      'diffEditor.removedLineBackground': halfTint('failTint'),
+      'diffEditorGutter.insertedLineBackground': halfTint('passTint'),
+      'diffEditorGutter.removedLineBackground': halfTint('failTint'),
       'diffEditorOverview.insertedForeground': p.pass,
       'diffEditorOverview.removedForeground': p.fail,
 
-      // Merge conflicts: blue/orange instead of the default green/blue
-      'merge.currentHeaderBackground': hexAlpha(p.accent, tint.highlight),
-      'merge.currentContentBackground': halfTint(p.accent),
-      'merge.incomingHeaderBackground': hexAlpha(p.fail, tint.highlight),
-      'merge.incomingContentBackground': halfTint(p.fail),
+      // Merge conflicts: current in blue (info), incoming in red (error)
+      'merge.currentHeaderBackground': T('infoTint'),
+      'merge.currentContentBackground': halfTint('infoTint'),
+      'merge.incomingHeaderBackground': T('failTint'),
+      'merge.incomingContentBackground': halfTint('failTint'),
       'merge.border': p.neutral,
       'editorOverviewRuler.currentContentForeground': p.accent,
       'editorOverviewRuler.incomingContentForeground': p.fail,
@@ -206,7 +207,7 @@ export function generateTheme(variant, ansi, mode) {
       'list.focusHighlightForeground': p.accent,
       'list.deemphasizedForeground': p.textFaint,
       'list.invalidItemForeground': p.fail,
-      'list.filterMatchBackground': hexAlpha(p.warn, tint.highlight),
+      'list.filterMatchBackground': T('warnTint'),
       'list.filterMatchBorder': p.warn,
 
       // Input
@@ -225,7 +226,8 @@ export function generateTheme(variant, ansi, mode) {
       // Button
       'button.background': p.accent,
       'button.foreground': contrastFg(p.accent),
-      'button.hoverBackground': hexAlpha(p.accent, 0.85),
+      // Lighter on hover, except in hc where that would drop below 7:1
+      'button.hoverBackground': isHc ? p.text : hexAlpha(p.accent, 0.85),
       'button.secondaryBackground': p.bgHover,
       'button.secondaryForeground': p.text,
       'button.secondaryHoverBackground': p.bgHover,
@@ -259,8 +261,8 @@ export function generateTheme(variant, ansi, mode) {
       'peekViewResult.lineForeground': p.textMid,
       'peekViewResult.selectionBackground': accentBg,
       'peekViewResult.selectionForeground': p.text,
-      'peekViewResult.matchHighlightBackground': hexAlpha(p.warn, tint.highlight),
-      'peekViewEditor.matchHighlightBackground': hexAlpha(p.warn, tint.highlight),
+      'peekViewResult.matchHighlightBackground': T('warnTint'),
+      'peekViewEditor.matchHighlightBackground': T('warnTint'),
 
       // Widgets: hover, suggest, find, quick input
       'editorWidget.background': p.bgPanel,
@@ -383,11 +385,11 @@ export function generateTheme(variant, ansi, mode) {
       'charts.foreground': p.text,
       'charts.lines': p.textMid,
       'charts.red': p.fail,
-      'charts.orange': p.fail,
+      'charts.orange': p.warn,
       'charts.yellow': p.warn,
       'charts.green': p.pass,
       'charts.blue': p.accent,
-      'charts.purple': s.type,
+      'charts.purple': a.normal[5],
 
       ...(isHc ? {
         // hc-light draws these borders everywhere; keep them on palette

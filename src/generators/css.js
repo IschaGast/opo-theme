@@ -3,7 +3,7 @@
  * Output: per-variant CSS files + combined with prefers-color-scheme
  *
  * Two layers, as in current themes and design systems:
- *   Hues       --opo-blue, --opo-orange, ...   primitive palette (palette.js)
+ *   Hues       --opo-blue, --opo-green, --opo-amber, --opo-red (palette.js)
  *   Base       --opo-bg, --opo-text, --opo-accent, ...  surfaces and text
  *   Roles      --opo-error, --opo-warning, --opo-success, --opo-info, with
  *              -bg tints, plus border, focus, link, selection, code, shadow
@@ -16,7 +16,7 @@
  */
 
 import { formatHex } from 'culori';
-import { elevation, hues, roles, severity } from '../palette.js';
+import { elevation, focusBand, hues, roles, severity } from '../palette.js';
 import { tintedBackgrounds } from '../validate.js';
 
 const kebab = (key) => key.replace(/([A-Z])/g, '-$1').toLowerCase();
@@ -27,9 +27,9 @@ function variantVars(variant, mode) {
   const pick = (path) => { const [group, key] = path.split('.'); return formatHex(variant[group][key]); };
   const mix = (color, alpha) => `color-mix(in srgb, ${color} ${Math.round(alpha * 100)}%, transparent)`;
   const lift = elevation[mode];
-  const tints = Object.fromEntries(Object.entries(tintedBackgrounds(variant, mode)).map(([k, c]) => [k, formatHex(c)]));
-  // Info (accent) uses the text selection tint, the other roles their highlight tint
-  const roleTint = (key) => ({ accent: tints.textSelection, pass: tints.passTint, fail: tints.failTint, warn: tints.warnTint })[key];
+  const tints = Object.fromEntries(Object.entries(tintedBackgrounds(variant)).map(([k, c]) => [k, formatHex(c)]));
+  // Each role has its own validated tint
+  const roleTint = (key) => ({ accent: tints.infoTint, pass: tints.passTint, fail: tints.failTint, warn: tints.warnTint })[key];
 
   return [
     ['Hues (primitive palette)', Object.entries(hues).map(([name, path]) => `--opo-${name}: ${pick(path)};`)],
@@ -41,14 +41,22 @@ function variantVars(variant, mode) {
         `--opo-${name}-bg: ${roleTint(key)};`,
       ]),
       `--opo-neutral-bg: ${tints.neutralTint};`,
-      // Text on a solid accent, error, warning or success fill
+      // Badges and labels: role text on its own -bg tint (e.g. --opo-error
+      // on --opo-error-bg), the same colors as messages. Text on a solid
+      // accent, error, warning or success fill (buttons):
       `--opo-text-on-fill: ${hex('bg')};`,
     ]],
     ['Interface', [
       `--opo-border: ${hex('neutral')};`,
       // Decorative only: below 3:1, so not for boundaries that must be seen
       `--opo-border-muted: ${mix(hex('neutral'), 0.35)};`,
-      `--opo-focus: ${hex('accent')};`,
+      // Focus ring, from the element outward: a gap in --opo-focus-inner, a
+      // band in --opo-focus-band and an outline in --opo-focus (see README).
+      // The outline reaches 3:1 against every surface and tint, the gap
+      // against every solid fill (validate.js, design checks)
+      `--opo-focus: ${hex('text')};`,
+      `--opo-focus-inner: ${hex('bg')};`,
+      `--opo-focus-band: ${focusBand[mode]};`,
       `--opo-link: ${hex('accent')};`,
       `--opo-code-bg: ${hex('bgPanel')};`,
       `--opo-shadow: ${mix('#000', lift.shadow)};`,
@@ -62,7 +70,7 @@ function variantVars(variant, mode) {
       `--opo-accent-bg: ${tints.listSelection};`,
       `--opo-accent-border: ${hex('accent')};`,
     ]],
-    ['Severity scale for issues and findings (critical and major differ mostly in lightness: add a label or icon)',
+    ['Severity scale for issues and findings (pair each with a label or icon)',
       Object.entries(severity).flatMap(([name, key]) => [
         `--opo-severity-${name}: ${hex(key)};`,
         `--opo-severity-${name}-bg: ${roleTint(key)};`,

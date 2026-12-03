@@ -3,148 +3,148 @@
 
 :root {
   /* Hues (primitive palette) */
-  --opo-blue: #005ccc;
-  --opo-navy: #002c85;
-  --opo-orange: #a75000;
-  --opo-amber: #583500;
-  --opo-teal: #007570;
-  --opo-plum: #75254e;
+  --opo-blue: #00507f;
+  --opo-green: #003831;
+  --opo-amber: #534400;
+  --opo-red: #770800;
 
   /* Surfaces, text and semantic base colors */
-  --opo-bg: #fbf8f2;
-  --opo-bg-panel: #f5f2eb;
-  --opo-bg-hover: #eeeae2;
-  --opo-text: #24292f;
-  --opo-text-mid: #57606a;
-  --opo-text-faint: #5c646d;
-  --opo-accent: #005ccc;
-  --opo-pass: #002c85;
-  --opo-fail: #a75000;
-  --opo-warn: #583500;
-  --opo-neutral: #57606a;
+  --opo-bg: #fffbf3;
+  --opo-bg-panel: #f8f5ec;
+  --opo-bg-hover: #f0ece4;
+  --opo-text: #191715;
+  --opo-text-mid: #5d5043;
+  --opo-text-faint: #6c655d;
+  --opo-accent: #00507f;
+  --opo-pass: #003831;
+  --opo-fail: #770800;
+  --opo-warn: #534400;
+  --opo-neutral: #5d5043;
 
   /* Syntax */
-  --opo-syntax-keyword: #002c85;
-  --opo-syntax-type: #75254e;
-  --opo-syntax-comment: #5e5a55;
-  --opo-syntax-function: #007570;
-  --opo-syntax-string: #a75000;
+  --opo-syntax-keyword: #191715;
+  --opo-syntax-type: #534400;
+  --opo-syntax-comment: #615c57;
+  --opo-syntax-function: #00507f;
+  --opo-syntax-string: #003831;
 
   /* Roles: error, warning, success and info, each with a tint */
-  --opo-error: #a75000;
-  --opo-error-bg: #f4ebde;
-  --opo-warning: #583500;
-  --opo-warning-bg: #eee9dd;
-  --opo-success: #002c85;
-  --opo-success-bg: #e6e8ea;
-  --opo-info: #005ccc;
-  --opo-info-bg: #e4eaef;
-  --opo-neutral-bg: #f1efea;
-  --opo-text-on-fill: #fbf8f2;
+  --opo-error: #770800;
+  --opo-error-bg: #ffe3dd;
+  --opo-warning: #534400;
+  --opo-warning-bg: #fff5d6;
+  --opo-success: #003831;
+  --opo-success-bg: #eafdf8;
+  --opo-info: #00507f;
+  --opo-info-bg: #d4ecff;
+  --opo-neutral-bg: #ffecda;
+  --opo-text-on-fill: #fffbf3;
 
   /* Interface */
-  --opo-border: #57606a;
-  --opo-border-muted: color-mix(in srgb, #57606a 35%, transparent);
-  --opo-focus: #005ccc;
-  --opo-link: #005ccc;
-  --opo-code-bg: #f5f2eb;
+  --opo-border: #5d5043;
+  --opo-border-muted: color-mix(in srgb, #5d5043 35%, transparent);
+  --opo-focus: #191715;
+  --opo-focus-inner: #fffbf3;
+  --opo-focus-band: #dbf0ff;
+  --opo-link: #00507f;
+  --opo-code-bg: #f8f5ec;
   --opo-shadow: color-mix(in srgb, #000 12%, transparent);
   --opo-shadow-strong: color-mix(in srgb, #000 18%, transparent);
   --opo-backdrop: color-mix(in srgb, #000 40%, transparent);
 
   /* Selection: solid with bg-colored text, or a tint where text keeps its color */
-  --opo-selection: #005ccc;
-  --opo-selection-text: #fbf8f2;
-  --opo-accent-selection: #e4eaef;
-  --opo-accent-bg: #e7e9e9;
-  --opo-accent-border: #005ccc;
+  --opo-selection: #00507f;
+  --opo-selection-text: #fffbf3;
+  --opo-accent-selection: #d4ecff;
+  --opo-accent-bg: #d8eeff;
+  --opo-accent-border: #00507f;
 
-  /* Severity scale for issues and findings (critical and major differ mostly in lightness: add a label or icon) */
-  --opo-severity-critical: #a75000;
-  --opo-severity-critical-bg: #f4ebde;
-  --opo-severity-major: #583500;
-  --opo-severity-major-bg: #eee9dd;
-  --opo-severity-minor: #005ccc;
-  --opo-severity-minor-bg: #e4eaef;
+  /* Severity scale for issues and findings (pair each with a label or icon) */
+  --opo-severity-critical: #770800;
+  --opo-severity-critical-bg: #ffe3dd;
+  --opo-severity-major: #534400;
+  --opo-severity-major-bg: #fff5d6;
+  --opo-severity-minor: #00507f;
+  --opo-severity-minor-bg: #d4ecff;
 
   /* Earlier names, kept so existing code keeps working (prefer the roles above) */
-  --opo-pass-bg: #e6e8ea;
-  --opo-fail-bg: #f4ebde;
-  --opo-warn-bg: #eee9dd;
-  --opo-border-light: color-mix(in srgb, #57606a 35%, transparent);
+  --opo-pass-bg: #eafdf8;
+  --opo-fail-bg: #ffe3dd;
+  --opo-warn-bg: #fff5d6;
+  --opo-border-light: color-mix(in srgb, #5d5043 35%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     /* Hues (primitive palette) */
-    --opo-blue: #79afff;
-    --opo-navy: #bad6ff;
-    --opo-orange: #ea8d4a;
-    --opo-amber: #f0c680;
-    --opo-teal: #55c2bc;
-    --opo-plum: #ffa4cc;
+    --opo-blue: #abd5ff;
+    --opo-green: #85fee8;
+    --opo-amber: #f9cb00;
+    --opo-red: #ffc4aa;
 
     /* Surfaces, text and semantic base colors */
-    --opo-bg: #161410;
-    --opo-bg-panel: #191612;
-    --opo-bg-hover: #1c1a14;
-    --opo-text: #d1d7df;
-    --opo-text-mid: #99a3ae;
-    --opo-text-faint: #979fa9;
-    --opo-accent: #79afff;
-    --opo-pass: #bad6ff;
-    --opo-fail: #ea8d4a;
-    --opo-warn: #f0c680;
-    --opo-neutral: #99a3ae;
+    --opo-bg: #130e0a;
+    --opo-bg-panel: #19140f;
+    --opo-bg-hover: #1f1a15;
+    --opo-text: #f0e7cf;
+    --opo-text-mid: #d4d1ca;
+    --opo-text-faint: #bebdbb;
+    --opo-accent: #abd5ff;
+    --opo-pass: #85fee8;
+    --opo-fail: #ffc4aa;
+    --opo-warn: #f9cb00;
+    --opo-neutral: #d4d1ca;
 
     /* Syntax */
-    --opo-syntax-keyword: #bad6ff;
-    --opo-syntax-type: #ffa4cc;
-    --opo-syntax-comment: #b8b4ae;
-    --opo-syntax-function: #55c2bc;
-    --opo-syntax-string: #ea8d4a;
+    --opo-syntax-keyword: #f0e7cf;
+    --opo-syntax-type: #f9cb00;
+    --opo-syntax-comment: #cfccc5;
+    --opo-syntax-function: #abd5ff;
+    --opo-syntax-string: #85fee8;
 
     /* Roles: error, warning, success and info, each with a tint */
-    --opo-error: #ea8d4a;
-    --opo-error-bg: #382719;
-    --opo-warning: #f0c680;
-    --opo-warning-bg: #393122;
-    --opo-success: #bad6ff;
-    --opo-success-bg: #303337;
-    --opo-info: #79afff;
-    --opo-info-bg: #2a3340;
-    --opo-neutral-bg: #303130;
-    --opo-text-on-fill: #161410;
+    --opo-error: #ffc4aa;
+    --opo-error-bg: #290800;
+    --opo-warning: #f9cb00;
+    --opo-warning-bg: #2d2100;
+    --opo-success: #85fee8;
+    --opo-success-bg: #002721;
+    --opo-info: #abd5ff;
+    --opo-info-bg: #021626;
+    --opo-neutral-bg: #201c13;
+    --opo-text-on-fill: #130e0a;
 
     /* Interface */
-    --opo-border: #99a3ae;
-    --opo-border-muted: color-mix(in srgb, #99a3ae 35%, transparent);
-    --opo-focus: #79afff;
-    --opo-link: #79afff;
-    --opo-code-bg: #191612;
+    --opo-border: #d4d1ca;
+    --opo-border-muted: color-mix(in srgb, #d4d1ca 35%, transparent);
+    --opo-focus: #f0e7cf;
+    --opo-focus-inner: #130e0a;
+    --opo-focus-band: #0074a4;
+    --opo-link: #abd5ff;
+    --opo-code-bg: #19140f;
     --opo-shadow: color-mix(in srgb, #000 40%, transparent);
     --opo-shadow-strong: color-mix(in srgb, #000 60%, transparent);
     --opo-backdrop: color-mix(in srgb, #000 60%, transparent);
 
     /* Selection: solid with bg-colored text, or a tint where text keeps its color */
-    --opo-selection: #79afff;
-    --opo-selection-text: #161410;
-    --opo-accent-selection: #2a3340;
-    --opo-accent-bg: #2c3541;
-    --opo-accent-border: #79afff;
+    --opo-selection: #abd5ff;
+    --opo-selection-text: #130e0a;
+    --opo-accent-selection: #001729;
+    --opo-accent-bg: #001b2e;
+    --opo-accent-border: #abd5ff;
 
-    /* Severity scale for issues and findings (critical and major differ mostly in lightness: add a label or icon) */
-    --opo-severity-critical: #ea8d4a;
-    --opo-severity-critical-bg: #382719;
-    --opo-severity-major: #f0c680;
-    --opo-severity-major-bg: #393122;
-    --opo-severity-minor: #79afff;
-    --opo-severity-minor-bg: #2a3340;
+    /* Severity scale for issues and findings (pair each with a label or icon) */
+    --opo-severity-critical: #ffc4aa;
+    --opo-severity-critical-bg: #290800;
+    --opo-severity-major: #f9cb00;
+    --opo-severity-major-bg: #2d2100;
+    --opo-severity-minor: #abd5ff;
+    --opo-severity-minor-bg: #021626;
 
     /* Earlier names, kept so existing code keeps working (prefer the roles above) */
-    --opo-pass-bg: #303337;
-    --opo-fail-bg: #382719;
-    --opo-warn-bg: #393122;
-    --opo-border-light: color-mix(in srgb, #99a3ae 35%, transparent);
+    --opo-pass-bg: #002721;
+    --opo-fail-bg: #290800;
+    --opo-warn-bg: #2d2100;
+    --opo-border-light: color-mix(in srgb, #d4d1ca 35%, transparent);
   }
 }
