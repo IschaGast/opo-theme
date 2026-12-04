@@ -159,6 +159,67 @@
 
 </style>
 <style>
+@media (prefers-contrast: more) {
+  :root:not([data-mode]) {
+    --opo-blue: #004e85;
+    --opo-green: #003730;
+    --opo-amber: #4e4400;
+    --opo-red: #8c0000;
+    --opo-bg: #fffefd;
+    --opo-bg-panel: #f9f7f5;
+    --opo-bg-hover: #f1efec;
+    --opo-text: #000000;
+    --opo-text-mid: #170c00;
+    --opo-text-faint: #3c342a;
+    --opo-accent: #004e85;
+    --opo-pass: #003730;
+    --opo-fail: #8c0000;
+    --opo-warn: #4e4400;
+    --opo-neutral: #170c00;
+    --opo-syntax-keyword: #000000;
+    --opo-syntax-type: #4e4400;
+    --opo-syntax-comment: #3e311f;
+    --opo-syntax-function: #004e85;
+    --opo-syntax-string: #003730;
+    --opo-error: #8c0000;
+    --opo-error-bg: #ffe6de;
+    --opo-warning: #4e4400;
+    --opo-warning-bg: #f2eacb;
+    --opo-success: #003730;
+    --opo-success-bg: #ebfffc;
+    --opo-info: #004e85;
+    --opo-info-bg: #d3ecff;
+    --opo-neutral-bg: #fff1de;
+    --opo-text-on-fill: #fffefd;
+    --opo-border: #170c00;
+    --opo-border-muted: color-mix(in srgb, #170c00 35%, transparent);
+    --opo-focus: #000000;
+    --opo-focus-inner: #fffefd;
+    --opo-focus-band: #cceaff;
+    --opo-link: #004e85;
+    --opo-code-bg: #f9f7f5;
+    --opo-shadow: color-mix(in srgb, #000 12%, transparent);
+    --opo-shadow-strong: color-mix(in srgb, #000 18%, transparent);
+    --opo-backdrop: color-mix(in srgb, #000 40%, transparent);
+    --opo-selection: #004e85;
+    --opo-selection-text: #fffefd;
+    --opo-accent-selection: #d5ecff;
+    --opo-accent-bg: #d4ecff;
+    --opo-accent-border: #004e85;
+    --opo-severity-critical: #8c0000;
+    --opo-severity-critical-bg: #ffe6de;
+    --opo-severity-major: #4e4400;
+    --opo-severity-major-bg: #f2eacb;
+    --opo-severity-minor: #004e85;
+    --opo-severity-minor-bg: #d3ecff;
+    --opo-pass-bg: #ebfffc;
+    --opo-fail-bg: #ffe6de;
+    --opo-warn-bg: #f2eacb;
+    --opo-border-light: color-mix(in srgb, #170c00 35%, transparent);
+  }
+}
+</style>
+<style>
 :root { --ansi-0: #191715; --ansi-1: #770800; --ansi-2: #003634; --ansi-3: #534400; --ansi-4: #00507f; --ansi-5: #6e006a; --ansi-6: #284a4f; --ansi-7: #f0ece4; --ansi-8: #6c655d; --ansi-9: #391400; --ansi-10: #002821; --ansi-11: #403510; --ansi-12: #003064; --ansi-13: #5b233c; --ansi-14: #004748; --ansi-15: #f8f5ec; }
 @media (prefers-color-scheme: dark) {
   :root { --ansi-0: #1f1a15; --ansi-1: #ffc4aa; --ansi-2: #d0f0e4; --ansi-3: #f9cb00; --ansi-4: #abd5ff; --ansi-5: #e3c6d8; --ansi-6: #b2f8ff; --ansi-7: #d4d1ca; --ansi-8: #bebdbb; --ansi-9: #ffdfce; --ansi-10: #d6fff3; --ansi-11: #ffdd6b; --ansi-12: #b9d7ff; --ansi-13: #ffbdd3; --ansi-14: #acfbfa; --ansi-15: #f0e7cf; }
@@ -175,6 +236,13 @@
   }
   :root[data-mode="light"], :root[data-mode="hc"] { color-scheme: light; }
   :root[data-mode="dark"] { color-scheme: dark; }
+  /* Edges: subtle in Light and Dark; in High Contrast every surface gets a
+     hard edge in the border color, as high contrast modes do */
+  :root { --edge: var(--opo-bg-hover); --card-edge: transparent; }
+  :root[data-mode="hc"] { --edge: var(--opo-border); --card-edge: var(--opo-border); }
+  @media (prefers-contrast: more) {
+    :root:not([data-mode]) { --edge: var(--opo-border); --card-edge: var(--opo-border); }
+  }
 
   * { box-sizing: border-box; }
   @media (prefers-reduced-motion: no-preference) {
@@ -219,7 +287,7 @@
   .intro { color: var(--opo-text-mid); max-width: 64ch; margin: 10px 0 28px; }
 
   /* Navigation */
-  .site-nav { border-bottom: 1px solid var(--opo-bg-hover); }
+  .site-nav { border-bottom: 1px solid var(--edge); }
   .site-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; min-height: 60px; margin: 0 auto; padding: 0 16px; list-style: none; }
   .site-nav li:first-child { margin-right: auto; }
   .site-nav a { display: inline-block; padding: 8px 0; color: var(--opo-text-mid); text-decoration: none; }
@@ -262,7 +330,7 @@
 
   /* Previews: no overflow: hidden on the window, so focus rings show */
   .previews { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin: 24px 0 0; }
-  .window { margin: 0; border: 1px solid var(--opo-bg-hover); border-radius: 12px; min-width: 0; background: var(--opo-bg); }
+  .window { margin: 0; border: 1px solid var(--edge); border-radius: 12px; min-width: 0; background: var(--opo-bg); }
   .bar {
     display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 12px; min-height: 38px;
     font-size: 0.85rem; background: var(--opo-bg-hover); color: var(--opo-text-mid); border-radius: 11px 11px 0 0;
@@ -307,7 +375,7 @@
 
   /* Principles */
   .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-  .card { background: var(--opo-bg-panel); border-radius: 12px; padding: 20px; }
+  .card { background: var(--opo-bg-panel); border: 1px solid var(--card-edge); border-radius: 12px; padding: 20px; }
   .card h3 { margin-bottom: 8px; }
   .card p { color: var(--opo-text-mid); font-size: 0.98rem; }
   .card .big { display: block; font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 8px; color: var(--opo-text); }
@@ -315,18 +383,18 @@
   .card a { font-weight: 700; }
 
   /* Tables */
-  .scroll { overflow-x: auto; border: 1px solid var(--opo-bg-hover); border-radius: 12px; }
+  .scroll { overflow-x: auto; border: 1px solid var(--edge); border-radius: 12px; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   caption { text-align: left; font-weight: 700; font-size: 0.85rem; color: var(--opo-text-mid); padding: 14px 14px 8px; }
-  table + table { border-top: 1px solid var(--opo-bg-hover); }
+  table + table { border-top: 1px solid var(--edge); }
   th, td { text-align: left; padding: 10px 14px; vertical-align: middle; }
   thead th { font-size: 0.85rem; background: var(--opo-bg-panel); white-space: nowrap; }
-  tbody tr + tr > * { border-top: 1px solid var(--opo-bg-hover); }
+  tbody tr + tr > * { border-top: 1px solid var(--edge); }
   tbody th { font-weight: 700; white-space: nowrap; }
   tbody th small, td small { display: block; font-weight: 400; color: var(--opo-text-mid); font-size: 0.82rem; }
   td small { font-family: var(--mono); }
   .swatch-cell { display: flex; gap: 10px; align-items: center; min-width: 190px; }
-  .swatch { width: 36px; height: 36px; border-radius: 8px; flex: none; border: 1px solid var(--opo-bg-hover); }
+  .swatch { width: 36px; height: 36px; border-radius: 8px; flex: none; border: 1px solid var(--edge); }
   /* The chosen variant's column, marked in words as well */
   :root[data-mode="light"] .m-light, :root[data-mode="dark"] .m-dark, :root[data-mode="hc"] .m-hc { background: var(--opo-bg-panel); }
   :root[data-mode="light"] thead .m-light, :root[data-mode="dark"] thead .m-dark, :root[data-mode="hc"] thead .m-hc { box-shadow: inset 0 -3px 0 var(--opo-accent); }
@@ -335,7 +403,7 @@
   /* Apps */
   .group-title { font-size: 1.2rem; margin: 40px 0 12px; }
   .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-  .app { background: var(--opo-bg-panel); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .app { background: var(--opo-bg-panel); border: 1px solid var(--card-edge); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   .app h4 { font-size: 1.05rem; }
   .app p { color: var(--opo-text-mid); font-size: 0.95rem; }
   .row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -347,7 +415,7 @@
   .app details .button { margin-bottom: 8px; }
   .copied { font-size: 0.9rem; color: var(--opo-success); }
 
-  footer { margin-top: 96px; border-top: 1px solid var(--opo-bg-hover); padding: 28px 0 48px; color: var(--opo-text-mid); font-size: 0.95rem; }
+  footer { margin-top: 96px; border-top: 1px solid var(--edge); padding: 28px 0 48px; color: var(--opo-text-mid); font-size: 0.95rem; }
 
   @media (max-width: 900px) {
     .previews { grid-template-columns: minmax(0, 1fr); }
@@ -803,7 +871,7 @@ function apply() {
 
 let saved = null;
 try { saved = localStorage.getItem('opo-variant'); } catch (e) { /* storage blocked */ }
-state.mode = saved in DATA.vars ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+state.mode = saved in DATA.vars ? saved : (matchMedia('(prefers-contrast: more)').matches ? 'hc' : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
 for (const button of document.querySelectorAll('button[data-mode]')) {
   button.addEventListener('click', () => { state.mode = button.dataset.mode; apply(); });

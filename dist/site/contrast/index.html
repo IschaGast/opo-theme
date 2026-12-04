@@ -159,6 +159,67 @@
 
 </style>
 <style>
+@media (prefers-contrast: more) {
+  :root:not([data-mode]) {
+    --opo-blue: #004e85;
+    --opo-green: #003730;
+    --opo-amber: #4e4400;
+    --opo-red: #8c0000;
+    --opo-bg: #fffefd;
+    --opo-bg-panel: #f9f7f5;
+    --opo-bg-hover: #f1efec;
+    --opo-text: #000000;
+    --opo-text-mid: #170c00;
+    --opo-text-faint: #3c342a;
+    --opo-accent: #004e85;
+    --opo-pass: #003730;
+    --opo-fail: #8c0000;
+    --opo-warn: #4e4400;
+    --opo-neutral: #170c00;
+    --opo-syntax-keyword: #000000;
+    --opo-syntax-type: #4e4400;
+    --opo-syntax-comment: #3e311f;
+    --opo-syntax-function: #004e85;
+    --opo-syntax-string: #003730;
+    --opo-error: #8c0000;
+    --opo-error-bg: #ffe6de;
+    --opo-warning: #4e4400;
+    --opo-warning-bg: #f2eacb;
+    --opo-success: #003730;
+    --opo-success-bg: #ebfffc;
+    --opo-info: #004e85;
+    --opo-info-bg: #d3ecff;
+    --opo-neutral-bg: #fff1de;
+    --opo-text-on-fill: #fffefd;
+    --opo-border: #170c00;
+    --opo-border-muted: color-mix(in srgb, #170c00 35%, transparent);
+    --opo-focus: #000000;
+    --opo-focus-inner: #fffefd;
+    --opo-focus-band: #cceaff;
+    --opo-link: #004e85;
+    --opo-code-bg: #f9f7f5;
+    --opo-shadow: color-mix(in srgb, #000 12%, transparent);
+    --opo-shadow-strong: color-mix(in srgb, #000 18%, transparent);
+    --opo-backdrop: color-mix(in srgb, #000 40%, transparent);
+    --opo-selection: #004e85;
+    --opo-selection-text: #fffefd;
+    --opo-accent-selection: #d5ecff;
+    --opo-accent-bg: #d4ecff;
+    --opo-accent-border: #004e85;
+    --opo-severity-critical: #8c0000;
+    --opo-severity-critical-bg: #ffe6de;
+    --opo-severity-major: #4e4400;
+    --opo-severity-major-bg: #f2eacb;
+    --opo-severity-minor: #004e85;
+    --opo-severity-minor-bg: #d3ecff;
+    --opo-pass-bg: #ebfffc;
+    --opo-fail-bg: #ffe6de;
+    --opo-warn-bg: #f2eacb;
+    --opo-border-light: color-mix(in srgb, #170c00 35%, transparent);
+  }
+}
+</style>
+<style>
   /* The page's own colors are Opo's custom properties (opo.css above, light
      and dark follow the system); each pair is drawn in its own colors. The
      script only shows the chosen variant and simulates the chosen vision. */
@@ -169,6 +230,13 @@
   }
   :root[data-mode="light"], :root[data-mode="hc"] { color-scheme: light; }
   :root[data-mode="dark"] { color-scheme: dark; }
+  /* Edges: subtle in Light and Dark; in High Contrast every surface gets a
+     hard edge in the border color, as high contrast modes do */
+  :root { --edge: var(--opo-bg-hover); --card-edge: transparent; }
+  :root[data-mode="hc"] { --edge: var(--opo-border); --card-edge: var(--opo-border); }
+  @media (prefers-contrast: more) {
+    :root:not([data-mode]) { --edge: var(--opo-border); --card-edge: var(--opo-border); }
+  }
   [hidden] { display: none !important; }
   .visually-hidden {
     position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -233,7 +301,7 @@
 
   /* Summary */
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 24px; }
-  .stat { background: var(--opo-bg-panel); border-radius: 10px; padding: 14px 16px; }
+  .stat { background: var(--opo-bg-panel); border: 1px solid var(--card-edge); border-radius: 10px; padding: 14px 16px; }
   .stat b { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
   .stat span { display: block; color: var(--opo-text-mid); font-size: 0.9rem; }
   .stat.ok b::before { content: '\2713\00a0'; color: var(--opo-success); }
@@ -242,13 +310,14 @@
   .tightest { margin-top: 12px; color: var(--opo-text-mid); font-size: 0.95rem; }
 
   /* Grid */
-  .scroll { overflow-x: auto; border-radius: 10px; border: 1px solid var(--opo-bg-hover); }
+  .scroll { overflow-x: auto; border-radius: 10px; border: 1px solid var(--edge); }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
   caption { text-align: left; font-weight: 700; font-size: 0.85rem; color: var(--opo-text-mid); padding: 14px 12px 8px; }
-  table + table { border-top: 1px solid var(--opo-bg-hover); }
+  table + table { border-top: 1px solid var(--edge); }
   th { font-weight: 700; text-align: left; font-size: 0.85rem; }
-  thead th { padding: 10px 8px; vertical-align: bottom; background: var(--opo-bg-panel); position: sticky; top: 0; }
-  thead th .swatch { display: block; height: 14px; border-radius: 4px; margin-bottom: 6px; border: 1px solid var(--opo-bg-hover); }
+  /* Top aligned, so the swatches line up whatever the note length */
+  thead th { padding: 10px 8px; vertical-align: top; background: var(--opo-bg-panel); position: sticky; top: 0; }
+  thead th .swatch { display: block; height: 14px; border-radius: 4px; margin-bottom: 6px; border: 1px solid var(--edge); }
   thead th small { display: block; font-weight: 400; color: var(--opo-text-mid); font-size: 0.75rem; }
   tbody th {
     padding: 8px 12px; background: var(--opo-bg-panel); white-space: nowrap;
@@ -278,7 +347,7 @@
   /* Code preview */
   .code {
     font: 15px/1.7 var(--mono); border-radius: 10px; overflow: hidden;
-    border: 1px solid var(--opo-bg-hover); overflow-x: auto;
+    border: 1px solid var(--edge); overflow-x: auto;
   }
   .code { margin: 0; }
   .code .line { display: flex; white-space: pre; }
@@ -291,7 +360,7 @@
 
   /* CVD pairs */
   .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
-  .pair { background: var(--opo-bg-panel); border-radius: 10px; padding: 14px 16px; }
+  .pair { background: var(--opo-bg-panel); border: 1px solid var(--card-edge); border-radius: 10px; padding: 14px 16px; }
   .pair .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
   .pair .head b { font-size: 0.95rem; }
   .pair .head span { font-size: 0.85rem; white-space: nowrap; }
@@ -306,7 +375,7 @@
 
   /* ANSI */
   .ansi { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-  .ansi .slot { border-radius: 8px; overflow: hidden; border: 1px solid var(--opo-bg-hover); font-size: 0.85rem; }
+  .ansi .slot { border-radius: 8px; overflow: hidden; border: 1px solid var(--edge); font-size: 0.85rem; }
   .ansi .slot > div { padding: 8px 10px; }
   .ansi .slot b { display: block; font-family: var(--mono); font-size: 0.95rem; }
 
@@ -501,6 +570,7 @@ function apply() {
 const params = new URLSearchParams(location.hash.slice(1));
 const fromHash = params.get('variant') || location.hash.slice(1);
 if (fromHash in DATA.vars) state.mode = fromHash;
+else if (matchMedia('(prefers-contrast: more)').matches) state.mode = 'hc';
 else if (matchMedia('(prefers-color-scheme: dark)').matches) state.mode = 'dark';
 if (VISIONS.includes(params.get('vision'))) state.vision = params.get('vision');
 document.getElementById('vision').value = state.vision;

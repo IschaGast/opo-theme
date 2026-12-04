@@ -76,6 +76,10 @@ export function simulations(data) {
   return sims;
 }
 
+// High Contrast when the system asks for more contrast and no variant is chosen
+const hcCss = (variants) => '@media (prefers-contrast: more) {\n  :root:not([data-mode]) {\n'
+  + Object.entries(cssVariables(variants.hc, 'hc')).map(([k, v]) => `    ${k}: ${v};`).join('\n') + '\n  }\n}';
+
 // ── Static page: every variant is written out in full ──
 
 const esc = (text) => String(text).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
@@ -255,6 +259,7 @@ export function generateContrastPage(variants, ansiSets) {
   const data = JSON.stringify({ vars, sims }).replace(/</g, '\\u003c');
   const parts = {
     __OPO_CSS__: generateCssCombined(variants.light, variants.dark),
+    __HC_CSS__: hcCss(variants),
     __VARIANTS__: Object.entries(modes).map(([mode, v]) => variantSection(v, mode, sims)).join('\n\n'),
     __OPO_DATA__: data,
   };

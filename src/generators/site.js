@@ -127,6 +127,10 @@ function stats(variant, ansi, mode) {
   };
 }
 
+// High Contrast when the system asks for more contrast and no variant is chosen
+const hcCss = (variants) => '@media (prefers-contrast: more) {\n  :root:not([data-mode]) {\n'
+  + Object.entries(cssVariables(variants.hc, 'hc')).map(([k, v]) => `    ${k}: ${v};`).join('\n') + '\n  }\n}';
+
 // ── Previews ──
 
 // Code samples: {x:text} is a token, x = k(eyword) t(ype) c(omment) f(unction) s(tring)
@@ -349,6 +353,7 @@ export function generateSite(variants, ansiSets) {
   const data = JSON.stringify({ vars, sims: simulations({ vars }) }).replace(/</g, '\\u003c');
   const parts = {
     __OPO_CSS__: generateCssCombined(variants.light, variants.dark),
+    __HC_CSS__: hcCss(variants),
     __ANSI_CSS__: ansiCss,
     __PREVIEWS__: previews(sum('contrast')),
     __PRINCIPLES__: principles(sum('all'), modes),
