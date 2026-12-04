@@ -96,10 +96,13 @@ WCAG there. WCAG still passes; `npm run audit` lists these instead of hiding
 them:
 
 - **Slack (dark)**: Slack draws white text on the mention badge, so the badge
-  must stay dark; against the dark sidebar it reaches 3:1 but only Lc 25.
+  must stay dark; against the dark sidebar it reaches 3:1 but only Lc 31.6.
+  Slack's fills (selected item, presence dot, badge) use the most saturated
+  color of their role's hue that meets what they are used for, rather than
+  the text-level role colors, which look gray as fills.
 - **iA Presenter**: Accent2-6 have one value for light and dark slides. 3:1 on
   both backgrounds and Lc 45 on both cannot hold at once; the accents reach at
-  least Lc 41.6 on both, with CVD distance 10.8 between them.
+  least Lc 41.4 on both, with CVD distance 10.8 between them.
 
 ## Files
 

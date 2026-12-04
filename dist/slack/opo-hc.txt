@@ -4,10 +4,10 @@ https://github.com/IschaGast/opo-theme
 Slack > Preferences > Appearance > Custom theme > Import, then paste:
 (System navigation, Selected items, Presence indication, Notifications)
 
-#fffefd, #004e85, #003730, #8c0000
+#fffefd, #005b99, #00a694, #b50000
 
 Turn "Darker sidebars" off: with a light navigation color it makes channel names unreadable.
 
 Legacy theme string (8 colors, for "Paste your legacy theme colors"):
 
-#fffefd,#f1efec,#004e85,#ffffff,#f9f7f5,#170c00,#003730,#8c0000
+#fffefd,#f1efec,#005b99,#ffffff,#f9f7f5,#170c00,#00a694,#b50000
