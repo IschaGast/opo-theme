@@ -9,14 +9,21 @@
 __OPO_CSS__
 </style>
 <style>
-  /* All colors are Opo's custom properties (opo.css above); applyChrome
-     switches them to the selected variant */
+  /* The page's own colors are Opo's custom properties (opo.css above, light
+     and dark follow the system); each pair is drawn in its own colors. The
+     script only shows the chosen variant and simulates the chosen vision. */
   :root {
     --sans: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    color-scheme: light;
+    color-scheme: light dark;
   }
+  :root[data-mode="light"], :root[data-mode="hc"] { color-scheme: light; }
   :root[data-mode="dark"] { color-scheme: dark; }
+  [hidden] { display: none !important; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
 
   * { box-sizing: border-box; }
   body {
@@ -29,7 +36,10 @@ __OPO_CSS__
   main { max-width: 1240px; margin: 0 auto; padding: 32px 16px 64px; }
   h1, h2, h3 { line-height: 1.2; margin: 0; }
   h1 { font-size: 2rem; letter-spacing: -0.01em; }
-  h2 { font-size: 1.35rem; margin-bottom: 4px; }
+  h2 { font-size: 1.7rem; margin-top: 56px; }
+  h3 { font-size: 1.35rem; margin-bottom: 4px; }
+  .jump { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 16px 0 0; padding: 0; list-style: none; font-weight: 700; }
+  .jump a { display: inline-block; padding: 4px 0; }
   p { margin: 0; }
   a { color: var(--opo-link); }
   .back { display: inline-block; margin-bottom: 12px; font-weight: 700; text-decoration: none; }
@@ -42,7 +52,7 @@ __OPO_CSS__
   /* Controls */
   .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; margin-top: 24px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
-  .field > span { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--opo-text-mid); }
+  .field-label { font-size: 0.85rem; font-weight: 700; color: var(--opo-text-mid); }
   /* No overflow: hidden, which would clip the focus ring; the end buttons are
      rounded instead, at the inner radius (6px outer minus the 1px border) */
   .segmented { display: inline-flex; border: 1px solid var(--opo-text-faint); border-radius: 6px; }
@@ -55,12 +65,17 @@ __OPO_CSS__
   }
   .segmented button + button { border-left: 1px solid var(--opo-text-faint); }
   .segmented button[aria-pressed="true"] { background: var(--opo-accent); color: var(--opo-text-on-fill); font-weight: 700; }
-  button:focus-visible, select:focus-visible {
+  :focus-visible {
     outline: 3px solid var(--opo-focus); outline-offset: 6px;
     box-shadow: 0 0 0 3px var(--opo-focus-inner), 0 0 0 6px var(--opo-focus-band);
   }
-  /* Grid cells sit edge to edge: no gap, so the ring does not cover neighbors */
-  td:focus-visible { outline: 3px solid var(--opo-focus); outline-offset: 0; box-shadow: inset 0 0 0 3px var(--opo-focus-band); }
+  /* Scrollable regions sit edge to edge with their content: ring inside */
+  .scroll:focus-visible, .code:focus-visible { outline-offset: -3px; box-shadow: none; }
+  /* Links in running text: thinner ring with air inside, same outer size */
+  p a:focus-visible, li a:focus-visible {
+    padding: 5px 2px; margin-inline: -2px;
+    outline-width: 2px; outline-offset: 2px; box-shadow: 0 0 0 2px var(--opo-focus-band);
+  }
   select {
     font: inherit; font-size: 0.95rem; padding: 8px 12px; border-radius: 6px;
     border: 1px solid var(--opo-text-faint); background: var(--opo-bg); color: var(--opo-text);
@@ -70,14 +85,17 @@ __OPO_CSS__
   .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 24px; }
   .stat { background: var(--opo-bg-panel); border-radius: 10px; padding: 14px 16px; }
   .stat b { display: block; font-size: 1.6rem; font-variant-numeric: tabular-nums; }
-  .stat span { color: var(--opo-text-mid); font-size: 0.9rem; }
+  .stat span { display: block; color: var(--opo-text-mid); font-size: 0.9rem; }
   .stat.ok b::before { content: '\2713\00a0'; color: var(--opo-success); }
   .stat.bad b::before { content: '\2717\00a0'; color: var(--opo-error); }
+  .stats, .pairs, .ansi { list-style: none; padding: 0; margin-bottom: 0; }
   .tightest { margin-top: 12px; color: var(--opo-text-mid); font-size: 0.95rem; }
 
   /* Grid */
   .scroll { overflow-x: auto; border-radius: 10px; border: 1px solid var(--opo-bg-hover); }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; font-size: 0.85rem; color: var(--opo-text-mid); padding: 14px 12px 8px; }
+  table + table { border-top: 1px solid var(--opo-bg-hover); }
   th { font-weight: 700; text-align: left; font-size: 0.85rem; }
   thead th { padding: 10px 8px; vertical-align: bottom; background: var(--opo-bg-panel); position: sticky; top: 0; }
   thead th .swatch { display: block; height: 14px; border-radius: 4px; margin-bottom: 6px; border: 1px solid var(--opo-bg-hover); }
@@ -87,7 +105,6 @@ __OPO_CSS__
     position: sticky; left: 0; z-index: 1;
   }
   tbody th small { display: block; font-weight: 400; color: var(--opo-text-mid); font-family: var(--mono); font-size: 0.75rem; }
-  tr.group th { background: var(--opo-bg); color: var(--opo-text-mid); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem; padding-top: 16px; }
   td.cell {
     min-width: 86px; padding: 8px 10px; vertical-align: top; cursor: default;
     border: 1px solid transparent;
@@ -97,7 +114,7 @@ __OPO_CSS__
   td.cell .grade { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; }
   td.cell.fail { outline: 2px dashed var(--opo-error); outline-offset: -3px; }
   td.cell.tight { box-shadow: inset 0 0 0 2px var(--opo-accent); }
-  td.cell.dim { opacity: 0.15; }
+  .variant:has(.only-tight:checked) td.roomy { opacity: 0.15; }
   td.empty { background: var(--opo-bg); }
 
   /* Legend */
@@ -113,6 +130,7 @@ __OPO_CSS__
     font: 15px/1.7 var(--mono); border-radius: 10px; overflow: hidden;
     border: 1px solid var(--opo-bg-hover); overflow-x: auto;
   }
+  .code { margin: 0; }
   .code .line { display: flex; white-space: pre; }
   .code .gutter { width: 3.5em; flex: none; text-align: right; padding-right: 1em; }
   .code .tag { width: 1.5em; flex: none; text-align: center; }
@@ -124,11 +142,11 @@ __OPO_CSS__
   /* CVD pairs */
   .pairs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
   .pair { background: var(--opo-bg-panel); border-radius: 10px; padding: 14px 16px; }
-  .pair header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
-  .pair header b { font-size: 0.95rem; }
-  .pair header span { font-size: 0.85rem; white-space: nowrap; }
+  .pair .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .pair .head b { font-size: 0.95rem; }
+  .pair .head span { font-size: 0.85rem; white-space: nowrap; }
   .pair .visions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
-  .pair .vision { text-align: center; font-size: 0.7rem; color: var(--opo-text-mid); }
+  .pair .vision { text-align: center; font-size: 0.8rem; color: var(--opo-text-mid); }
   .pair .chips { display: flex; height: 28px; border-radius: 6px; overflow: hidden; margin-bottom: 4px; }
   .pair .chips div { flex: 1; }
   .pair .vision.worst { color: var(--opo-text); font-weight: 700; }
@@ -155,65 +173,38 @@ __OPO_CSS__
 <body>
 <main>
   <header>
-    <a class="back" href="../">&larr; Opo</a>
+    <p><a class="back" href="../">&larr; Opo</a></p>
     <h1>Opo Contrast Grid</h1>
     <p class="lede">Every color pair the build checks, drawn in its real colors. A theme only builds when every cell here passes, so this page is a picture of the gate, not a separate test.</p>
 
-    <div class="controls">
+    <ul class="jump" id="jump">
+      <li><a href="#light">Opo Light</a></li>
+      <li><a href="#dark">Opo Dark</a></li>
+      <li><a href="#hc">Opo High Contrast</a></li>
+    </ul>
+
+    <div class="controls" id="controls" hidden>
       <div class="field">
-        <span id="variant-label">Variant</span>
-        <div class="segmented" role="group" aria-labelledby="variant-label" id="variants"></div>
+        <span class="field-label" id="variant-label">Variant</span>
+        <div class="segmented" role="group" aria-labelledby="variant-label">
+          <button type="button" data-mode="light" aria-pressed="false">Light</button>
+          <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-mode="hc" aria-pressed="false">High Contrast</button>
+        </div>
       </div>
-      <label class="field">
-        <span>Vision</span>
+      <div class="field">
+        <label class="field-label" for="vision">Vision</label>
         <select id="vision">
           <option value="normal">Normal vision</option>
           <option value="deuteranopia">Deuteranopia (no green cones)</option>
           <option value="protanopia">Protanopia (no red cones)</option>
           <option value="tritanopia">Tritanopia (no blue cones)</option>
         </select>
-      </label>
+      </div>
     </div>
-
-    <div class="stats" id="stats" aria-live="polite"></div>
-    <p class="tightest" id="tightest"></p>
   </header>
 
-  <section aria-labelledby="grid-title">
-    <h2 id="grid-title">Text on backgrounds</h2>
-    <p>Rows are text colors, columns are the surfaces they are drawn on, including selection and diff tints composited the way editors draw them. Each cell shows the WCAG 2 contrast ratio with the level it reaches, and the APCA contrast (Lc), proposed for WCAG 3. Body text and code need Lc 75 (High Contrast: Lc 90 for body text), secondary text Lc 60 (High Contrast: 75).</p>
-    <div class="scroll"><table id="grid"></table></div>
-    <div class="legend">
-      <span><i class="l-tight"></i>5 lowest ratios in this variant</span>
-      <span><i class="l-fail"></i>Below target (fails the build)</span>
-      <label class="check"><input type="checkbox" id="only-tight"> Fade everything with 1.0 or more headroom</label>
-    </div>
-  </section>
-
-  <section aria-labelledby="inverted-title">
-    <h2 id="inverted-title">Inverted fills</h2>
-    <p>Where a tool lets the theme set the text color, selections and search matches are a solid color with background-colored text. The fill must also stand out from the background as a UI state (3:1, WCAG 1.4.11).</p>
-    <div class="scroll"><table id="inverted"></table></div>
-  </section>
-
-  <section aria-labelledby="code-title">
-    <h2 id="code-title">In context</h2>
-    <p>The same colors in an editor: syntax tokens, a selected line, added, removed and warning lines and a search match. Bold keywords and italic comments keep tokens apart without relying on color (WCAG 1.4.1).</p>
-    <div class="code" id="code"></div>
-  </section>
-
-  <section aria-labelledby="cvd-title">
-    <h2 id="cvd-title">Distinguishable under color vision deficiency</h2>
-    <p>Pairs that carry meaning must stay apart for everyone. Each pair is simulated for normal vision and full-strength deuteranopia, protanopia and tritanopia; the smallest CIEDE2000 distance of the four has to reach the minimum. Pairs that also differ in bold or italic may sit closer.</p>
-    <div class="pairs" id="pairs"></div>
-  </section>
-
-  <section aria-labelledby="ansi-title">
-    <h2 id="ansi-title">Terminal colors</h2>
-    <p>The 16 ANSI colors on the terminal background and on the selection tint. White on light and black on dark are surfaces by convention, so they are checked with the opposite text colors drawn on them, as in reverse video and status bars.</p>
-    <div class="ansi" id="ansi"></div>
-    <p class="tightest" id="ansi-cvd"></p>
-  </section>
+__VARIANTS__
 
   <footer>
     <p>Generated by <span class="mono">npm run build</span> from <span class="mono">src/palette.js</span>. Ratios use the WCAG 2 relative luminance formula; color vision simulation uses the Brettel, Vi&eacute;not and Mollon model at full severity (culori). Ratios are for normal vision; the simulation only changes how colors are shown.</p>
@@ -221,257 +212,44 @@ __OPO_CSS__
   </footer>
 </main>
 
-<noscript><p style="text-align:center">This page needs JavaScript to draw the grid.</p></noscript>
-
 <script>
+// Progressive enhancement: show the chosen variant and simulate the chosen
+// color vision. Every pair is already on the page; nothing is rebuilt, so
+// focus stays where it is.
 const DATA = __OPO_DATA__;
+const VISIONS = ['normal', 'deuteranopia', 'protanopia', 'tritanopia'];
+const state = { mode: 'light', vision: 'normal' };
+const root = document.documentElement;
+const see = (hex) => state.vision === 'normal' ? hex : (DATA.sims[state.vision][hex] || hex);
+// Elements drawn in a pair's colors; the CVD chips already show each vision
+const painted = [...document.querySelectorAll('[style]')].filter(node => !node.closest('.visions'));
+for (const node of painted) node.dataset.style = node.getAttribute('style');
 
-const MODES = { light: 'Light', dark: 'Dark', hc: 'High Contrast' };
-const STYLE = { keyword: 'bold', comment: 'italic' };
-const ANSI_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
-const VISIONS = { normal: 'Normal', deuteranopia: 'Deuter.', protanopia: 'Protan.', tritanopia: 'Tritan.' };
-
-const state = { mode: 'light', vision: 'normal', onlyTight: false };
-const $ = (id) => document.getElementById(id);
-
-function initialState() {
-  const params = new URLSearchParams(location.hash.slice(1));
-  const mode = params.get('variant');
-  const vision = params.get('vision');
-  if (mode in DATA.modes) state.mode = mode;
-  else if (matchMedia('(prefers-color-scheme: dark)').matches) state.mode = 'dark';
-  if (vision in VISIONS) state.vision = vision;
-}
-
-function saveState() {
+function apply() {
+  for (const [name, value] of Object.entries(DATA.vars[state.mode])) root.style.setProperty(name, value.replace(/#[0-9a-f]{6}/g, see));
+  root.dataset.mode = state.mode;
+  for (const node of painted) node.setAttribute('style', node.dataset.style.replace(/#[0-9a-f]{6}/g, see));
+  for (const block of document.querySelectorAll('.variant')) block.hidden = block.id !== state.mode;
+  for (const button of document.querySelectorAll('button[data-mode]')) button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode));
   const params = new URLSearchParams({ variant: state.mode });
   if (state.vision !== 'normal') params.set('vision', state.vision);
   history.replaceState(null, '', '#' + params);
 }
 
-// A color as seen with the selected vision
-function see(hex, vision = state.vision) {
-  return vision === 'normal' ? hex : (DATA.sims[vision][hex] || hex);
+const params = new URLSearchParams(location.hash.slice(1));
+const fromHash = params.get('variant') || location.hash.slice(1);
+if (fromHash in DATA.vars) state.mode = fromHash;
+else if (matchMedia('(prefers-color-scheme: dark)').matches) state.mode = 'dark';
+if (VISIONS.includes(params.get('vision'))) state.vision = params.get('vision');
+document.getElementById('vision').value = state.vision;
+
+for (const button of document.querySelectorAll('button[data-mode]')) {
+  button.addEventListener('click', () => { state.mode = button.dataset.mode; apply(); });
 }
-
-function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs)) {
-    if (key === 'style') Object.assign(node.style, value);
-    else if (key === 'class') node.className = value;
-    else node.setAttribute(key, value);
-  }
-  for (const child of children.flat()) {
-    if (child != null) node.append(child);
-  }
-  return node;
-}
-
-function grade(ratio) {
-  if (ratio >= 7) return 'AAA';
-  if (ratio >= 4.5) return 'AA';
-  if (ratio >= 3) return 'AA large';
-  return 'Fail';
-}
-
-// Switch every Opo custom property to the selected variant, as seen with
-// the selected vision
-function applyChrome() {
-  for (const [name, value] of Object.entries(DATA.vars[state.mode])) {
-    document.documentElement.style.setProperty(name, value.replace(/#[0-9a-f]{6}/g, (hex) => see(hex)));
-  }
-  document.documentElement.dataset.mode = state.mode === 'dark' ? 'dark' : 'light';
-}
-
-function renderControls() {
-  const group = $('variants');
-  group.replaceChildren(...Object.entries(MODES).map(([mode, label]) => {
-    const button = el('button', { type: 'button', 'aria-pressed': String(mode === state.mode) }, label);
-    button.addEventListener('click', () => { state.mode = mode; render(); });
-    return button;
-  }));
-  $('vision').value = state.vision;
-}
-
-function renderStats(v) {
-  const count = (list) => [list.filter(r => r.ok).length, list.length];
-  const ansiAll = [...v.ansi.contrast, ...v.ansi.cvd];
-  const rows = [
-    ['Contrast pairs at ' + v.label, count(v.contrast)],
-    ['Color pairs apart under CVD', count(v.cvd)],
-    ['ANSI checks', count(ansiAll)],
-  ];
-  const lowest = Math.min(...v.contrast.map(r => r.ratio));
-  $('stats').replaceChildren(
-    ...rows.map(([label, [ok, total]]) => el('div', { class: 'stat ' + (ok === total ? 'ok' : 'bad') },
-      el('b', {}, `${ok}/${total}`), el('span', {}, label))),
-    el('div', { class: 'stat' }, el('b', {}, lowest.toFixed(2) + ':1'), el('span', {}, `Lowest ratio, target ${v.target}:1`)),
-  );
-
-  const tight = tightest(v);
-  $('tightest').textContent = 'Closest to the target: ' +
-    tight.map(r => `${r.fg} on ${r.bg} (Lc ${r.lc.toFixed(1)}, needs ${r.lcMin})`).join(', ') + '.';
-}
-
-function tightest(v, n = 5) {
-  return [...v.contrast].filter(r => r.kind === 'ui' || r.kind === 'syntax').sort((a, b) => (a.lc - a.lcMin) - (b.lc - b.lcMin)).slice(0, n);
-}
-
-function cell(r, v, tightSet) {
-  const fg = see(r.fgHex);
-  const bg = see(r.bgHex);
-  const headroom = r.ratio - v.target;
-  const classes = ['cell'];
-  if (!r.ok) classes.push('fail');
-  if (tightSet.has(r)) classes.push('tight');
-  if (state.onlyTight && headroom >= 1) classes.push('dim');
-  const label = `${r.fg} ${r.fgHex} on ${r.bg} ${r.bgHex}: ${r.ratio.toFixed(2)} to 1, ${grade(r.ratio)}, APCA Lc ${r.lc.toFixed(1)} (needs ${r.lcMin}), ${r.ok ? 'passes' : 'fails'}`;
-  return el('td', {
-    class: classes.join(' '), tabindex: '0', title: label, 'aria-label': label,
-    style: { background: bg, color: fg },
-  },
-    el('span', { class: 'sample', style: { fontWeight: STYLE[r.fg] === 'bold' ? '700' : '', fontStyle: STYLE[r.fg] === 'italic' ? 'italic' : '' } }, 'Aa'),
-    el('span', { class: 'ratio' }, r.ratio.toFixed(2) + ' ', el('span', { class: 'grade' }, r.ok ? grade(r.ratio) : 'Fail')),
-    el('span', { class: 'ratio' }, 'Lc ' + r.lc.toFixed(0)),
-  );
-}
-
-function renderGrid(v) {
-  const main = v.contrast.filter(r => r.kind === 'ui' || r.kind === 'syntax');
-  const bgs = [...new Set(main.map(r => r.bg))];
-  const tightSet = new Set(tightest(v));
-  const byPair = new Map(main.map(r => [r.fg + '|' + r.bg, r]));
-  const hexOf = (key) => main.find(r => r.bg === key).bgHex;
-
-  const head = el('thead', {}, el('tr', {},
-    el('th', { scope: 'col' }, 'Text ↓ / surface →'),
-    bgs.map(key => el('th', { scope: 'col' },
-      el('span', { class: 'swatch', style: { background: see(hexOf(key)) } }),
-      key, el('small', {}, v.notes[key] || hexOf(key))))));
-
-  const body = el('tbody');
-  for (const [kind, title] of [['ui', 'Interface'], ['syntax', 'Syntax']]) {
-    body.append(el('tr', { class: 'group' }, el('th', { scope: 'rowgroup', colspan: String(bgs.length + 1) }, title)));
-    const fgs = [...new Set(main.filter(r => r.kind === kind).map(r => r.fg))];
-    for (const fg of fgs) {
-      const hex = (kind === 'ui' ? v.ui : v.syntax)[fg];
-      body.append(el('tr', {},
-        el('th', { scope: 'row' }, fg, el('small', {}, hex)),
-        bgs.map(bg => byPair.has(fg + '|' + bg) ? cell(byPair.get(fg + '|' + bg), v, tightSet) : el('td', { class: 'empty' }))));
-    }
-  }
-  $('grid').replaceChildren(head, body);
-}
-
-function renderInverted(v) {
-  const inv = v.contrast.filter(r => r.kind === 'inverted');
-  const none = new Set();
-  $('inverted').replaceChildren(
-    el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Text ↓ / fill →'),
-      inv.map(r => el('th', { scope: 'col' },
-        el('span', { class: 'swatch', style: { background: see(r.bgHex) } }), r.bg, el('small', {}, r.bgHex))))),
-    el('tbody', {}, el('tr', {}, el('th', { scope: 'row' }, 'bg', el('small', {}, v.ui.bg)),
-      inv.map(r => cell(r, v, none)))),
-  );
-}
-
-// Editor preview: [token, text] pairs; null is plain text
-const CODE = [
-  { tokens: [['comment', '// Every pair is checked at build time']] },
-  { tokens: [['keyword', 'export'], [null, ' '], ['keyword', 'function'], [null, ' '], ['function', 'contrast'], [null, '(fg: '], ['type', 'Color'], [null, ', bg: '], ['type', 'Color'], [null, '): '], ['type', 'number'], [null, ' {']] },
-  { bg: 'textSelection', tokens: [[null, '  '], ['keyword', 'const'], [null, ' ratio = '], ['function', 'wcag'], [null, '(fg, bg);']] },
-  { bg: 'failTint', tag: '-', tokens: [[null, '  '], ['keyword', 'return'], [null, ' ratio > '], ['string', '"3"'], [null, ';']] },
-  { bg: 'passTint', tag: '+', tokens: [[null, '  '], ['keyword', 'return'], [null, ' ratio >= '], ['match', 'target'], [null, ' ? ratio : '], ['function', 'fail'], [null, '('], ['string', '"too low"'], [null, ');']] },
-  { bg: 'warnTint', tag: '!', tokens: [[null, '  '], ['comment', '// TODO: handle alpha']] },
-  { tokens: [[null, '}']] },
-];
-
-function renderCode(v) {
-  const surface = (key) => see(v.contrast.find(r => r.bg === key).bgHex);
-  const tagColor = { '-': v.ui.fail, '+': v.ui.pass, '!': v.ui.warn };
-  $('code').replaceChildren(...CODE.map((line, i) => {
-    const bg = line.bg ? surface(line.bg) : see(v.ui.bg);
-    const src = el('span', { class: 'src' }, line.tokens.map(([token, text]) => {
-      if (token === 'match') {
-        return el('span', { class: 'match', style: { background: see(v.ui.warn), color: see(v.ui.bg) } }, text);
-      }
-      const color = token ? v.syntax[token] : v.ui.text;
-      return el('span', { class: STYLE[token] || '', style: { color: see(color) } }, text);
-    }));
-    return el('div', { class: 'line', style: { background: bg } },
-      el('span', { class: 'gutter', style: { color: see(v.ui.textFaint), background: line.bg ? 'transparent' : see(v.ui.bgPanel) } }, String(i + 1)),
-      el('span', { class: 'tag', style: { color: see(tagColor[line.tag] || v.ui.text), fontWeight: '700' } }, line.tag || ' '),
-      src);
-  }));
-}
-
-function renderPairs(v) {
-  const hexOf = (path) => { const [group, key] = path.split('.'); return v[group][key]; };
-  $('pairs').replaceChildren(...v.cvd.map(p => {
-    const [a, b] = [hexOf(p.a), hexOf(p.b)];
-    const scale = Math.max(p.min * 3, p.d);
-    return el('div', { class: 'pair' },
-      el('header', {}, el('b', {}, `${p.a.split('.')[1]} / ${p.b.split('.')[1]}`),
-        el('span', {}, `ΔE ${p.d.toFixed(1)} `, el('span', { class: 'muted' }, `min ${p.min}`))),
-      el('div', { class: 'visions' }, Object.entries(VISIONS).map(([vision, label]) =>
-        el('div', { class: 'vision' + (vision === p.under ? ' worst' : '') },
-          el('div', { class: 'chips' },
-            el('div', { style: { background: see(a, vision) } }),
-            el('div', { style: { background: see(b, vision) } })),
-          label))),
-      el('div', { class: 'bar' + (p.ok ? '' : ' fail'), role: 'img', 'aria-label': `Distance ${p.d.toFixed(1)}, minimum ${p.min}, closest under ${p.under}` },
-        el('div', { style: { width: Math.min(100, p.d / scale * 100) + '%' } })),
-    );
-  }));
-}
-
-function renderAnsi(v) {
-  const byIndex = new Map();
-  for (const r of v.ansi.contrast) {
-    if (!byIndex.has(r.index)) byIndex.set(r.index, {});
-    byIndex.get(r.index)[r.bg] = r;
-  }
-  const ansiName = (i) => (i >= 8 ? 'bright ' : '') + ANSI_NAMES[i % 8];
-  $('ansi').replaceChildren(...v.ansi.colors.map((hex, i) => {
-    const r = byIndex.get(i);
-    const mark = (res) => res.ok ? '' : ' \u2717';
-    // Surface slots: the slot is the background, text slots are drawn on it
-    if (!r.bg) {
-      return el('div', { class: 'slot' },
-        el('div', { style: { background: see(hex), color: see(v.ui.text) } }, el('b', {}, String(i)), ansiName(i) + ' (surface)'),
-        Object.values(r).map(res => el('div', { style: { background: see(hex), color: see(res.fgHex) } },
-          `${res.ratio.toFixed(2)} ${ansiName(+res.bg.slice(4))} on it${mark(res)}`)));
-    }
-    const line = (res, label) => el('div', { style: { background: see(res.bgHex), color: see(hex) } },
-      res.ratio.toFixed(2) + ' ' + label + mark(res));
-    return el('div', { class: 'slot' },
-      el('div', { style: { background: see(r.bg.bgHex), color: see(hex) } }, el('b', {}, String(i)), ansiName(i)),
-      line(r.bg, 'bg'),
-      line(r.terminalSelection, 'selection'));
-  }));
-  const ok = v.ansi.cvd.filter(r => r.ok).length;
-  const worst = [...v.ansi.cvd].sort((a, b) => a.d - b.d)[0];
-  $('ansi-cvd').textContent = `${ok}/${v.ansi.cvd.length} chromatic pairs (red to cyan, normal and bright) stay at least ΔE ${worst.min} apart under CVD. Closest: ` +
-    `${ANSI_NAMES[worst.i]} / ${ANSI_NAMES[worst.j]} (${worst.set}), ΔE ${worst.d.toFixed(1)}.`;
-}
-
-function render() {
-  const v = DATA.modes[state.mode];
-  applyChrome();
-  renderControls();
-  renderStats(v);
-  renderGrid(v);
-  renderInverted(v);
-  renderCode(v);
-  renderPairs(v);
-  renderAnsi(v);
-  saveState();
-}
-
-$('vision').addEventListener('change', (e) => { state.vision = e.target.value; render(); });
-$('only-tight').addEventListener('change', (e) => { state.onlyTight = e.target.checked; render(); });
-initialState();
-render();
+document.getElementById('vision').addEventListener('change', (e) => { state.vision = e.target.value; apply(); });
+document.getElementById('controls').hidden = false;
+document.getElementById('jump').hidden = true;
+apply();
 </script>
 </body>
 </html>

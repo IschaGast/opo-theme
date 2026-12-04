@@ -2,22 +2,24 @@
  * Opo Theme — Project Site Generator
  * Output: a self-contained home page for the theme (dist/site/index.html)
  *
- * The page shows the palette per variant with OKLCH values and contrast,
- * live previews of an editor and a terminal, the build-time checks and the
+ * The page shows live previews of an editor and a terminal, the build-time
+ * checks, the palette per variant with OKLCH values and contrast, and the
  * supported apps with links to their files and install instructions. All
- * colors come from the variants, so the page cannot drift from the
- * themes. The contrast grid is published next to it at contrast/.
+ * colors come from the variants, so the page cannot drift from the themes.
+ * The contrast grid is published next to it at contrast/.
  *
- * The page itself lives in src/site/template.html; this file computes the
- * data and injects it as JSON, together with opo.css: the page uses only
- * Opo's custom properties for its own colors.
+ * The page itself lives in src/site/template.html. This file writes its
+ * content as static HTML, so it works without JavaScript; the previews use
+ * Opo's custom properties (opo.css, inlined), and a small script only
+ * switches those to the chosen variant and color vision.
  */
 
 import { readFileSync } from 'node:fs';
 import { formatHex, wcagContrast } from 'culori';
 import { hues } from '../palette.js';
 import { ansiPairs, contrastPairs, cvdPairs, designChecks } from '../validate.js';
-import { fillTemplate, opoPageData } from './contrast.js';
+import { simulations } from './contrast.js';
+import { cssVariables, generateCssCombined } from './css.js';
 import { generateRaycastLink, generateRaycastTheme } from './raycast.js';
 import { slackStrings } from './slack.js';
 import { generateWindowsTerminal } from './windows-terminal.js';
@@ -105,59 +107,256 @@ function anchor(heading) {
   return heading.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s/g, '-');
 }
 
-function oklch(color) {
-  return [color.l, color.c, color.h || 0].map((n, i) => Number(n.toFixed(i === 2 ? 1 : 3)));
+// Escape text for HTML content and attribute values
+const esc = (text) => String(text).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
+const indent = (lines, n) => lines.map(line => ' '.repeat(n) + line).join('\n');
+
+const oklchText = (color) => {
+  const [l, c, h] = [color.l, color.c, color.h || 0].map((n, i) => Number(n.toFixed(i === 2 ? 1 : 3)));
+  return `oklch(${l} ${c} ${h})`;
+};
+
+// Every check the build enforces, per variant
+function stats(variant, ansi, mode) {
+  const count = (list) => list.length;
+  const ansiResult = ansiPairs(variant, ansi, mode);
+  return {
+    contrast: count(contrastPairs(variant, mode).results),
+    all: count(contrastPairs(variant, mode).results) + count(cvdPairs(variant))
+      + count(designChecks(variant, mode)) + count([...ansiResult.contrast, ...ansiResult.cvd]),
+  };
 }
 
-function variantData(variant, ansi, mode) {
-  // Named hues resolve to their role or syntax color, as a third group
-  const groups = {
-    ...variant,
-    hues: Object.fromEntries(Object.entries(hues).map(([name, path]) => {
-      const [group, key] = path.split('.');
-      return [name, variant[group][key]];
-    })),
-  };
-  const hexes = (group) => Object.fromEntries(Object.entries(groups[group]).map(([k, c]) => [k, formatHex(c)]));
-  const oklchs = (group) => Object.fromEntries(Object.entries(groups[group]).map(([k, c]) => [k, oklch(c)]));
-  const bg = formatHex(variant.ui.bg);
-  const ratios = (group) => Object.fromEntries(Object.entries(groups[group]).map(([k, c]) =>
-    [k, Math.round(wcagContrast(formatHex(c), bg) * 100) / 100]));
-  const count = (list) => [list.filter(r => r.ok).length, list.length];
-  const { target, label, results } = contrastPairs(variant, mode);
-  const ansiResult = ansiPairs(variant, ansi, mode);
+// ── Previews ──
 
-  return {
-    name: NAMES[mode],
-    target,
-    label,
-    ui: hexes('ui'),
-    syntax: hexes('syntax'),
-    hues: hexes('hues'),
-    oklch: { hues: oklchs('hues'), ui: oklchs('ui'), syntax: oklchs('syntax') },
-    ratio: { hues: ratios('hues'), ui: ratios('ui'), syntax: ratios('syntax') },
-    ansi: [...ansi.normal, ...ansi.bright].map(c => formatHex(c)),
-    // Editor selection tint, composited as validated
-    selection: results.find(r => r.bg === 'textSelection').bgHex,
-    stats: {
-      contrast: count(results),
-      cvd: count(cvdPairs(variant)),
-      design: count(designChecks(variant, mode)),
-      ansi: count([...ansiResult.contrast, ...ansiResult.cvd]),
-    },
-    raycast: generateRaycastLink(generateRaycastTheme(variant, ansi, mode)),
+// Code samples: {x:text} is a token, x = k(eyword) t(ype) c(omment) f(unction) s(tring)
+const FILES = [
+  { name: 'contrast.ts', selected: 5, lines: [
+    '{c:// Every pair is checked at build time}',
+    '{k:import} { wcagContrast } {k:from} {s:"culori"};',
+    '',
+    '{k:interface} {t:Pair} {',
+    '  fg: {t:string};',
+    '  bg: {t:string};',
+    '}',
+    '',
+    '{k:export} {k:function} {f:passes}(p: {t:Pair}, min = {s:4.5}) {',
+    '  {k:return} {f:wcagContrast}(p.fg, p.bg) >= min;',
+    '}',
+  ] },
+  { name: 'card.css', selected: 6, lines: [
+    '{c:/* One import, light and dark follow the system */}',
+    '{k:@import} {s:"opo-theme/dist/css/opo.css"};',
+    '',
+    '{t:.card} {',
+    '  {t:background}: {f:var}(--opo-bg-panel);',
+    '  {t:border}: {s:1px} solid {f:var}(--opo-border);',
+    '  {t:color}: {f:var}(--opo-text);',
+    '}',
+    '',
+    '{t:.card} {t:a}{t::hover} {',
+    '  {t:color}: {f:var}(--opo-link);',
+    '}',
+  ] },
+];
+
+const tokens = (line) => esc(line).replace(/\{([ktcfs]):([^}]*)\}/g, '<span class="$1">$2</span>');
+const DOTS = '<div class="dots" aria-hidden="true"><i style="background: var(--opo-fail)"></i><i style="background: var(--opo-warn)"></i><i style="background: var(--opo-pass)"></i></div>';
+
+function previews(contrastTotal) {
+  const tree = [['src/', 0], ['generators/', 1], ...FILES.map(f => [f.name, 1, f.name]), ['palette.js', 1], ['README.md', 0]];
+  const editor = [
+    '<figure class="window" aria-label="Editor preview">',
+    `  <div class="bar">${DOTS}`,
+    '    <div class="files" role="group" aria-label="Open file">',
+    ...FILES.map(f => `      <button type="button" data-file="${f.name}" aria-pressed="false" hidden>${f.name}</button>`),
+    '    </div>',
+    '  </div>',
+    '  <div class="editor">',
+    '    <ul class="tree" aria-label="Project files">',
+    ...tree.map(([name, depth, file]) => `      <li${file ? ` data-file="${file}"` : ''}${depth ? ' style="padding-left: 28px"' : ''}>${name}</li>`),
+    '    </ul>',
+    '    <div>',
+    ...FILES.map(f => `      <pre class="code" data-file="${f.name}" tabindex="0" role="region" aria-label="${f.name}"><code>`
+      + f.lines.map((line, i) => `<span class="line${i + 1 === f.selected ? ' selected' : ''}">${tokens(line)}</span>`).join('')
+      + '</code></pre>'),
+    '    </div>',
+    '  </div>',
+    '  <div class="status"><span>main</span><span class="err">0 errors</span><span class="warn">0 warnings</span><span>UTF-8</span></div>',
+    '</figure>',
+  ];
+  const prompt = '<span class="a4 bold">~/opo-theme</span> <span class="a5">main</span> <span class="a2 arrow" aria-hidden="true"></span> ';
+  const terminal = [
+    '<figure class="window" aria-label="Terminal preview">',
+    `  <div class="bar">${DOTS}zsh</div>`,
+    '  <pre class="terminal" tabindex="0" role="region" aria-label="Terminal output">' + [
+      `${prompt}npm run build`,
+      '<span class="a8">Validating contrast, color vision and design...</span>',
+      `<span class="a2 check" aria-hidden="true"></span> ${contrastTotal} contrast checks pass`,
+      '<span class="a2 check" aria-hidden="true"></span> WCAG 2 and APCA for every pair',
+      '<span class="a3 bold">!</span> <span class="a3">dist/ is out of date</span>',
+      '',
+      `${prompt}git status --short`,
+      '<span class="a1"> M</span> src/palette.js',
+      '<span class="a2">A </span> src/generators/site.js',
+      '<span class="a1">??</span> notes.md',
+      '',
+      `${prompt}ls`,
+      'build.js  <span class="a4 bold">dist/  docs/  src/</span>',
+      `${prompt}<span class="cursor" aria-hidden="true"> </span>`,
+    ].join('\n') + '</pre>',
+    '</figure>',
+  ];
+  return indent([...editor, ...terminal], 6);
+}
+
+// ── How it is built ──
+
+function principles(checks, modes) {
+  const target = (mode) => `${NAMES[mode]} ${modes[mode].label}`;
+  const cards = [
+    ['Colorblind-safe', 'Error, warning, success and info, their message tints and the syntax colors stay apart under deuteranopia, protanopia and tritanopia, with a margin above the minimum.'],
+    ['WCAG 2 and APCA', 'Every color is defined in OKLCH and meets WCAG 2 and APCA, the contrast method proposed for WCAG 3 (still a draft): Lc 75 for body text and code in every variant, Lc 90 for body text in High Contrast.'],
+    [`<span class="big">${checks}</span> checks at build time`, `Contrast (WCAG and APCA), color vision distance, design checks and terminal colors for all three variants. ${target('light')}; ${target('dark')}; ${target('hc')}. The build fails if any pair drops below.`,
+      '<a href="contrast/" data-contrast-link>Open the contrast grid</a>'],
+    ['More than color', 'Bold keywords and italic comments keep tokens apart without relying on color (WCAG 1.4.1), and every message has a label next to its color.'],
+  ];
+  return indent([
+    '<ul class="principles">',
+    ...cards.map(([title, text, link]) => `  <li class="card"><h3>${title}</h3><p>${text}</p>${link ? `<p>${link}</p>` : ''}</li>`),
+    '</ul>',
+  ], 4);
+}
+
+// ── The values ──
+
+const UI_ROLES = [
+  ['bg', 'Background', 'Editor and page'], ['bgPanel', 'Panel', 'Sidebars, inputs'], ['bgHover', 'Hover', 'Hover, inactive tabs'],
+  ['text', 'Text', 'Body text'], ['textMid', 'Text mid', 'Secondary text'], ['textFaint', 'Text faint', 'Line numbers, hints'],
+  ['accent', 'Accent / info', 'Links, focus, selection'], ['pass', 'Success', 'Passed, added (pass)'], ['fail', 'Error', 'Errors, removed (fail)'],
+  ['warn', 'Warning', 'Warnings (warn)'], ['neutral', 'Neutral', 'Borders, muted UI'],
+];
+const HUE_ROLES = [
+  ['blue', 'Blue', 'Accent, info, functions'], ['green', 'Green', 'Success, strings'],
+  ['amber', 'Amber', 'Warning, types'], ['red', 'Red', 'Error'],
+];
+const SYNTAX_ROLES = [
+  ['keyword', 'Keyword', 'Text, bold'], ['type', 'Type', 'Amber'], ['comment', 'Comment', 'Italic'],
+  ['function', 'Function', 'Blue'], ['string', 'String', 'Green'],
+];
+const BG_KEYS = ['bg', 'bgPanel', 'bgHover'];
+const ANSI_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
+const ANSI_AS = ['', 'error', 'success', 'warning', 'info', '', '', ''];
+
+const swatch = (hex) => `<span class="swatch" data-hex="${hex}" style="background: ${hex}" aria-hidden="true"></span>`;
+const cell = (mode, hex, lines) => `<td class="m-${mode}"><div class="swatch-cell">${swatch(hex)}<span><span class="mono">${hex}</span>${lines.map(l => `<small>${l}</small>`).join('')}</span></div></td>`;
+const head = (first) => `<thead><tr><th scope="col">${first}</th>${MODE_KEYS.map(mode => `<th scope="col" class="m-${mode}">${NAMES[mode]}</th>`).join('')}</tr></thead>`;
+
+function paletteTable(variants) {
+  // Named hues resolve to their role color, as a third group
+  const color = (mode, group, key) => {
+    if (group !== 'hues') return variants[mode][group][key];
+    const [g, k] = hues[key].split('.');
+    return variants[mode][g][k];
   };
+  // One table per group, so every header has data cells
+  const tables = [['hues', 'Hues', HUE_ROLES], ['ui', 'Interface roles', UI_ROLES], ['syntax', 'Syntax', SYNTAX_ROLES]].map(([group, title, roles]) => [
+    '<table>',
+    `  <caption>${title}</caption>`,
+    `  ${head('Role')}`,
+    '  <tbody>',
+    ...roles.map(([key, name, note]) => `  <tr><th scope="row">${name}<small>${note}</small></th>` + MODE_KEYS.map(mode => {
+      const c = color(mode, group, key);
+      const hex = formatHex(c);
+      const ratio = wcagContrast(hex, formatHex(variants[mode].ui.bg));
+      return cell(mode, hex, [oklchText(c), BG_KEYS.includes(key) ? 'background' : `${ratio.toFixed(2)}:1 on bg`]);
+    }).join('') + '</tr>'),
+    '  </tbody>',
+    '</table>',
+  ]).flat();
+  return indent([
+    '<div class="scroll" tabindex="0" role="region" aria-label="Color values per variant">',
+    ...tables.map(line => '  ' + line),
+    '</div>',
+  ], 4);
+}
+
+function ansiTable(ansiSets) {
+  const all = (mode) => [...ansiSets[mode].normal, ...ansiSets[mode].bright].map(c => formatHex(c));
+  const rows = all('light').map((_, i) => {
+    const slot = i % 8;
+    const name = `${i} ${i >= 8 ? 'bright ' : ''}${ANSI_NAMES[slot]}`;
+    const note = ANSI_AS[slot] ? `<small>${ANSI_AS[slot]}</small>` : '';
+    return `    <tr><th scope="row">${name}${note}</th>` + MODE_KEYS.map(mode => cell(mode, all(mode)[i], [])).join('') + '</tr>';
+  });
+  return indent([
+    '<div class="scroll" tabindex="0" role="region" aria-labelledby="ansi-title">',
+    '  <table>',
+    '    <caption>The 16 terminal colors</caption>',
+    `    ${head('Color')}`,
+    '    <tbody>',
+    ...rows,
+    '    </tbody>',
+    '  </table>',
+    '</div>',
+  ], 4);
+}
+
+// ── Get Opo ──
+
+function appList(variants, ansiSets) {
+  let n = 0;
+  const copyBlock = (label, value) => {
+    const id = `copy-${++n}`;
+    return [`<details><summary>Show the ${esc(label)}</summary><pre id="${id}" tabindex="0">${esc(value)}</pre>`
+      + `<button type="button" class="button small" data-copy="${id}" data-label="${esc(label)}" hidden>Copy the ${esc(label)}</button></details>`];
+  };
+  const app = (a) => {
+    const lines = [`<li class="app">`, `  <h4>${esc(a.name)}</h4>`, `  <p>${esc(a.how)}</p>`];
+    if (a.raycast) lines.push(`  <div class="row">${MODE_KEYS.map(mode => `<a class="button small" href="${esc(generateRaycastLink(generateRaycastTheme(variants[mode], ansiSets[mode], mode)))}">Add ${NAMES[mode]}</a>`).join('')}</div>`);
+    if (a.download) lines.push(`  <div class="row">${a.download.map(({ mode, href }) => `<a class="button small" href="${esc(encodeURI(href))}" download>Download ${NAMES[mode]}</a>`).join('')}</div>`);
+    if (a.copy) {
+      for (const item of a.copy) {
+        if (!item.byMode) lines.push(...copyBlock(item.label, item.value).map(l => '  ' + l));
+        else for (const mode of MODE_KEYS) lines.push(...copyBlock(`${item.label} for ${NAMES[mode]}`, item.byMode[mode]).map(l => '  ' + l));
+      }
+      lines.push('  <p class="copied" role="status"></p>');
+    }
+    lines.push(`  <ul class="links"><li><a href="${REPO}/tree/main/${a.files}">Files<span class="visually-hidden"> for ${esc(a.name)}</span></a></li>`
+      + (a.readme ? `<li><a href="${REPO}#${anchor(a.readme)}">Install guide<span class="visually-hidden"> for ${esc(a.name)}</span></a></li>` : '') + '</ul>');
+    lines.push('</li>');
+    return lines;
+  };
+  return indent(apps(variants, ansiSets).flatMap(([group, list]) => [
+    `<h3 class="group-title">${group}</h3>`,
+    '<ul class="apps">',
+    ...list.flatMap(app).map(l => '  ' + l),
+    '</ul>',
+  ]), 4);
 }
 
 export function generateSite(variants, ansiSets) {
-  const modes = {};
-  for (const mode of Object.keys(variants)) {
-    modes[mode] = variantData(variants[mode], ansiSets[mode], mode);
-  }
-  const appList = apps(variants, ansiSets).map(([group, list]) => [group, list.map(({ readme, files, ...app }) => ({
-    ...app,
-    files: `${REPO}/tree/main/${files}`,
-    ...(readme && { readme: `${REPO}#${anchor(readme)}` }),
-  }))]);
-  return fillTemplate(TEMPLATE, variants, opoPageData(variants, { modes, apps: appList, repo: REPO }));
+  const modes = Object.fromEntries(MODE_KEYS.map(mode => [mode, { ...contrastPairs(variants[mode], mode), ...stats(variants[mode], ansiSets[mode], mode) }]));
+  const sum = (key) => MODE_KEYS.reduce((n, mode) => n + modes[mode][key], 0);
+
+  // Custom properties per variant: Opo's own and the 16 terminal colors
+  const ansiVars = (mode) => Object.fromEntries([...ansiSets[mode].normal, ...ansiSets[mode].bright].map((c, i) => [`--ansi-${i}`, formatHex(c)]));
+  const vars = perMode(mode => ({ ...cssVariables(variants[mode], mode), ...ansiVars(mode) }));
+  const block = (mode) => Object.entries(ansiVars(mode)).map(([k, v]) => `${k}: ${v};`).join(' ');
+  const ansiCss = `:root { ${block('light')} }\n@media (prefers-color-scheme: dark) {\n  :root { ${block('dark')} }\n}`;
+
+  // Escape '<' so the JSON cannot close the script tag
+  const data = JSON.stringify({ vars, sims: simulations({ vars }) }).replace(/</g, '\\u003c');
+  const parts = {
+    __OPO_CSS__: generateCssCombined(variants.light, variants.dark),
+    __ANSI_CSS__: ansiCss,
+    __PREVIEWS__: previews(sum('contrast')),
+    __PRINCIPLES__: principles(sum('all'), modes),
+    __PALETTE__: paletteTable(variants),
+    __ANSI__: ansiTable(ansiSets),
+    __APPS__: appList(variants, ansiSets),
+    __REPO__: REPO,
+    __OPO_DATA__: data,
+  };
+  return readFileSync(TEMPLATE, 'utf-8').replace(/__[A-Z_]+__/g, (key) => parts[key] ?? key);
 }

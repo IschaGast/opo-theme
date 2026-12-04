@@ -159,162 +159,201 @@
 
 </style>
 <style>
-  /* All colors are Opo's custom properties (opo.css above); applyChrome
-     switches them to the selected variant */
+:root { --ansi-0: #191715; --ansi-1: #770800; --ansi-2: #003634; --ansi-3: #534400; --ansi-4: #00507f; --ansi-5: #6e006a; --ansi-6: #284a4f; --ansi-7: #f0ece4; --ansi-8: #6c655d; --ansi-9: #391400; --ansi-10: #002821; --ansi-11: #403510; --ansi-12: #003064; --ansi-13: #5b233c; --ansi-14: #004748; --ansi-15: #f8f5ec; }
+@media (prefers-color-scheme: dark) {
+  :root { --ansi-0: #1f1a15; --ansi-1: #ffc4aa; --ansi-2: #d0f0e4; --ansi-3: #f9cb00; --ansi-4: #abd5ff; --ansi-5: #e3c6d8; --ansi-6: #b2f8ff; --ansi-7: #d4d1ca; --ansi-8: #bebdbb; --ansi-9: #ffdfce; --ansi-10: #d6fff3; --ansi-11: #ffdd6b; --ansi-12: #b9d7ff; --ansi-13: #ffbdd3; --ansi-14: #acfbfa; --ansi-15: #f0e7cf; }
+}
+</style>
+<style>
+  /* All colors are Opo's custom properties (opo.css above, light and dark
+     follow the system). The script only switches them to the chosen
+     variant and vision; the page works without it. */
   :root {
     --sans: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', sans-serif;
     --mono: 'Atkinson Hyperlegible Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-    color-scheme: light;
+    color-scheme: light dark;
   }
+  :root[data-mode="light"], :root[data-mode="hc"] { color-scheme: light; }
   :root[data-mode="dark"] { color-scheme: dark; }
 
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--opo-bg);
-    color: var(--opo-text);
-    font: 17px/1.55 var(--sans);
-    -webkit-font-smoothing: antialiased;
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
   }
+  body { margin: 0; background: var(--opo-bg); color: var(--opo-text); font: 17px/1.55 var(--sans); }
   ::selection { background: var(--opo-selection); color: var(--opo-selection-text); }
   .wrap { max-width: 1160px; margin-left: auto; margin-right: auto; padding: 0 16px; }
-  h1, h2, h3 { line-height: 1.15; margin: 0; }
-  h2 { font-size: 1.9rem; letter-spacing: -0.01em; }
+  h1, h2, h3, h4 { line-height: 1.15; margin: 0; }
+  h2 { font-size: 1.9rem; }
   h3 { font-size: 1.1rem; }
   p { margin: 0; }
   a { color: var(--opo-link); text-underline-offset: 0.15em; }
-  a:focus-visible, button:focus-visible, select:focus-visible {
+  [hidden] { display: none !important; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
+
+  /* Focus ring, from the element outward: a gap, a band and an outline
+     (see the README). The outline reaches 3:1 on every surface, tint and
+     fill; the outline also stays in forced-colors mode. */
+  :focus-visible {
     outline: 3px solid var(--opo-focus); outline-offset: 6px;
     box-shadow: 0 0 0 3px var(--opo-focus-inner), 0 0 0 6px var(--opo-focus-band);
   }
-  /* Links in running text: a thinner band and outline (2px, still WCAG 2.4.13)
-     leave room for air inside the ring, within the same outer size, so it does
-     not cover the lines or words next to it. Inline padding does not move the
-     line; the negative margin keeps the words beside it in place. */
+  /* Links in running text: thinner band and outline with air inside the
+     ring, within the same outer size, so it does not cover the lines or
+     words next to it */
   p a:focus-visible, li a:focus-visible {
     padding: 5px 2px; margin-inline: -2px;
     outline-width: 2px; outline-offset: 2px; box-shadow: 0 0 0 2px var(--opo-focus-band);
   }
+  /* Scrollable regions sit edge to edge with their content: ring inside */
+  .scroll:focus-visible, pre:focus-visible { outline-offset: -3px; box-shadow: none; }
+
+  .skip { position: absolute; left: 16px; top: -100px; padding: 8px 14px; background: var(--opo-bg); color: var(--opo-link); font-weight: 700; z-index: 2; }
+  .skip:focus { top: 12px; }
+
   .mono { font-family: var(--mono); }
-  .muted { color: var(--opo-text-mid); }
   section { margin-top: 88px; }
   .intro { color: var(--opo-text-mid); max-width: 64ch; margin: 10px 0 28px; }
 
   /* Navigation */
-  nav { border-bottom: 1px solid var(--opo-bg-hover); }
-  nav .wrap { display: flex; align-items: center; gap: 24px; height: 60px; }
-  nav .brand { font-weight: 700; font-size: 1.15rem; color: var(--opo-text); text-decoration: none; margin-right: auto; }
-  nav a:not(.brand) { color: var(--opo-text-mid); text-decoration: none; font-size: 0.95rem; }
-  nav a:not(.brand):hover { color: var(--opo-text); }
+  .site-nav { border-bottom: 1px solid var(--opo-bg-hover); }
+  .site-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; min-height: 60px; margin: 0 auto; padding: 0 16px; list-style: none; }
+  .site-nav li:first-child { margin-right: auto; }
+  .site-nav a { display: inline-block; padding: 8px 0; color: var(--opo-text-mid); text-decoration: none; }
+  .site-nav a:hover { color: var(--opo-text); text-decoration: underline; }
+  .site-nav .brand { font-weight: 700; font-size: 1.15rem; color: var(--opo-text); }
 
   /* Hero */
   .hero { margin-top: 64px; }
-  .hero h1 { font-size: clamp(4rem, 12vw, 8rem); letter-spacing: -0.04em; line-height: 0.95; }
+  .hero h1 { font-size: clamp(3.5rem, 12vw, 8rem); letter-spacing: -0.04em; line-height: 0.95; }
   .hero .tagline { font-size: clamp(1.25rem, 2.5vw, 1.6rem); max-width: 30ch; margin-top: 16px; }
   .hero .meaning { color: var(--opo-text-mid); margin-top: 12px; max-width: 60ch; }
-  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 28px; }
   .button {
     display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 6px;
-    font-weight: 700; text-decoration: none; border: 1px solid var(--opo-accent);
+    font: inherit; font-weight: 700; text-decoration: none; cursor: pointer;
+    border: 1px solid var(--opo-accent); background: transparent; color: var(--opo-accent);
   }
   .button.primary { background: var(--opo-accent); color: var(--opo-text-on-fill); }
-  .button.secondary { color: var(--opo-accent); }
   .button.small { padding: 6px 12px; font-size: 0.9rem; }
 
   .controls { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: end; margin-top: 40px; }
   .field { display: flex; flex-direction: column; gap: 6px; }
-  .field > span { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--opo-text-mid); }
-  /* No overflow: hidden, which would clip the focus ring; the end buttons are
-     rounded instead, at the inner radius (6px outer minus the 1px border) */
-  .segmented { display: inline-flex; border: 1px solid var(--opo-text-faint); border-radius: 6px; }
-  .segmented button:first-child { border-radius: 5px 0 0 5px; }
-  .segmented button:last-child { border-radius: 0 5px 5px 0; }
-  .segmented button:focus-visible { position: relative; z-index: 1; }
+  .field-label { font-size: 0.85rem; font-weight: 700; color: var(--opo-text-mid); }
+  /* No overflow: hidden, which would clip the focus ring; the end buttons
+     are rounded at the inner radius (6px outer minus the 1px border) */
+  .segmented { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--opo-text-faint); border-radius: 6px; }
   .segmented button {
     font: inherit; font-size: 0.95rem; padding: 8px 14px; border: 0; cursor: pointer;
     background: var(--opo-bg); color: var(--opo-text);
   }
+  .segmented button:first-child { border-radius: 5px 0 0 5px; }
+  .segmented button:last-child { border-radius: 0 5px 5px 0; }
   .segmented button + button { border-left: 1px solid var(--opo-text-faint); }
   .segmented button[aria-pressed="true"] { background: var(--opo-accent); color: var(--opo-text-on-fill); font-weight: 700; }
+  .segmented button:focus-visible { position: relative; z-index: 1; }
   select {
     font: inherit; font-size: 0.95rem; padding: 8px 12px; border-radius: 6px;
     border: 1px solid var(--opo-text-faint); background: var(--opo-bg); color: var(--opo-text);
   }
 
-  /* Previews */
-  .previews { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin-top: 24px; }
-  .window { border-radius: 12px; overflow: hidden; border: 1px solid var(--opo-bg-hover); min-width: 0; }
-  .window .bar { display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 38px; font-size: 0.85rem; }
-  .window .dots { display: flex; gap: 6px; margin-right: 8px; }
-  .window .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
-  .tabs { display: flex; gap: 2px; align-self: stretch; align-items: end; }
-  .tabs button {
-    font: inherit; font-size: 0.85rem; border: 0; padding: 7px 14px; cursor: pointer;
-    border-radius: 6px 6px 0 0; background: transparent;
+  /* Previews: no overflow: hidden on the window, so focus rings show */
+  .previews { display: grid; grid-template-columns: 1.35fr 1fr; gap: 20px; margin: 24px 0 0; }
+  .window { margin: 0; border: 1px solid var(--opo-bg-hover); border-radius: 12px; min-width: 0; background: var(--opo-bg); }
+  .bar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 12px; min-height: 38px;
+    font-size: 0.85rem; background: var(--opo-bg-hover); color: var(--opo-text-mid); border-radius: 11px 11px 0 0;
   }
-  .editor { display: grid; grid-template-columns: 150px 1fr; min-height: 330px; }
-  .tree { padding: 10px 0; font-size: 0.85rem; }
-  .tree div { padding: 3px 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .code { font: 14px/1.7 var(--mono); padding: 12px 0; overflow-x: auto; }
-  .code .line { display: flex; white-space: pre; }
-  .code .gutter { width: 3em; flex: none; text-align: right; padding-right: 1.2em; user-select: none; }
-  .code .src { padding-right: 16px; }
-  .status { display: flex; gap: 16px; padding: 4px 12px; font-size: 0.78rem; }
+  .dots { display: flex; gap: 6px; margin-right: 8px; }
+  .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .files { display: flex; gap: 8px; }
+  .files button {
+    font: inherit; font-size: 0.85rem; border: 0; border-radius: 6px; padding: 4px 12px; cursor: pointer;
+    background: transparent; color: var(--opo-text-mid);
+  }
+  .files button[aria-pressed="true"] { background: var(--opo-bg); color: var(--opo-text); }
+  .editor { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 330px; }
+  .tree { margin: 0; padding: 10px 0; list-style: none; font-size: 0.85rem; background: var(--opo-bg-panel); }
+  .tree li { padding: 3px 14px; white-space: nowrap; }
+  .tree li.open { background: var(--opo-selection); color: var(--opo-selection-text); }
+  .code { margin: 0; padding: 12px 0; font: 14px/1.7 var(--mono); overflow-x: auto; counter-reset: line; }
+  .code .line { display: block; padding-right: 16px; white-space: pre; }
+  .code .line::before {
+    counter-increment: line; content: counter(line) / "";
+    display: inline-block; width: 3em; padding-right: 1.2em; text-align: right; color: var(--opo-text-faint);
+  }
+  .code .line.selected { background: var(--opo-accent-selection); }
+  .code .line.selected::before { color: var(--opo-text); }
+  .k { color: var(--opo-syntax-keyword); font-weight: 700; }
+  .t { color: var(--opo-syntax-type); }
+  .c { color: var(--opo-syntax-comment); font-style: italic; }
+  .f { color: var(--opo-syntax-function); }
+  .s { color: var(--opo-syntax-string); }
+  .status { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 4px 12px; font-size: 0.8rem; background: var(--opo-bg-panel); color: var(--opo-text-mid); border-radius: 0 0 11px 11px; }
   .status span:first-child { margin-right: auto; }
-  .terminal { font: 14px/1.7 var(--mono); padding: 14px 16px; white-space: pre; overflow-x: auto; min-height: 330px; }
+  .status .err { color: var(--opo-error); }
+  .status .warn { color: var(--opo-warning); }
+  .terminal { margin: 0; padding: 14px 16px; font: 14px/1.7 var(--mono); white-space: pre; overflow-x: auto; min-height: 330px; border-radius: 0 0 11px 11px; }
+  .a1 { color: var(--ansi-1); } .a2 { color: var(--ansi-2); } .a3 { color: var(--ansi-3); }
+  .a4 { color: var(--ansi-4); } .a5 { color: var(--ansi-5); } .a8 { color: var(--ansi-8); }
+  .bold { font-weight: 700; }
+  /* Decorative glyphs, drawn by CSS so they are not read out */
+  .check::before { content: '\2713'; }
+  .arrow::before { content: '\276F'; }
+  .cursor { background: var(--opo-text); }
 
   /* Principles */
-  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .principles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
   .card { background: var(--opo-bg-panel); border-radius: 12px; padding: 20px; }
   .card h3 { margin-bottom: 8px; }
   .card p { color: var(--opo-text-mid); font-size: 0.98rem; }
-  .card .big { font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 8px; color: var(--opo-text); }
-  .card a { display: inline-block; margin-top: 10px; font-weight: 700; }
+  .card .big { display: block; font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; margin-bottom: 8px; color: var(--opo-text); }
+  .card p + p { margin-top: 10px; }
+  .card a { font-weight: 700; }
 
-  /* Palette */
+  /* Tables */
   .scroll { overflow-x: auto; border: 1px solid var(--opo-bg-hover); border-radius: 12px; }
   table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; font-size: 0.85rem; color: var(--opo-text-mid); padding: 14px 14px 8px; }
+  table + table { border-top: 1px solid var(--opo-bg-hover); }
   th, td { text-align: left; padding: 10px 14px; vertical-align: middle; }
   thead th { font-size: 0.85rem; background: var(--opo-bg-panel); white-space: nowrap; }
-  thead th.current { box-shadow: inset 0 -3px 0 var(--opo-accent); }
-  tbody tr + tr td, tbody tr + tr th { border-top: 1px solid var(--opo-bg-hover); }
+  tbody tr + tr > * { border-top: 1px solid var(--opo-bg-hover); }
   tbody th { font-weight: 700; white-space: nowrap; }
-  tbody th small { display: block; font-weight: 400; color: var(--opo-text-mid); font-size: 0.82rem; }
-  tr.group th { background: var(--opo-bg); color: var(--opo-text-mid); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; padding-top: 18px; }
+  tbody th small, td small { display: block; font-weight: 400; color: var(--opo-text-mid); font-size: 0.82rem; }
+  td small { font-family: var(--mono); }
   .swatch-cell { display: flex; gap: 10px; align-items: center; min-width: 190px; }
-  .swatch { width: 36px; height: 36px; border-radius: 8px; flex: none; border: 1px solid var(--opo-bg-hover); display: grid; place-items: center; font-weight: 700; font-size: 0.85rem; }
-  .swatch-cell .mono { font-size: 0.85rem; }
-  .swatch-cell small { display: block; color: var(--opo-text-mid); font-size: 0.75rem; font-family: var(--mono); }
-  td.current { background: var(--opo-bg-panel); }
-
-  .ansi { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 16px; }
-  .ansi div { border-radius: 8px; padding: 10px; font-size: 0.78rem; border: 1px solid var(--opo-bg-hover); min-width: 0; }
-  .ansi b { display: block; font-family: var(--mono); font-size: 0.9rem; }
-  .ansi span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .swatch { width: 36px; height: 36px; border-radius: 8px; flex: none; border: 1px solid var(--opo-bg-hover); }
+  /* The chosen variant's column, marked in words as well */
+  :root[data-mode="light"] .m-light, :root[data-mode="dark"] .m-dark, :root[data-mode="hc"] .m-hc { background: var(--opo-bg-panel); }
+  :root[data-mode="light"] thead .m-light, :root[data-mode="dark"] thead .m-dark, :root[data-mode="hc"] thead .m-hc { box-shadow: inset 0 -3px 0 var(--opo-accent); }
+  :root[data-mode="light"] thead .m-light::after, :root[data-mode="dark"] thead .m-dark::after, :root[data-mode="hc"] thead .m-hc::after { content: " (shown above)"; font-weight: 400; }
 
   /* Apps */
-  .group-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--opo-text-mid); margin: 32px 0 12px; }
-  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
-  .app { background: var(--opo-bg-panel); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
-  .app p { color: var(--opo-text-mid); font-size: 0.93rem; flex: 1; }
-  .app .links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: 0.93rem; }
-  .app .links a { font-weight: 700; }
-  .app .raycast { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-  .app button.button { font: inherit; font-size: 0.9rem; font-weight: 700; cursor: pointer; background: transparent; }
-  .app button.button.primary { background: var(--opo-accent); }
-  .app .copied { font-size: 0.9rem; color: var(--opo-success); min-height: 1.4em; }
+  .group-title { font-size: 1.2rem; margin: 40px 0 12px; }
+  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .app { background: var(--opo-bg-panel); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .app h4 { font-size: 1.05rem; }
+  .app p { color: var(--opo-text-mid); font-size: 0.95rem; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .app details { font-size: 0.95rem; }
+  .app summary { cursor: pointer; font-weight: 700; color: var(--opo-link); padding: 2px 0; }
+  .app pre { margin: 8px 0; padding: 10px; font: 0.8rem/1.5 var(--mono); background: var(--opo-bg); border-radius: 6px; overflow-x: auto; white-space: pre; }
+  .app .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-weight: 700; font-size: 0.95rem; }
+  .app .links a { display: inline-block; padding: 4px 0; }
+  .app details .button { margin-bottom: 8px; }
+  .copied { font-size: 0.9rem; color: var(--opo-success); }
 
-  footer { margin-top: 96px; border-top: 1px solid var(--opo-bg-hover); padding: 28px 0 48px; color: var(--opo-text-mid); font-size: 0.92rem; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  footer { margin-top: 96px; border-top: 1px solid var(--opo-bg-hover); padding: 28px 0 48px; color: var(--opo-text-mid); font-size: 0.95rem; }
 
   @media (max-width: 900px) {
-    .previews { grid-template-columns: 1fr; }
-    .ansi { grid-template-columns: repeat(4, 1fr); }
+    .previews { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 640px) {
-    nav a:not(.brand):not(.keep) { display: none; }
-    .editor { grid-template-columns: 1fr; }
+    .editor { grid-template-columns: minmax(0, 1fr); }
     .tree { display: none; }
     section { margin-top: 64px; }
     h2 { font-size: 1.6rem; }
@@ -322,387 +361,488 @@
 </style>
 </head>
 <body>
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top">Opo</a>
-    <a href="#preview">Preview</a>
-    <a href="#palette">Palette</a>
-    <a href="#apps" class="keep">Apps</a>
-    <a href="contrast/" id="nav-contrast">Contrast grid</a>
-    <a href="#" id="nav-github" class="keep">GitHub</a>
-  </div>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
+<header id="top">
+  <nav class="site-nav" aria-label="Main">
+    <ul class="wrap">
+      <li><a class="brand" href="#top">Opo</a></li>
+      <li><a href="#preview">Preview</a></li>
+      <li><a href="#palette">Palette</a></li>
+      <li><a href="#apps">Apps</a></li>
+      <li><a href="contrast/" data-contrast-link>Contrast grid</a></li>
+      <li><a href="https://github.com/IschaGast/opo-theme">GitHub</a></li>
+    </ul>
+  </nav>
+</header>
 
-<main id="top">
-  <header class="hero wrap">
+<main id="main">
+  <div class="hero wrap">
     <h1>Opo</h1>
     <p class="tagline">A colorblind-safe, accessible color theme for editors, terminals and the web.</p>
     <p class="meaning">Opo is Sranantongo for &ldquo;to rise, to open&rdquo;, from the Surinamese national anthem.</p>
     <div class="actions">
       <a class="button primary" href="#apps">Get the theme</a>
-      <a class="button secondary" href="contrast/" id="hero-contrast">See every contrast check</a>
+      <a class="button" href="contrast/" data-contrast-link>See every contrast check</a>
     </div>
 
-    <div class="controls">
+    <div class="controls" id="controls" hidden>
       <div class="field">
-        <span id="variant-label">Variant</span>
-        <div class="segmented" role="group" aria-labelledby="variant-label" id="variants"></div>
+        <span class="field-label" id="variant-label">Variant</span>
+        <div class="segmented" role="group" aria-labelledby="variant-label">
+          <button type="button" data-mode="light" aria-pressed="false">Light</button>
+          <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
+          <button type="button" data-mode="hc" aria-pressed="false">High Contrast</button>
+        </div>
       </div>
-      <label class="field">
-        <span>See it as</span>
+      <div class="field">
+        <label class="field-label" for="vision">See it as</label>
         <select id="vision">
           <option value="normal">Normal vision</option>
           <option value="deuteranopia">Deuteranopia (no green cones)</option>
           <option value="protanopia">Protanopia (no red cones)</option>
           <option value="tritanopia">Tritanopia (no blue cones)</option>
         </select>
-      </label>
+      </div>
     </div>
-  </header>
+  </div>
 
   <section id="preview" class="wrap" aria-labelledby="preview-title">
     <h2 id="preview-title">In your editor and terminal</h2>
-    <p class="intro">Live previews in the real colors of the selected variant. Switch the variant or the vision above; nothing here is a screenshot.</p>
+    <p class="intro">Live previews in Opo&rsquo;s real colors, drawn with its CSS custom properties: nothing here is a screenshot. They follow your system&rsquo;s light or dark setting, or the variant and vision you choose above.</p>
     <div class="previews">
-      <div class="window" id="editor"></div>
-      <div class="window" id="terminal"></div>
+      <figure class="window" aria-label="Editor preview">
+        <div class="bar"><div class="dots" aria-hidden="true"><i style="background: var(--opo-fail)"></i><i style="background: var(--opo-warn)"></i><i style="background: var(--opo-pass)"></i></div>
+          <div class="files" role="group" aria-label="Open file">
+            <button type="button" data-file="contrast.ts" aria-pressed="false" hidden>contrast.ts</button>
+            <button type="button" data-file="card.css" aria-pressed="false" hidden>card.css</button>
+          </div>
+        </div>
+        <div class="editor">
+          <ul class="tree" aria-label="Project files">
+            <li>src/</li>
+            <li style="padding-left: 28px">generators/</li>
+            <li data-file="contrast.ts" style="padding-left: 28px">contrast.ts</li>
+            <li data-file="card.css" style="padding-left: 28px">card.css</li>
+            <li style="padding-left: 28px">palette.js</li>
+            <li>README.md</li>
+          </ul>
+          <div>
+            <pre class="code" data-file="contrast.ts" tabindex="0" role="region" aria-label="contrast.ts"><code><span class="line"><span class="c">// Every pair is checked at build time</span></span><span class="line"><span class="k">import</span> { wcagContrast } <span class="k">from</span> <span class="s">&quot;culori&quot;</span>;</span><span class="line"></span><span class="line"><span class="k">interface</span> <span class="t">Pair</span> {</span><span class="line selected">  fg: <span class="t">string</span>;</span><span class="line">  bg: <span class="t">string</span>;</span><span class="line">}</span><span class="line"></span><span class="line"><span class="k">export</span> <span class="k">function</span> <span class="f">passes</span>(p: <span class="t">Pair</span>, min = <span class="s">4.5</span>) {</span><span class="line">  <span class="k">return</span> <span class="f">wcagContrast</span>(p.fg, p.bg) &gt;= min;</span><span class="line">}</span></code></pre>
+            <pre class="code" data-file="card.css" tabindex="0" role="region" aria-label="card.css"><code><span class="line"><span class="c">/* One import, light and dark follow the system */</span></span><span class="line"><span class="k">@import</span> <span class="s">&quot;opo-theme/dist/css/opo.css&quot;</span>;</span><span class="line"></span><span class="line"><span class="t">.card</span> {</span><span class="line">  <span class="t">background</span>: <span class="f">var</span>(--opo-bg-panel);</span><span class="line selected">  <span class="t">border</span>: <span class="s">1px</span> solid <span class="f">var</span>(--opo-border);</span><span class="line">  <span class="t">color</span>: <span class="f">var</span>(--opo-text);</span><span class="line">}</span><span class="line"></span><span class="line"><span class="t">.card</span> <span class="t">a</span><span class="t">:hover</span> {</span><span class="line">  <span class="t">color</span>: <span class="f">var</span>(--opo-link);</span><span class="line">}</span></code></pre>
+          </div>
+        </div>
+        <div class="status"><span>main</span><span class="err">0 errors</span><span class="warn">0 warnings</span><span>UTF-8</span></div>
+      </figure>
+      <figure class="window" aria-label="Terminal preview">
+        <div class="bar"><div class="dots" aria-hidden="true"><i style="background: var(--opo-fail)"></i><i style="background: var(--opo-warn)"></i><i style="background: var(--opo-pass)"></i></div>zsh</div>
+        <pre class="terminal" tabindex="0" role="region" aria-label="Terminal output"><span class="a4 bold">~/opo-theme</span> <span class="a5">main</span> <span class="a2 arrow" aria-hidden="true"></span> npm run build
+<span class="a8">Validating contrast, color vision and design...</span>
+<span class="a2 check" aria-hidden="true"></span> 420 contrast checks pass
+<span class="a2 check" aria-hidden="true"></span> WCAG 2 and APCA for every pair
+<span class="a3 bold">!</span> <span class="a3">dist/ is out of date</span>
+
+<span class="a4 bold">~/opo-theme</span> <span class="a5">main</span> <span class="a2 arrow" aria-hidden="true"></span> git status --short
+<span class="a1"> M</span> src/palette.js
+<span class="a2">A </span> src/generators/site.js
+<span class="a1">??</span> notes.md
+
+<span class="a4 bold">~/opo-theme</span> <span class="a5">main</span> <span class="a2 arrow" aria-hidden="true"></span> ls
+build.js  <span class="a4 bold">dist/  docs/  src/</span>
+<span class="a4 bold">~/opo-theme</span> <span class="a5">main</span> <span class="a2 arrow" aria-hidden="true"></span> <span class="cursor" aria-hidden="true"> </span></pre>
+      </figure>
     </div>
   </section>
 
   <section id="principles" class="wrap" aria-labelledby="principles-title">
     <h2 id="principles-title">How it is built</h2>
     <p class="intro">Opo starts from a written accessibility spec. Each variant is defined in full in OKLCH, found by a search against that spec, and has to pass the same checks before any theme file is written.</p>
-    <div class="principles" id="principle-cards"></div>
+    <ul class="principles">
+      <li class="card"><h3>Colorblind-safe</h3><p>Error, warning, success and info, their message tints and the syntax colors stay apart under deuteranopia, protanopia and tritanopia, with a margin above the minimum.</p></li>
+      <li class="card"><h3>WCAG 2 and APCA</h3><p>Every color is defined in OKLCH and meets WCAG 2 and APCA, the contrast method proposed for WCAG 3 (still a draft): Lc 75 for body text and code in every variant, Lc 90 for body text in High Contrast.</p></li>
+      <li class="card"><h3><span class="big">858</span> checks at build time</h3><p>Contrast (WCAG and APCA), color vision distance, design checks and terminal colors for all three variants. Opo Light AA (4.5:1), APCA Lc 60-75; Opo Dark AA (4.5:1), APCA Lc 60-75; Opo High Contrast AAA (7:1), APCA Lc 75-90. The build fails if any pair drops below.</p><p><a href="contrast/" data-contrast-link>Open the contrast grid</a></p></li>
+      <li class="card"><h3>More than color</h3><p>Bold keywords and italic comments keep tokens apart without relying on color (WCAG 1.4.1), and every message has a label next to its color.</p></li>
+    </ul>
   </section>
 
   <section id="palette" class="wrap" aria-labelledby="palette-title">
     <h2 id="palette-title">The values</h2>
-    <p class="intro">Two layers, as in most current themes: named hues, and the roles built on them (error, warning, success, info and the surfaces and text). Each color has its hex and OKLCH value per variant and its contrast against that variant's background. The selected variant is highlighted.</p>
-    <div class="scroll"><table id="palette-table"></table></div>
-    <h3 style="margin-top: 40px">Terminal colors</h3>
-    <p class="intro" style="margin-bottom: 0">Red, green, yellow and blue are the error, success, warning and info colors. Every color is body text in a terminal (APCA Lc 75), and the six colors of each set stay apart under every type of color vision deficiency. Shown for the selected variant.</p>
-    <div class="ansi" id="ansi"></div>
+    <p class="intro">Two layers, as in most current themes: named hues, and the roles built on them (error, warning, success, info and the surfaces and text). Each color has its hex and OKLCH value per variant and its contrast against that variant&rsquo;s background.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Color values per variant">
+      <table>
+        <caption>Hues</caption>
+        <thead><tr><th scope="col">Role</th><th scope="col" class="m-light">Opo Light</th><th scope="col" class="m-dark">Opo Dark</th><th scope="col" class="m-hc">Opo High Contrast</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Blue<small>Accent, info, functions</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#00507f" style="background: #00507f" aria-hidden="true"></span><span><span class="mono">#00507f</span><small>oklch(0.416 0.103 244)</small><small>8.29:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#abd5ff" style="background: #abd5ff" aria-hidden="true"></span><span><span class="mono">#abd5ff</span><small>oklch(0.858 0.074 248.7)</small><small>12.51:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#004e85" style="background: #004e85" aria-hidden="true"></span><span><span class="mono">#004e85</span><small>oklch(0.414 0.112 248.3)</small><small>8.58:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Green<small>Success, strings</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#003831" style="background: #003831" aria-hidden="true"></span><span><span class="mono">#003831</span><small>oklch(0.306 0.055 181.5)</small><small>12.64:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#85fee8" style="background: #85fee8" aria-hidden="true"></span><span><span class="mono">#85fee8</span><small>oklch(0.92 0.114 180.3)</small><small>15.84:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#003730" style="background: #003730" aria-hidden="true"></span><span><span class="mono">#003730</span><small>oklch(0.302 0.054 181.4)</small><small>13.12:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Amber<small>Warning, types</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#534400" style="background: #534400" aria-hidden="true"></span><span><span class="mono">#534400</span><small>oklch(0.391 0.08 94.6)</small><small>9.27:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#f9cb00" style="background: #f9cb00" aria-hidden="true"></span><span><span class="mono">#f9cb00</span><small>oklch(0.857 0.175 92.2)</small><small>12.39:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#4e4400" style="background: #4e4400" aria-hidden="true"></span><span><span class="mono">#4e4400</span><small>oklch(0.385 0.08 99.8)</small><small>9.69:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Red<small>Error</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#770800" style="background: #770800" aria-hidden="true"></span><span><span class="mono">#770800</span><small>oklch(0.362 0.143 30.6)</small><small>11.18:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#ffc4aa" style="background: #ffc4aa" aria-hidden="true"></span><span><span class="mono">#ffc4aa</span><small>oklch(0.867 0.077 44.9)</small><small>12.54:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#8c0000" style="background: #8c0000" aria-hidden="true"></span><span><span class="mono">#8c0000</span><small>oklch(0.402 0.165 29.2)</small><small>9.86:1 on bg</small></span></div></td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Interface roles</caption>
+        <thead><tr><th scope="col">Role</th><th scope="col" class="m-light">Opo Light</th><th scope="col" class="m-dark">Opo Dark</th><th scope="col" class="m-hc">Opo High Contrast</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Background<small>Editor and page</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#fffbf3" style="background: #fffbf3" aria-hidden="true"></span><span><span class="mono">#fffbf3</span><small>oklch(0.989 0.011 84.6)</small><small>background</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#130e0a" style="background: #130e0a" aria-hidden="true"></span><span><span class="mono">#130e0a</span><small>oklch(0.169 0.012 60.5)</small><small>background</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#fffefd" style="background: #fffefd" aria-hidden="true"></span><span><span class="mono">#fffefd</span><small>oklch(0.998 0.002 67.8)</small><small>background</small></span></div></td></tr>
+        <tr><th scope="row">Panel<small>Sidebars, inputs</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#f8f5ec" style="background: #f8f5ec" aria-hidden="true"></span><span><span class="mono">#f8f5ec</span><small>oklch(0.97 0.012 91.5)</small><small>background</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#19140f" style="background: #19140f" aria-hidden="true"></span><span><span class="mono">#19140f</span><small>oklch(0.196 0.013 67)</small><small>background</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#f9f7f5" style="background: #f9f7f5" aria-hidden="true"></span><span><span class="mono">#f9f7f5</span><small>oklch(0.977 0.003 67.8)</small><small>background</small></span></div></td></tr>
+        <tr><th scope="row">Hover<small>Hover, inactive tabs</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#f0ece4" style="background: #f0ece4" aria-hidden="true"></span><span><span class="mono">#f0ece4</span><small>oklch(0.944 0.012 84.6)</small><small>background</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#1f1a15" style="background: #1f1a15" aria-hidden="true"></span><span><span class="mono">#1f1a15</span><small>oklch(0.222 0.012 67.1)</small><small>background</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#f1efec" style="background: #f1efec" aria-hidden="true"></span><span><span class="mono">#f1efec</span><small>oklch(0.953 0.005 78.3)</small><small>background</small></span></div></td></tr>
+        <tr><th scope="row">Text<small>Body text</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#191715" style="background: #191715" aria-hidden="true"></span><span><span class="mono">#191715</span><small>oklch(0.206 0.005 67.5)</small><small>17.32:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#f0e7cf" style="background: #f0e7cf" aria-hidden="true"></span><span><span class="mono">#f0e7cf</span><small>oklch(0.929 0.033 89.9)</small><small>15.56:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#000000" style="background: #000000" aria-hidden="true"></span><span><span class="mono">#000000</span><small>oklch(0 0 0)</small><small>20.85:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Text mid<small>Secondary text</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#5d5043" style="background: #5d5043" aria-hidden="true"></span><span><span class="mono">#5d5043</span><small>oklch(0.44 0.027 67)</small><small>7.55:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#d4d1ca" style="background: #d4d1ca" aria-hidden="true"></span><span><span class="mono">#d4d1ca</span><small>oklch(0.861 0.01 87.5)</small><small>12.58:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#170c00" style="background: #170c00" aria-hidden="true"></span><span><span class="mono">#170c00</span><small>oklch(0.166 0.035 75.9)</small><small>19.14:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Text faint<small>Line numbers, hints</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#6c655d" style="background: #6c655d" aria-hidden="true"></span><span><span class="mono">#6c655d</span><small>oklch(0.511 0.015 71.2)</small><small>5.56:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#bebdbb" style="background: #bebdbb" aria-hidden="true"></span><span><span class="mono">#bebdbb</span><small>oklch(0.799 0.003 84.6)</small><small>10.22:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#3c342a" style="background: #3c342a" aria-hidden="true"></span><span><span class="mono">#3c342a</span><small>oklch(0.33 0.02 73.2)</small><small>12.14:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Accent / info<small>Links, focus, selection</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#00507f" style="background: #00507f" aria-hidden="true"></span><span><span class="mono">#00507f</span><small>oklch(0.416 0.103 244)</small><small>8.29:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#abd5ff" style="background: #abd5ff" aria-hidden="true"></span><span><span class="mono">#abd5ff</span><small>oklch(0.858 0.074 248.7)</small><small>12.51:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#004e85" style="background: #004e85" aria-hidden="true"></span><span><span class="mono">#004e85</span><small>oklch(0.414 0.112 248.3)</small><small>8.58:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Success<small>Passed, added (pass)</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#003831" style="background: #003831" aria-hidden="true"></span><span><span class="mono">#003831</span><small>oklch(0.306 0.055 181.5)</small><small>12.64:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#85fee8" style="background: #85fee8" aria-hidden="true"></span><span><span class="mono">#85fee8</span><small>oklch(0.92 0.114 180.3)</small><small>15.84:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#003730" style="background: #003730" aria-hidden="true"></span><span><span class="mono">#003730</span><small>oklch(0.302 0.054 181.4)</small><small>13.12:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Error<small>Errors, removed (fail)</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#770800" style="background: #770800" aria-hidden="true"></span><span><span class="mono">#770800</span><small>oklch(0.362 0.143 30.6)</small><small>11.18:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#ffc4aa" style="background: #ffc4aa" aria-hidden="true"></span><span><span class="mono">#ffc4aa</span><small>oklch(0.867 0.077 44.9)</small><small>12.54:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#8c0000" style="background: #8c0000" aria-hidden="true"></span><span><span class="mono">#8c0000</span><small>oklch(0.402 0.165 29.2)</small><small>9.86:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Warning<small>Warnings (warn)</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#534400" style="background: #534400" aria-hidden="true"></span><span><span class="mono">#534400</span><small>oklch(0.391 0.08 94.6)</small><small>9.27:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#f9cb00" style="background: #f9cb00" aria-hidden="true"></span><span><span class="mono">#f9cb00</span><small>oklch(0.857 0.175 92.2)</small><small>12.39:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#4e4400" style="background: #4e4400" aria-hidden="true"></span><span><span class="mono">#4e4400</span><small>oklch(0.385 0.08 99.8)</small><small>9.69:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Neutral<small>Borders, muted UI</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#5d5043" style="background: #5d5043" aria-hidden="true"></span><span><span class="mono">#5d5043</span><small>oklch(0.44 0.027 67)</small><small>7.55:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#d4d1ca" style="background: #d4d1ca" aria-hidden="true"></span><span><span class="mono">#d4d1ca</span><small>oklch(0.861 0.01 87.5)</small><small>12.58:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#170c00" style="background: #170c00" aria-hidden="true"></span><span><span class="mono">#170c00</span><small>oklch(0.166 0.035 75.9)</small><small>19.14:1 on bg</small></span></div></td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption>Syntax</caption>
+        <thead><tr><th scope="col">Role</th><th scope="col" class="m-light">Opo Light</th><th scope="col" class="m-dark">Opo Dark</th><th scope="col" class="m-hc">Opo High Contrast</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Keyword<small>Text, bold</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#191715" style="background: #191715" aria-hidden="true"></span><span><span class="mono">#191715</span><small>oklch(0.206 0.005 67.5)</small><small>17.32:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#f0e7cf" style="background: #f0e7cf" aria-hidden="true"></span><span><span class="mono">#f0e7cf</span><small>oklch(0.929 0.033 89.9)</small><small>15.56:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#000000" style="background: #000000" aria-hidden="true"></span><span><span class="mono">#000000</span><small>oklch(0 0 0)</small><small>20.85:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Type<small>Amber</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#534400" style="background: #534400" aria-hidden="true"></span><span><span class="mono">#534400</span><small>oklch(0.391 0.08 94.6)</small><small>9.27:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#f9cb00" style="background: #f9cb00" aria-hidden="true"></span><span><span class="mono">#f9cb00</span><small>oklch(0.857 0.175 92.2)</small><small>12.39:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#4e4400" style="background: #4e4400" aria-hidden="true"></span><span><span class="mono">#4e4400</span><small>oklch(0.385 0.08 99.8)</small><small>9.69:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Comment<small>Italic</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#615c57" style="background: #615c57" aria-hidden="true"></span><span><span class="mono">#615c57</span><small>oklch(0.478 0.01 67.6)</small><small>6.40:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#cfccc5" style="background: #cfccc5" aria-hidden="true"></span><span><span class="mono">#cfccc5</span><small>oklch(0.846 0.01 87.5)</small><small>11.96:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#3e311f" style="background: #3e311f" aria-hidden="true"></span><span><span class="mono">#3e311f</span><small>oklch(0.323 0.035 75.1)</small><small>12.53:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">Function<small>Blue</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#00507f" style="background: #00507f" aria-hidden="true"></span><span><span class="mono">#00507f</span><small>oklch(0.416 0.103 244)</small><small>8.29:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#abd5ff" style="background: #abd5ff" aria-hidden="true"></span><span><span class="mono">#abd5ff</span><small>oklch(0.858 0.074 248.7)</small><small>12.51:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#004e85" style="background: #004e85" aria-hidden="true"></span><span><span class="mono">#004e85</span><small>oklch(0.414 0.112 248.3)</small><small>8.58:1 on bg</small></span></div></td></tr>
+        <tr><th scope="row">String<small>Green</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#003831" style="background: #003831" aria-hidden="true"></span><span><span class="mono">#003831</span><small>oklch(0.306 0.055 181.5)</small><small>12.64:1 on bg</small></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#85fee8" style="background: #85fee8" aria-hidden="true"></span><span><span class="mono">#85fee8</span><small>oklch(0.92 0.114 180.3)</small><small>15.84:1 on bg</small></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#003730" style="background: #003730" aria-hidden="true"></span><span><span class="mono">#003730</span><small>oklch(0.302 0.054 181.4)</small><small>13.12:1 on bg</small></span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 id="ansi-title" style="margin-top: 40px">Terminal colors</h3>
+    <p class="intro">Red, green, yellow and blue are the error, success, warning and info colors. Each color is checked as terminal text on the background and on the selection: APCA Lc 75, or Lc 60 for the grays used for hints. The six colors of each set stay apart under every type of color vision deficiency.</p>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="ansi-title">
+      <table>
+        <caption>The 16 terminal colors</caption>
+        <thead><tr><th scope="col">Color</th><th scope="col" class="m-light">Opo Light</th><th scope="col" class="m-dark">Opo Dark</th><th scope="col" class="m-hc">Opo High Contrast</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">0 black</th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#191715" style="background: #191715" aria-hidden="true"></span><span><span class="mono">#191715</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#1f1a15" style="background: #1f1a15" aria-hidden="true"></span><span><span class="mono">#1f1a15</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#000000" style="background: #000000" aria-hidden="true"></span><span><span class="mono">#000000</span></span></div></td></tr>
+        <tr><th scope="row">1 red<small>error</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#770800" style="background: #770800" aria-hidden="true"></span><span><span class="mono">#770800</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#ffc4aa" style="background: #ffc4aa" aria-hidden="true"></span><span><span class="mono">#ffc4aa</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#8c0000" style="background: #8c0000" aria-hidden="true"></span><span><span class="mono">#8c0000</span></span></div></td></tr>
+        <tr><th scope="row">2 green<small>success</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#003634" style="background: #003634" aria-hidden="true"></span><span><span class="mono">#003634</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#d0f0e4" style="background: #d0f0e4" aria-hidden="true"></span><span><span class="mono">#d0f0e4</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#062f2c" style="background: #062f2c" aria-hidden="true"></span><span><span class="mono">#062f2c</span></span></div></td></tr>
+        <tr><th scope="row">3 yellow<small>warning</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#534400" style="background: #534400" aria-hidden="true"></span><span><span class="mono">#534400</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#f9cb00" style="background: #f9cb00" aria-hidden="true"></span><span><span class="mono">#f9cb00</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#4e4400" style="background: #4e4400" aria-hidden="true"></span><span><span class="mono">#4e4400</span></span></div></td></tr>
+        <tr><th scope="row">4 blue<small>info</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#00507f" style="background: #00507f" aria-hidden="true"></span><span><span class="mono">#00507f</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#abd5ff" style="background: #abd5ff" aria-hidden="true"></span><span><span class="mono">#abd5ff</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#004e85" style="background: #004e85" aria-hidden="true"></span><span><span class="mono">#004e85</span></span></div></td></tr>
+        <tr><th scope="row">5 magenta</th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#6e006a" style="background: #6e006a" aria-hidden="true"></span><span><span class="mono">#6e006a</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#e3c6d8" style="background: #e3c6d8" aria-hidden="true"></span><span><span class="mono">#e3c6d8</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#742e55" style="background: #742e55" aria-hidden="true"></span><span><span class="mono">#742e55</span></span></div></td></tr>
+        <tr><th scope="row">6 cyan</th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#284a4f" style="background: #284a4f" aria-hidden="true"></span><span><span class="mono">#284a4f</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#b2f8ff" style="background: #b2f8ff" aria-hidden="true"></span><span><span class="mono">#b2f8ff</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#004346" style="background: #004346" aria-hidden="true"></span><span><span class="mono">#004346</span></span></div></td></tr>
+        <tr><th scope="row">7 white</th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#f0ece4" style="background: #f0ece4" aria-hidden="true"></span><span><span class="mono">#f0ece4</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#d4d1ca" style="background: #d4d1ca" aria-hidden="true"></span><span><span class="mono">#d4d1ca</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#f1efec" style="background: #f1efec" aria-hidden="true"></span><span><span class="mono">#f1efec</span></span></div></td></tr>
+        <tr><th scope="row">8 bright black</th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#6c655d" style="background: #6c655d" aria-hidden="true"></span><span><span class="mono">#6c655d</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#bebdbb" style="background: #bebdbb" aria-hidden="true"></span><span><span class="mono">#bebdbb</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#3c342a" style="background: #3c342a" aria-hidden="true"></span><span><span class="mono">#3c342a</span></span></div></td></tr>
+        <tr><th scope="row">9 bright red<small>error</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#391400" style="background: #391400" aria-hidden="true"></span><span><span class="mono">#391400</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#ffdfce" style="background: #ffdfce" aria-hidden="true"></span><span><span class="mono">#ffdfce</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#6f0014" style="background: #6f0014" aria-hidden="true"></span><span><span class="mono">#6f0014</span></span></div></td></tr>
+        <tr><th scope="row">10 bright green<small>success</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#002821" style="background: #002821" aria-hidden="true"></span><span><span class="mono">#002821</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#d6fff3" style="background: #d6fff3" aria-hidden="true"></span><span><span class="mono">#d6fff3</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#002820" style="background: #002820" aria-hidden="true"></span><span><span class="mono">#002820</span></span></div></td></tr>
+        <tr><th scope="row">11 bright yellow<small>warning</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#403510" style="background: #403510" aria-hidden="true"></span><span><span class="mono">#403510</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#ffdd6b" style="background: #ffdd6b" aria-hidden="true"></span><span><span class="mono">#ffdd6b</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#493200" style="background: #493200" aria-hidden="true"></span><span><span class="mono">#493200</span></span></div></td></tr>
+        <tr><th scope="row">12 bright blue<small>info</small></th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#003064" style="background: #003064" aria-hidden="true"></span><span><span class="mono">#003064</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#b9d7ff" style="background: #b9d7ff" aria-hidden="true"></span><span><span class="mono">#b9d7ff</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#004683" style="background: #004683" aria-hidden="true"></span><span><span class="mono">#004683</span></span></div></td></tr>
+        <tr><th scope="row">13 bright magenta</th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#5b233c" style="background: #5b233c" aria-hidden="true"></span><span><span class="mono">#5b233c</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#ffbdd3" style="background: #ffbdd3" aria-hidden="true"></span><span><span class="mono">#ffbdd3</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#59003b" style="background: #59003b" aria-hidden="true"></span><span><span class="mono">#59003b</span></span></div></td></tr>
+        <tr><th scope="row">14 bright cyan</th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#004748" style="background: #004748" aria-hidden="true"></span><span><span class="mono">#004748</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#acfbfa" style="background: #acfbfa" aria-hidden="true"></span><span><span class="mono">#acfbfa</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#003d3b" style="background: #003d3b" aria-hidden="true"></span><span><span class="mono">#003d3b</span></span></div></td></tr>
+        <tr><th scope="row">15 bright white</th><td class="m-light"><div class="swatch-cell"><span class="swatch" data-hex="#f8f5ec" style="background: #f8f5ec" aria-hidden="true"></span><span><span class="mono">#f8f5ec</span></span></div></td><td class="m-dark"><div class="swatch-cell"><span class="swatch" data-hex="#f0e7cf" style="background: #f0e7cf" aria-hidden="true"></span><span><span class="mono">#f0e7cf</span></span></div></td><td class="m-hc"><div class="swatch-cell"><span class="swatch" data-hex="#f9f7f5" style="background: #f9f7f5" aria-hidden="true"></span><span><span class="mono">#f9f7f5</span></span></div></td></tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 
   <section id="apps" class="wrap" aria-labelledby="apps-title">
     <h2 id="apps-title">Get Opo</h2>
-    <p class="intro">Every app gets Light, Dark and High Contrast, generated from the same palette. <a href="#" id="download">Download everything as a zip</a>, or pick an app below.</p>
-    <div id="app-groups"></div>
+    <p class="intro">Every app gets Light, Dark and High Contrast, generated from the same palette. <a href="https://github.com/IschaGast/opo-theme/archive/refs/heads/main.zip">Download everything as a zip</a>, or pick an app below.</p>
+    <h3 class="group-title">Editors</h3>
+    <ul class="apps">
+      <li class="app">
+        <h4>VS Code</h4>
+        <p>Install the extension folder or a packaged .vsix.</p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/vscode">Files<span class="visually-hidden"> for VS Code</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#vs-code">Install guide<span class="visually-hidden"> for VS Code</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Zed</h4>
+        <p>Run the install command, then pick Opo in the theme selector.</p>
+        <details><summary>Show the install command</summary><pre id="copy-1" tabindex="0">mkdir -p ~/.config/zed/themes &amp;&amp; curl -fsSL https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/zed/opo.json -o ~/.config/zed/themes/opo.json</pre><button type="button" class="button small" data-copy="copy-1" data-label="install command" hidden>Copy the install command</button></details>
+        <p class="copied" role="status"></p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/zed">Files<span class="visually-hidden"> for Zed</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#zed">Install guide<span class="visually-hidden"> for Zed</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>JetBrains</h4>
+        <p>Download a scheme, then import it under Settings &gt; Editor &gt; Color Scheme.</p>
+        <div class="row"><a class="button small" href="downloads/jetbrains/Opo%20Light.icls" download>Download Opo Light</a><a class="button small" href="downloads/jetbrains/Opo%20Dark.icls" download>Download Opo Dark</a><a class="button small" href="downloads/jetbrains/Opo%20High%20Contrast.icls" download>Download Opo High Contrast</a></div>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/jetbrains">Files<span class="visually-hidden"> for JetBrains</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#jetbrains-intellij-webstorm-etc">Install guide<span class="visually-hidden"> for JetBrains</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Neovim</h4>
+        <p>Add opo.nvim with your plugin manager, then :colorscheme opo.</p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/neovim/opo.nvim">Files<span class="visually-hidden"> for Neovim</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#neovim">Install guide<span class="visually-hidden"> for Neovim</span></a></li></ul>
+      </li>
+    </ul>
+    <h3 class="group-title">Terminals</h3>
+    <ul class="apps">
+      <li class="app">
+        <h4>Ghostty</h4>
+        <p>Run the install command and add the config line to ~/.config/ghostty/config.</p>
+        <details><summary>Show the install command</summary><pre id="copy-2" tabindex="0">mkdir -p ~/.config/ghostty/themes &amp;&amp; cd ~/.config/ghostty/themes &amp;&amp; for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/ghostty/opo-$v; done</pre><button type="button" class="button small" data-copy="copy-2" data-label="install command" hidden>Copy the install command</button></details>
+        <details><summary>Show the config line</summary><pre id="copy-3" tabindex="0">theme = dark:opo-dark,light:opo-light</pre><button type="button" class="button small" data-copy="copy-3" data-label="config line" hidden>Copy the config line</button></details>
+        <p class="copied" role="status"></p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/ghostty">Files<span class="visually-hidden"> for Ghostty</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#ghostty">Install guide<span class="visually-hidden"> for Ghostty</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>cmux</h4>
+        <p>Reads the Ghostty config: install the Ghostty themes and add the config line.</p>
+        <details><summary>Show the install command</summary><pre id="copy-4" tabindex="0">mkdir -p ~/.config/ghostty/themes &amp;&amp; cd ~/.config/ghostty/themes &amp;&amp; for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/ghostty/opo-$v; done</pre><button type="button" class="button small" data-copy="copy-4" data-label="install command" hidden>Copy the install command</button></details>
+        <details><summary>Show the config line</summary><pre id="copy-5" tabindex="0">theme = dark:opo-dark,light:opo-light</pre><button type="button" class="button small" data-copy="copy-5" data-label="config line" hidden>Copy the config line</button></details>
+        <p class="copied" role="status"></p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/ghostty">Files<span class="visually-hidden"> for cmux</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#cmux">Install guide<span class="visually-hidden"> for cmux</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Alacritty</h4>
+        <p>Run the install command and add the import to alacritty.toml.</p>
+        <details><summary>Show the install command</summary><pre id="copy-6" tabindex="0">mkdir -p ~/.config/alacritty/themes &amp;&amp; cd ~/.config/alacritty/themes &amp;&amp; for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/alacritty/opo-$v.toml; done</pre><button type="button" class="button small" data-copy="copy-6" data-label="install command" hidden>Copy the install command</button></details>
+        <details><summary>Show the import for Opo Light</summary><pre id="copy-7" tabindex="0">[general]
+import = [&quot;~/.config/alacritty/themes/opo-light.toml&quot;]</pre><button type="button" class="button small" data-copy="copy-7" data-label="import for Opo Light" hidden>Copy the import for Opo Light</button></details>
+        <details><summary>Show the import for Opo Dark</summary><pre id="copy-8" tabindex="0">[general]
+import = [&quot;~/.config/alacritty/themes/opo-dark.toml&quot;]</pre><button type="button" class="button small" data-copy="copy-8" data-label="import for Opo Dark" hidden>Copy the import for Opo Dark</button></details>
+        <details><summary>Show the import for Opo High Contrast</summary><pre id="copy-9" tabindex="0">[general]
+import = [&quot;~/.config/alacritty/themes/opo-hc.toml&quot;]</pre><button type="button" class="button small" data-copy="copy-9" data-label="import for Opo High Contrast" hidden>Copy the import for Opo High Contrast</button></details>
+        <p class="copied" role="status"></p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/alacritty">Files<span class="visually-hidden"> for Alacritty</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#alacritty">Install guide<span class="visually-hidden"> for Alacritty</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>iTerm2</h4>
+        <p>Download a preset and double-click it, or import it under Settings &gt; Profiles &gt; Colors.</p>
+        <div class="row"><a class="button small" href="downloads/iterm/Opo%20Light.itermcolors" download>Download Opo Light</a><a class="button small" href="downloads/iterm/Opo%20Dark.itermcolors" download>Download Opo Dark</a><a class="button small" href="downloads/iterm/Opo%20High%20Contrast.itermcolors" download>Download Opo High Contrast</a></div>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/iterm">Files<span class="visually-hidden"> for iTerm2</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#iterm2">Install guide<span class="visually-hidden"> for iTerm2</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Windows Terminal</h4>
+        <p>Paste the schemes into the schemes array of settings.json.</p>
+        <details><summary>Show the schemes</summary><pre id="copy-10" tabindex="0">  {
+    &quot;name&quot;: &quot;Opo Light&quot;,
+    &quot;background&quot;: &quot;#fffbf3&quot;,
+    &quot;foreground&quot;: &quot;#191715&quot;,
+    &quot;cursorColor&quot;: &quot;#00507f&quot;,
+    &quot;selectionBackground&quot;: &quot;#d4ecff&quot;,
+    &quot;black&quot;: &quot;#191715&quot;,
+    &quot;red&quot;: &quot;#770800&quot;,
+    &quot;green&quot;: &quot;#003634&quot;,
+    &quot;yellow&quot;: &quot;#534400&quot;,
+    &quot;blue&quot;: &quot;#00507f&quot;,
+    &quot;purple&quot;: &quot;#6e006a&quot;,
+    &quot;cyan&quot;: &quot;#284a4f&quot;,
+    &quot;white&quot;: &quot;#f0ece4&quot;,
+    &quot;brightBlack&quot;: &quot;#6c655d&quot;,
+    &quot;brightRed&quot;: &quot;#391400&quot;,
+    &quot;brightGreen&quot;: &quot;#002821&quot;,
+    &quot;brightYellow&quot;: &quot;#403510&quot;,
+    &quot;brightBlue&quot;: &quot;#003064&quot;,
+    &quot;brightPurple&quot;: &quot;#5b233c&quot;,
+    &quot;brightCyan&quot;: &quot;#004748&quot;,
+    &quot;brightWhite&quot;: &quot;#f8f5ec&quot;
+  },
+  {
+    &quot;name&quot;: &quot;Opo Dark&quot;,
+    &quot;background&quot;: &quot;#130e0a&quot;,
+    &quot;foreground&quot;: &quot;#f0e7cf&quot;,
+    &quot;cursorColor&quot;: &quot;#abd5ff&quot;,
+    &quot;selectionBackground&quot;: &quot;#001729&quot;,
+    &quot;black&quot;: &quot;#1f1a15&quot;,
+    &quot;red&quot;: &quot;#ffc4aa&quot;,
+    &quot;green&quot;: &quot;#d0f0e4&quot;,
+    &quot;yellow&quot;: &quot;#f9cb00&quot;,
+    &quot;blue&quot;: &quot;#abd5ff&quot;,
+    &quot;purple&quot;: &quot;#e3c6d8&quot;,
+    &quot;cyan&quot;: &quot;#b2f8ff&quot;,
+    &quot;white&quot;: &quot;#d4d1ca&quot;,
+    &quot;brightBlack&quot;: &quot;#bebdbb&quot;,
+    &quot;brightRed&quot;: &quot;#ffdfce&quot;,
+    &quot;brightGreen&quot;: &quot;#d6fff3&quot;,
+    &quot;brightYellow&quot;: &quot;#ffdd6b&quot;,
+    &quot;brightBlue&quot;: &quot;#b9d7ff&quot;,
+    &quot;brightPurple&quot;: &quot;#ffbdd3&quot;,
+    &quot;brightCyan&quot;: &quot;#acfbfa&quot;,
+    &quot;brightWhite&quot;: &quot;#f0e7cf&quot;
+  },
+  {
+    &quot;name&quot;: &quot;Opo High Contrast&quot;,
+    &quot;background&quot;: &quot;#fffefd&quot;,
+    &quot;foreground&quot;: &quot;#000000&quot;,
+    &quot;cursorColor&quot;: &quot;#004e85&quot;,
+    &quot;selectionBackground&quot;: &quot;#d5ecff&quot;,
+    &quot;black&quot;: &quot;#000000&quot;,
+    &quot;red&quot;: &quot;#8c0000&quot;,
+    &quot;green&quot;: &quot;#062f2c&quot;,
+    &quot;yellow&quot;: &quot;#4e4400&quot;,
+    &quot;blue&quot;: &quot;#004e85&quot;,
+    &quot;purple&quot;: &quot;#742e55&quot;,
+    &quot;cyan&quot;: &quot;#004346&quot;,
+    &quot;white&quot;: &quot;#f1efec&quot;,
+    &quot;brightBlack&quot;: &quot;#3c342a&quot;,
+    &quot;brightRed&quot;: &quot;#6f0014&quot;,
+    &quot;brightGreen&quot;: &quot;#002820&quot;,
+    &quot;brightYellow&quot;: &quot;#493200&quot;,
+    &quot;brightBlue&quot;: &quot;#004683&quot;,
+    &quot;brightPurple&quot;: &quot;#59003b&quot;,
+    &quot;brightCyan&quot;: &quot;#003d3b&quot;,
+    &quot;brightWhite&quot;: &quot;#f9f7f5&quot;
+  }</pre><button type="button" class="button small" data-copy="copy-10" data-label="schemes" hidden>Copy the schemes</button></details>
+        <p class="copied" role="status"></p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/windows-terminal">Files<span class="visually-hidden"> for Windows Terminal</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#windows-terminal">Install guide<span class="visually-hidden"> for Windows Terminal</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Warp</h4>
+        <p>Run the install command, then pick Opo under Appearance &gt; Themes.</p>
+        <details><summary>Show the install command</summary><pre id="copy-11" tabindex="0">mkdir -p ~/.warp/themes &amp;&amp; cd ~/.warp/themes &amp;&amp; for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/warp/opo-$v.yaml; done</pre><button type="button" class="button small" data-copy="copy-11" data-label="install command" hidden>Copy the install command</button></details>
+        <p class="copied" role="status"></p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/warp">Files<span class="visually-hidden"> for Warp</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#warp">Install guide<span class="visually-hidden"> for Warp</span></a></li></ul>
+      </li>
+    </ul>
+    <h3 class="group-title">Apps</h3>
+    <ul class="apps">
+      <li class="app">
+        <h4>Raycast</h4>
+        <p>Add with one click (needs Raycast Pro), then pick it under Appearance.</p>
+        <div class="row"><a class="button small" href="raycast://theme?author=Ischa%20Gast&amp;authorUsername=ischagast&amp;version=1&amp;name=Opo%20Light&amp;appearance=light&amp;colors=%23fffbf3,%23f8f5ec,%23191715,%2300507f,%2300507f,%23770800,%23391400,%23534400,%23003634,%2300507f,%236e006a,%235b233c">Add Opo Light</a><a class="button small" href="raycast://theme?author=Ischa%20Gast&amp;authorUsername=ischagast&amp;version=1&amp;name=Opo%20Dark&amp;appearance=dark&amp;colors=%23130e0a,%2319140f,%23f0e7cf,%23abd5ff,%23abd5ff,%23ffc4aa,%23ffdfce,%23f9cb00,%23d0f0e4,%23abd5ff,%23e3c6d8,%23ffbdd3">Add Opo Dark</a><a class="button small" href="raycast://theme?author=Ischa%20Gast&amp;authorUsername=ischagast&amp;version=1&amp;name=Opo%20High%20Contrast&amp;appearance=light&amp;colors=%23fffefd,%23f9f7f5,%23000000,%23004e85,%23004e85,%238c0000,%236f0014,%234e4400,%23062f2c,%23004e85,%23742e55,%2359003b">Add Opo High Contrast</a></div>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/raycast">Files<span class="visually-hidden"> for Raycast</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#raycast">Install guide<span class="visually-hidden"> for Raycast</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Firefox</h4>
+        <p>One add-on that follows the Firefox light/dark setting.</p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/firefox">Files<span class="visually-hidden"> for Firefox</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#firefox">Install guide<span class="visually-hidden"> for Firefox</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Slack</h4>
+        <p>Copy the colors, then in Slack: Preferences &gt; Appearance &gt; Custom theme &gt; Import.</p>
+        <details><summary>Show the colors for Opo Light</summary><pre id="copy-12" tabindex="0">#fffbf3, #007cc1, #00a492, #e71a00</pre><button type="button" class="button small" data-copy="copy-12" data-label="colors for Opo Light" hidden>Copy the colors for Opo Light</button></details>
+        <details><summary>Show the colors for Opo Dark</summary><pre id="copy-13" tabindex="0">#130e0a, #abd5ff, #85fee8, #e61f00</pre><button type="button" class="button small" data-copy="copy-13" data-label="colors for Opo Dark" hidden>Copy the colors for Opo Dark</button></details>
+        <details><summary>Show the colors for Opo High Contrast</summary><pre id="copy-14" tabindex="0">#fffefd, #005b99, #00a694, #b50000</pre><button type="button" class="button small" data-copy="copy-14" data-label="colors for Opo High Contrast" hidden>Copy the colors for Opo High Contrast</button></details>
+        <p class="copied" role="status"></p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/slack">Files<span class="visually-hidden"> for Slack</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#slack">Install guide<span class="visually-hidden"> for Slack</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Bear</h4>
+        <p>Replaces one of Bear’s bundled themes, as Bear only lists its own.</p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/bear">Files<span class="visually-hidden"> for Bear</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#bear">Install guide<span class="visually-hidden"> for Bear</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Typora</h4>
+        <p>Run the install command, restart Typora and pick Opo from the Themes menu.</p>
+        <details><summary>Show the install command</summary><pre id="copy-15" tabindex="0">mkdir -p ~/Library/&quot;Application Support&quot;/abnerworks.Typora/themes &amp;&amp; cd ~/Library/&quot;Application Support&quot;/abnerworks.Typora/themes &amp;&amp; for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/typora/opo-$v.css; done</pre><button type="button" class="button small" data-copy="copy-15" data-label="install command" hidden>Copy the install command</button></details>
+        <p class="copied" role="status"></p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/typora">Files<span class="visually-hidden"> for Typora</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#typora">Install guide<span class="visually-hidden"> for Typora</span></a></li></ul>
+      </li>
+    </ul>
+    <h3 class="group-title">Design</h3>
+    <ul class="apps">
+      <li class="app">
+        <h4>macOS colors</h4>
+        <p>Download a palette into ~/Library/Colors, then pick it in the color picker of any Mac app.</p>
+        <div class="row"><a class="button small" href="downloads/macos/Opo%20Light.clr" download>Download Opo Light</a><a class="button small" href="downloads/macos/Opo%20Dark.clr" download>Download Opo Dark</a><a class="button small" href="downloads/macos/Opo%20High%20Contrast.clr" download>Download Opo High Contrast</a></div>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/macos">Files<span class="visually-hidden"> for macOS colors</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#macos-color-picker">Install guide<span class="visually-hidden"> for macOS colors</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Adobe</h4>
+        <p>Download swatches, then open them from the Swatches panel menu.</p>
+        <div class="row"><a class="button small" href="downloads/adobe/Opo%20Light.ase" download>Download Opo Light</a><a class="button small" href="downloads/adobe/Opo%20Dark.ase" download>Download Opo Dark</a><a class="button small" href="downloads/adobe/Opo%20High%20Contrast.ase" download>Download Opo High Contrast</a></div>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/adobe">Files<span class="visually-hidden"> for Adobe</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#adobe-illustrator-photoshop-indesign">Install guide<span class="visually-hidden"> for Adobe</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Figma</h4>
+        <p>Download the tokens, then import them as variables, one file per mode.</p>
+        <div class="row"><a class="button small" href="downloads/figma/Opo%20Light.tokens.json" download>Download Opo Light</a><a class="button small" href="downloads/figma/Opo%20Dark.tokens.json" download>Download Opo Dark</a><a class="button small" href="downloads/figma/Opo%20High%20Contrast.tokens.json" download>Download Opo High Contrast</a></div>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/figma">Files<span class="visually-hidden"> for Figma</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#figma">Install guide<span class="visually-hidden"> for Figma</span></a></li></ul>
+      </li>
+    </ul>
+    <h3 class="group-title">Slides and web</h3>
+    <ul class="apps">
+      <li class="app">
+        <h4>iA Presenter</h4>
+        <p>A custom theme folder with light and dark presets.</p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/ia-presenter">Files<span class="visually-hidden"> for iA Presenter</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#ia-presenter">Install guide<span class="visually-hidden"> for iA Presenter</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>Slidev</h4>
+        <p>A local Slidev theme: theme: ./path/to/dist/slidev.</p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/slidev">Files<span class="visually-hidden"> for Slidev</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#slidev">Install guide<span class="visually-hidden"> for Slidev</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>CSS</h4>
+        <p>Link opo.css for automatic light and dark, then use the --opo- custom properties.</p>
+        <details><summary>Show the link tag</summary><pre id="copy-16" tabindex="0">&lt;link rel=&quot;stylesheet&quot; href=&quot;https://cdn.jsdelivr.net/gh/IschaGast/opo-theme@v2.0.0/dist/css/opo.css&quot;&gt;</pre><button type="button" class="button small" data-copy="copy-16" data-label="link tag" hidden>Copy the link tag</button></details>
+        <p class="copied" role="status"></p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/css">Files<span class="visually-hidden"> for CSS</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#css">Install guide<span class="visually-hidden"> for CSS</span></a></li></ul>
+      </li>
+      <li class="app">
+        <h4>npm package</h4>
+        <p>Install from GitHub, then import the CSS in a bundler or read opo.json.</p>
+        <details><summary>Show the install command</summary><pre id="copy-17" tabindex="0">npm install &quot;github:IschaGast/opo-theme#semver:^2.0.0&quot;</pre><button type="button" class="button small" data-copy="copy-17" data-label="install command" hidden>Copy the install command</button></details>
+        <details><summary>Show the CSS import</summary><pre id="copy-18" tabindex="0">@import &quot;opo-theme/dist/css/opo-light.css&quot;;</pre><button type="button" class="button small" data-copy="copy-18" data-label="CSS import" hidden>Copy the CSS import</button></details>
+        <p class="copied" role="status"></p>
+        <ul class="links"><li><a href="https://github.com/IschaGast/opo-theme/tree/main/dist/json">Files<span class="visually-hidden"> for npm package</span></a></li><li><a href="https://github.com/IschaGast/opo-theme#use-in-another-project">Install guide<span class="visually-hidden"> for npm package</span></a></li></ul>
+      </li>
+    </ul>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span>Opo by Ischa Gast &middot; MIT License</span>
+    <p>Opo by Ischa Gast &middot; MIT License</p>
   </div>
 </footer>
 
-<noscript><p style="text-align:center">This page needs JavaScript to draw the previews and palette.</p></noscript>
-
 <script>
-const DATA = {"modes":{"light":{"name":"Opo Light","target":4.5,"label":"AA (4.5:1), APCA Lc 60-75","ui":{"bg":"#fffbf3","bgPanel":"#f8f5ec","bgHover":"#f0ece4","text":"#191715","textMid":"#5d5043","textFaint":"#6c655d","accent":"#00507f","pass":"#003831","fail":"#770800","warn":"#534400","neutral":"#5d5043"},"syntax":{"keyword":"#191715","type":"#534400","comment":"#615c57","function":"#00507f","string":"#003831"},"hues":{"blue":"#00507f","green":"#003831","amber":"#534400","red":"#770800"},"oklch":{"hues":{"blue":[0.416,0.103,244],"green":[0.306,0.055,181.5],"amber":[0.391,0.08,94.6],"red":[0.362,0.143,30.6]},"ui":{"bg":[0.989,0.011,84.6],"bgPanel":[0.97,0.012,91.5],"bgHover":[0.944,0.012,84.6],"text":[0.206,0.005,67.5],"textMid":[0.44,0.027,67],"textFaint":[0.511,0.015,71.2],"accent":[0.416,0.103,244],"pass":[0.306,0.055,181.5],"fail":[0.362,0.143,30.6],"warn":[0.391,0.08,94.6],"neutral":[0.44,0.027,67]},"syntax":{"keyword":[0.206,0.005,67.5],"type":[0.391,0.08,94.6],"comment":[0.478,0.01,67.6],"function":[0.416,0.103,244],"string":[0.306,0.055,181.5]}},"ratio":{"hues":{"blue":8.29,"green":12.64,"amber":9.27,"red":11.18},"ui":{"bg":1,"bgPanel":1.06,"bgHover":1.14,"text":17.32,"textMid":7.55,"textFaint":5.56,"accent":8.29,"pass":12.64,"fail":11.18,"warn":9.27,"neutral":7.55},"syntax":{"keyword":17.32,"type":9.27,"comment":6.4,"function":8.29,"string":12.64}},"ansi":["#191715","#770800","#003634","#534400","#00507f","#6e006a","#284a4f","#f0ece4","#6c655d","#391400","#002821","#403510","#003064","#5b233c","#004748","#f8f5ec"],"selection":"#d4ecff","stats":{"contrast":[140,140],"cvd":[18,18],"design":[66,66],"ansi":[62,62]},"raycast":"raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20Light&appearance=light&colors=%23fffbf3,%23f8f5ec,%23191715,%2300507f,%2300507f,%23770800,%23391400,%23534400,%23003634,%2300507f,%236e006a,%235b233c"},"dark":{"name":"Opo Dark","target":4.5,"label":"AA (4.5:1), APCA Lc 60-75","ui":{"bg":"#130e0a","bgPanel":"#19140f","bgHover":"#1f1a15","text":"#f0e7cf","textMid":"#d4d1ca","textFaint":"#bebdbb","accent":"#abd5ff","pass":"#85fee8","fail":"#ffc4aa","warn":"#f9cb00","neutral":"#d4d1ca"},"syntax":{"keyword":"#f0e7cf","type":"#f9cb00","comment":"#cfccc5","function":"#abd5ff","string":"#85fee8"},"hues":{"blue":"#abd5ff","green":"#85fee8","amber":"#f9cb00","red":"#ffc4aa"},"oklch":{"hues":{"blue":[0.858,0.074,248.7],"green":[0.92,0.114,180.3],"amber":[0.857,0.175,92.2],"red":[0.867,0.077,44.9]},"ui":{"bg":[0.169,0.012,60.5],"bgPanel":[0.196,0.013,67],"bgHover":[0.222,0.012,67.1],"text":[0.929,0.033,89.9],"textMid":[0.861,0.01,87.5],"textFaint":[0.799,0.003,84.6],"accent":[0.858,0.074,248.7],"pass":[0.92,0.114,180.3],"fail":[0.867,0.077,44.9],"warn":[0.857,0.175,92.2],"neutral":[0.861,0.01,87.5]},"syntax":{"keyword":[0.929,0.033,89.9],"type":[0.857,0.175,92.2],"comment":[0.846,0.01,87.5],"function":[0.858,0.074,248.7],"string":[0.92,0.114,180.3]}},"ratio":{"hues":{"blue":12.51,"green":15.84,"amber":12.39,"red":12.54},"ui":{"bg":1,"bgPanel":1.05,"bgHover":1.11,"text":15.56,"textMid":12.58,"textFaint":10.22,"accent":12.51,"pass":15.84,"fail":12.54,"warn":12.39,"neutral":12.58},"syntax":{"keyword":15.56,"type":12.39,"comment":11.96,"function":12.51,"string":15.84}},"ansi":["#1f1a15","#ffc4aa","#d0f0e4","#f9cb00","#abd5ff","#e3c6d8","#b2f8ff","#d4d1ca","#bebdbb","#ffdfce","#d6fff3","#ffdd6b","#b9d7ff","#ffbdd3","#acfbfa","#f0e7cf"],"selection":"#001729","stats":{"contrast":[140,140],"cvd":[18,18],"design":[66,66],"ansi":[62,62]},"raycast":"raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20Dark&appearance=dark&colors=%23130e0a,%2319140f,%23f0e7cf,%23abd5ff,%23abd5ff,%23ffc4aa,%23ffdfce,%23f9cb00,%23d0f0e4,%23abd5ff,%23e3c6d8,%23ffbdd3"},"hc":{"name":"Opo High Contrast","target":7,"label":"AAA (7:1), APCA Lc 75-90","ui":{"bg":"#fffefd","bgPanel":"#f9f7f5","bgHover":"#f1efec","text":"#000000","textMid":"#170c00","textFaint":"#3c342a","accent":"#004e85","pass":"#003730","fail":"#8c0000","warn":"#4e4400","neutral":"#170c00"},"syntax":{"keyword":"#000000","type":"#4e4400","comment":"#3e311f","function":"#004e85","string":"#003730"},"hues":{"blue":"#004e85","green":"#003730","amber":"#4e4400","red":"#8c0000"},"oklch":{"hues":{"blue":[0.414,0.112,248.3],"green":[0.302,0.054,181.4],"amber":[0.385,0.08,99.8],"red":[0.402,0.165,29.2]},"ui":{"bg":[0.998,0.002,67.8],"bgPanel":[0.977,0.003,67.8],"bgHover":[0.953,0.005,78.3],"text":[0,0,0],"textMid":[0.166,0.035,75.9],"textFaint":[0.33,0.02,73.2],"accent":[0.414,0.112,248.3],"pass":[0.302,0.054,181.4],"fail":[0.402,0.165,29.2],"warn":[0.385,0.08,99.8],"neutral":[0.166,0.035,75.9]},"syntax":{"keyword":[0,0,0],"type":[0.385,0.08,99.8],"comment":[0.323,0.035,75.1],"function":[0.414,0.112,248.3],"string":[0.302,0.054,181.4]}},"ratio":{"hues":{"blue":8.58,"green":13.12,"amber":9.69,"red":9.86},"ui":{"bg":1,"bgPanel":1.06,"bgHover":1.14,"text":20.85,"textMid":19.14,"textFaint":12.14,"accent":8.58,"pass":13.12,"fail":9.86,"warn":9.69,"neutral":19.14},"syntax":{"keyword":20.85,"type":9.69,"comment":12.53,"function":8.58,"string":13.12}},"ansi":["#000000","#8c0000","#062f2c","#4e4400","#004e85","#742e55","#004346","#f1efec","#3c342a","#6f0014","#002820","#493200","#004683","#59003b","#003d3b","#f9f7f5"],"selection":"#d5ecff","stats":{"contrast":[140,140],"cvd":[18,18],"design":[66,66],"ansi":[62,62]},"raycast":"raycast://theme?author=Ischa%20Gast&authorUsername=ischagast&version=1&name=Opo%20High%20Contrast&appearance=light&colors=%23fffefd,%23f9f7f5,%23000000,%23004e85,%23004e85,%238c0000,%236f0014,%234e4400,%23062f2c,%23004e85,%23742e55,%2359003b"}},"apps":[["Editors",[{"name":"VS Code","how":"Install the extension folder or a packaged .vsix.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/vscode","readme":"https://github.com/IschaGast/opo-theme#vs-code"},{"name":"Zed","how":"Run the install command, then pick Opo in the theme selector.","copy":[{"label":"install command","value":"mkdir -p ~/.config/zed/themes && curl -fsSL https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/zed/opo.json -o ~/.config/zed/themes/opo.json"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/zed","readme":"https://github.com/IschaGast/opo-theme#zed"},{"name":"JetBrains","how":"Download a scheme, then import it under Settings > Editor > Color Scheme.","download":[{"mode":"light","href":"downloads/jetbrains/Opo Light.icls"},{"mode":"dark","href":"downloads/jetbrains/Opo Dark.icls"},{"mode":"hc","href":"downloads/jetbrains/Opo High Contrast.icls"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/jetbrains","readme":"https://github.com/IschaGast/opo-theme#jetbrains-intellij-webstorm-etc"},{"name":"Neovim","how":"Add opo.nvim with your plugin manager, then :colorscheme opo.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/neovim/opo.nvim","readme":"https://github.com/IschaGast/opo-theme#neovim"}]],["Terminals",[{"name":"Ghostty","how":"Run the install command and add the config line to ~/.config/ghostty/config.","copy":[{"label":"install command","value":"mkdir -p ~/.config/ghostty/themes && cd ~/.config/ghostty/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/ghostty/opo-$v; done"},{"label":"config line","value":"theme = dark:opo-dark,light:opo-light"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/ghostty","readme":"https://github.com/IschaGast/opo-theme#ghostty"},{"name":"cmux","how":"Reads the Ghostty config: install the Ghostty themes and add the config line.","copy":[{"label":"install command","value":"mkdir -p ~/.config/ghostty/themes && cd ~/.config/ghostty/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/ghostty/opo-$v; done"},{"label":"config line","value":"theme = dark:opo-dark,light:opo-light"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/ghostty","readme":"https://github.com/IschaGast/opo-theme#cmux"},{"name":"Alacritty","how":"Run the install command and add the import to alacritty.toml.","copy":[{"label":"install command","value":"mkdir -p ~/.config/alacritty/themes && cd ~/.config/alacritty/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/alacritty/opo-$v.toml; done"},{"label":"import","byMode":{"light":"[general]\nimport = [\"~/.config/alacritty/themes/opo-light.toml\"]","dark":"[general]\nimport = [\"~/.config/alacritty/themes/opo-dark.toml\"]","hc":"[general]\nimport = [\"~/.config/alacritty/themes/opo-hc.toml\"]"}}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/alacritty","readme":"https://github.com/IschaGast/opo-theme#alacritty"},{"name":"iTerm2","how":"Download a preset and double-click it, or import it under Settings > Profiles > Colors.","download":[{"mode":"light","href":"downloads/iterm/Opo Light.itermcolors"},{"mode":"dark","href":"downloads/iterm/Opo Dark.itermcolors"},{"mode":"hc","href":"downloads/iterm/Opo High Contrast.itermcolors"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/iterm","readme":"https://github.com/IschaGast/opo-theme#iterm2"},{"name":"Windows Terminal","how":"Paste the schemes into the schemes array of settings.json.","copy":[{"label":"schemes","value":"  {\n    \"name\": \"Opo Light\",\n    \"background\": \"#fffbf3\",\n    \"foreground\": \"#191715\",\n    \"cursorColor\": \"#00507f\",\n    \"selectionBackground\": \"#d4ecff\",\n    \"black\": \"#191715\",\n    \"red\": \"#770800\",\n    \"green\": \"#003634\",\n    \"yellow\": \"#534400\",\n    \"blue\": \"#00507f\",\n    \"purple\": \"#6e006a\",\n    \"cyan\": \"#284a4f\",\n    \"white\": \"#f0ece4\",\n    \"brightBlack\": \"#6c655d\",\n    \"brightRed\": \"#391400\",\n    \"brightGreen\": \"#002821\",\n    \"brightYellow\": \"#403510\",\n    \"brightBlue\": \"#003064\",\n    \"brightPurple\": \"#5b233c\",\n    \"brightCyan\": \"#004748\",\n    \"brightWhite\": \"#f8f5ec\"\n  },\n  {\n    \"name\": \"Opo Dark\",\n    \"background\": \"#130e0a\",\n    \"foreground\": \"#f0e7cf\",\n    \"cursorColor\": \"#abd5ff\",\n    \"selectionBackground\": \"#001729\",\n    \"black\": \"#1f1a15\",\n    \"red\": \"#ffc4aa\",\n    \"green\": \"#d0f0e4\",\n    \"yellow\": \"#f9cb00\",\n    \"blue\": \"#abd5ff\",\n    \"purple\": \"#e3c6d8\",\n    \"cyan\": \"#b2f8ff\",\n    \"white\": \"#d4d1ca\",\n    \"brightBlack\": \"#bebdbb\",\n    \"brightRed\": \"#ffdfce\",\n    \"brightGreen\": \"#d6fff3\",\n    \"brightYellow\": \"#ffdd6b\",\n    \"brightBlue\": \"#b9d7ff\",\n    \"brightPurple\": \"#ffbdd3\",\n    \"brightCyan\": \"#acfbfa\",\n    \"brightWhite\": \"#f0e7cf\"\n  },\n  {\n    \"name\": \"Opo High Contrast\",\n    \"background\": \"#fffefd\",\n    \"foreground\": \"#000000\",\n    \"cursorColor\": \"#004e85\",\n    \"selectionBackground\": \"#d5ecff\",\n    \"black\": \"#000000\",\n    \"red\": \"#8c0000\",\n    \"green\": \"#062f2c\",\n    \"yellow\": \"#4e4400\",\n    \"blue\": \"#004e85\",\n    \"purple\": \"#742e55\",\n    \"cyan\": \"#004346\",\n    \"white\": \"#f1efec\",\n    \"brightBlack\": \"#3c342a\",\n    \"brightRed\": \"#6f0014\",\n    \"brightGreen\": \"#002820\",\n    \"brightYellow\": \"#493200\",\n    \"brightBlue\": \"#004683\",\n    \"brightPurple\": \"#59003b\",\n    \"brightCyan\": \"#003d3b\",\n    \"brightWhite\": \"#f9f7f5\"\n  }"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/windows-terminal","readme":"https://github.com/IschaGast/opo-theme#windows-terminal"},{"name":"Warp","how":"Run the install command, then pick Opo under Appearance > Themes.","copy":[{"label":"install command","value":"mkdir -p ~/.warp/themes && cd ~/.warp/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/warp/opo-$v.yaml; done"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/warp","readme":"https://github.com/IschaGast/opo-theme#warp"}]],["Apps",[{"name":"Raycast","how":"Add with one click (needs Raycast Pro), then pick it under Appearance.","raycast":true,"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/raycast","readme":"https://github.com/IschaGast/opo-theme#raycast"},{"name":"Firefox","how":"One add-on that follows the Firefox light/dark setting.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/firefox","readme":"https://github.com/IschaGast/opo-theme#firefox"},{"name":"Slack","how":"Copy the colors, then in Slack: Preferences > Appearance > Custom theme > Import.","copy":[{"label":"colors","each":true,"byMode":{"light":"#fffbf3, #00507f, #003831, #770800","dark":"#130e0a, #abd5ff, #85fee8, #946049","hc":"#fffefd, #004e85, #003730, #8c0000"}}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/slack","readme":"https://github.com/IschaGast/opo-theme#slack"},{"name":"Bear","how":"Replaces one of Bear’s bundled themes, as Bear only lists its own.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/bear","readme":"https://github.com/IschaGast/opo-theme#bear"},{"name":"Typora","how":"Run the install command, restart Typora and pick Opo from the Themes menu.","copy":[{"label":"install command","value":"mkdir -p ~/Library/\"Application Support\"/abnerworks.Typora/themes && cd ~/Library/\"Application Support\"/abnerworks.Typora/themes && for v in light dark hc; do curl -fsSLO https://raw.githubusercontent.com/IschaGast/opo-theme/main/dist/typora/opo-$v.css; done"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/typora","readme":"https://github.com/IschaGast/opo-theme#typora"}]],["Design",[{"name":"macOS colors","how":"Download a palette into ~/Library/Colors, then pick it in the color picker of any Mac app.","download":[{"mode":"light","href":"downloads/macos/Opo Light.clr"},{"mode":"dark","href":"downloads/macos/Opo Dark.clr"},{"mode":"hc","href":"downloads/macos/Opo High Contrast.clr"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/macos","readme":"https://github.com/IschaGast/opo-theme#macos-color-picker"},{"name":"Adobe","how":"Download swatches, then open them from the Swatches panel menu.","download":[{"mode":"light","href":"downloads/adobe/Opo Light.ase"},{"mode":"dark","href":"downloads/adobe/Opo Dark.ase"},{"mode":"hc","href":"downloads/adobe/Opo High Contrast.ase"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/adobe","readme":"https://github.com/IschaGast/opo-theme#adobe-illustrator-photoshop-indesign"},{"name":"Figma","how":"Download the tokens, then import them as variables, one file per mode.","download":[{"mode":"light","href":"downloads/figma/Opo Light.tokens.json"},{"mode":"dark","href":"downloads/figma/Opo Dark.tokens.json"},{"mode":"hc","href":"downloads/figma/Opo High Contrast.tokens.json"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/figma","readme":"https://github.com/IschaGast/opo-theme#figma"}]],["Slides and web",[{"name":"iA Presenter","how":"A custom theme folder with light and dark presets.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/ia-presenter","readme":"https://github.com/IschaGast/opo-theme#ia-presenter"},{"name":"Slidev","how":"A local Slidev theme: theme: ./path/to/dist/slidev.","files":"https://github.com/IschaGast/opo-theme/tree/main/dist/slidev","readme":"https://github.com/IschaGast/opo-theme#slidev"},{"name":"CSS","how":"Link opo.css for automatic light and dark, then use the --opo- custom properties.","copy":[{"label":"link tag","value":"\u003clink rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/gh/IschaGast/opo-theme@v2.0.0/dist/css/opo.css\">"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/css","readme":"https://github.com/IschaGast/opo-theme#css"},{"name":"npm package","how":"Install from GitHub, then import the CSS in a bundler or read opo.json.","copy":[{"label":"install command","value":"npm install \"github:IschaGast/opo-theme#semver:^2.0.0\""},{"label":"CSS import","value":"@import \"opo-theme/dist/css/opo-light.css\";"}],"files":"https://github.com/IschaGast/opo-theme/tree/main/dist/json","readme":"https://github.com/IschaGast/opo-theme#use-in-another-project"}]]],"repo":"https://github.com/IschaGast/opo-theme","vars":{"light":{"--opo-blue":"#00507f","--opo-green":"#003831","--opo-amber":"#534400","--opo-red":"#770800","--opo-bg":"#fffbf3","--opo-bg-panel":"#f8f5ec","--opo-bg-hover":"#f0ece4","--opo-text":"#191715","--opo-text-mid":"#5d5043","--opo-text-faint":"#6c655d","--opo-accent":"#00507f","--opo-pass":"#003831","--opo-fail":"#770800","--opo-warn":"#534400","--opo-neutral":"#5d5043","--opo-syntax-keyword":"#191715","--opo-syntax-type":"#534400","--opo-syntax-comment":"#615c57","--opo-syntax-function":"#00507f","--opo-syntax-string":"#003831","--opo-error":"#770800","--opo-error-bg":"#ffe3dd","--opo-warning":"#534400","--opo-warning-bg":"#fff5d6","--opo-success":"#003831","--opo-success-bg":"#eafdf8","--opo-info":"#00507f","--opo-info-bg":"#d4ecff","--opo-neutral-bg":"#ffecda","--opo-text-on-fill":"#fffbf3","--opo-border":"#5d5043","--opo-border-muted":"color-mix(in srgb, #5d5043 35%, transparent)","--opo-focus":"#191715","--opo-focus-inner":"#fffbf3","--opo-focus-band":"#dbf0ff","--opo-link":"#00507f","--opo-code-bg":"#f8f5ec","--opo-shadow":"color-mix(in srgb, #000 12%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 18%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 40%, transparent)","--opo-selection":"#00507f","--opo-selection-text":"#fffbf3","--opo-accent-selection":"#d4ecff","--opo-accent-bg":"#d8eeff","--opo-accent-border":"#00507f","--opo-severity-critical":"#770800","--opo-severity-critical-bg":"#ffe3dd","--opo-severity-major":"#534400","--opo-severity-major-bg":"#fff5d6","--opo-severity-minor":"#00507f","--opo-severity-minor-bg":"#d4ecff","--opo-pass-bg":"#eafdf8","--opo-fail-bg":"#ffe3dd","--opo-warn-bg":"#fff5d6","--opo-border-light":"color-mix(in srgb, #5d5043 35%, transparent)"},"dark":{"--opo-blue":"#abd5ff","--opo-green":"#85fee8","--opo-amber":"#f9cb00","--opo-red":"#ffc4aa","--opo-bg":"#130e0a","--opo-bg-panel":"#19140f","--opo-bg-hover":"#1f1a15","--opo-text":"#f0e7cf","--opo-text-mid":"#d4d1ca","--opo-text-faint":"#bebdbb","--opo-accent":"#abd5ff","--opo-pass":"#85fee8","--opo-fail":"#ffc4aa","--opo-warn":"#f9cb00","--opo-neutral":"#d4d1ca","--opo-syntax-keyword":"#f0e7cf","--opo-syntax-type":"#f9cb00","--opo-syntax-comment":"#cfccc5","--opo-syntax-function":"#abd5ff","--opo-syntax-string":"#85fee8","--opo-error":"#ffc4aa","--opo-error-bg":"#290800","--opo-warning":"#f9cb00","--opo-warning-bg":"#2d2100","--opo-success":"#85fee8","--opo-success-bg":"#002721","--opo-info":"#abd5ff","--opo-info-bg":"#021626","--opo-neutral-bg":"#201c13","--opo-text-on-fill":"#130e0a","--opo-border":"#d4d1ca","--opo-border-muted":"color-mix(in srgb, #d4d1ca 35%, transparent)","--opo-focus":"#f0e7cf","--opo-focus-inner":"#130e0a","--opo-focus-band":"#0074a4","--opo-link":"#abd5ff","--opo-code-bg":"#19140f","--opo-shadow":"color-mix(in srgb, #000 40%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 60%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 60%, transparent)","--opo-selection":"#abd5ff","--opo-selection-text":"#130e0a","--opo-accent-selection":"#001729","--opo-accent-bg":"#001b2e","--opo-accent-border":"#abd5ff","--opo-severity-critical":"#ffc4aa","--opo-severity-critical-bg":"#290800","--opo-severity-major":"#f9cb00","--opo-severity-major-bg":"#2d2100","--opo-severity-minor":"#abd5ff","--opo-severity-minor-bg":"#021626","--opo-pass-bg":"#002721","--opo-fail-bg":"#290800","--opo-warn-bg":"#2d2100","--opo-border-light":"color-mix(in srgb, #d4d1ca 35%, transparent)"},"hc":{"--opo-blue":"#004e85","--opo-green":"#003730","--opo-amber":"#4e4400","--opo-red":"#8c0000","--opo-bg":"#fffefd","--opo-bg-panel":"#f9f7f5","--opo-bg-hover":"#f1efec","--opo-text":"#000000","--opo-text-mid":"#170c00","--opo-text-faint":"#3c342a","--opo-accent":"#004e85","--opo-pass":"#003730","--opo-fail":"#8c0000","--opo-warn":"#4e4400","--opo-neutral":"#170c00","--opo-syntax-keyword":"#000000","--opo-syntax-type":"#4e4400","--opo-syntax-comment":"#3e311f","--opo-syntax-function":"#004e85","--opo-syntax-string":"#003730","--opo-error":"#8c0000","--opo-error-bg":"#ffe6de","--opo-warning":"#4e4400","--opo-warning-bg":"#f2eacb","--opo-success":"#003730","--opo-success-bg":"#ebfffc","--opo-info":"#004e85","--opo-info-bg":"#d3ecff","--opo-neutral-bg":"#fff1de","--opo-text-on-fill":"#fffefd","--opo-border":"#170c00","--opo-border-muted":"color-mix(in srgb, #170c00 35%, transparent)","--opo-focus":"#000000","--opo-focus-inner":"#fffefd","--opo-focus-band":"#cceaff","--opo-link":"#004e85","--opo-code-bg":"#f9f7f5","--opo-shadow":"color-mix(in srgb, #000 12%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 18%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 40%, transparent)","--opo-selection":"#004e85","--opo-selection-text":"#fffefd","--opo-accent-selection":"#d5ecff","--opo-accent-bg":"#d4ecff","--opo-accent-border":"#004e85","--opo-severity-critical":"#8c0000","--opo-severity-critical-bg":"#ffe6de","--opo-severity-major":"#4e4400","--opo-severity-major-bg":"#f2eacb","--opo-severity-minor":"#004e85","--opo-severity-minor-bg":"#d3ecff","--opo-pass-bg":"#ebfffc","--opo-fail-bg":"#ffe6de","--opo-warn-bg":"#f2eacb","--opo-border-light":"color-mix(in srgb, #170c00 35%, transparent)"}},"sims":{"deuteranopia":{"#fffbf3":"#fefcf3","#f8f5ec":"#f8f5ec","#f0ece4":"#efede4","#191715":"#181715","#5d5043":"#585343","#6c655d":"#69675d","#00507f":"#283c7e","#003831":"#252832","#770800":"#332700","#534400":"#594502","#615c57":"#5f5d57","#003634":"#232735","#6e006a":"#102465","#284a4f":"#3c414f","#391400":"#261d00","#002821":"#1b1c22","#403510":"#413611","#003064":"#132563","#5b233c":"#32343b","#004748":"#2d3349","#d4ecff":"#dfe6ff","#130e0a":"#110f0a","#19140f":"#17150f","#1f1a15":"#1d1b15","#f0e7cf":"#f0e8d0","#d4d1ca":"#d4d2ca","#bebdbb":"#bebdbb","#abd5ff":"#bccbfe","#85fee8":"#d7dbea","#ffc4aa":"#e0d3aa","#f9cb00":"#ffce06","#cfccc5":"#cfcdc5","#d0f0e4":"#e7e6e5","#e3c6d8":"#cdcfd7","#b2f8ff":"#dde5ff","#ffdfce":"#efe7ce","#d6fff3":"#f3f3f4","#ffdd6b":"#ffe16e","#b9d7ff":"#c3d0fe","#ffbdd3":"#d0d1d2","#acfbfa":"#dee5fb","#001729":"#0a1129","#fffefd":"#fffefd","#f9f7f5":"#f8f7f5","#f1efec":"#f0efec","#000000":"#000000","#170c00":"#130f00","#3c342a":"#39362a","#004e85":"#253b84","#003730":"#242731","#8c0000":"#332700","#4e4400":"#574402","#3e311f":"#3a341f","#062f2c":"#21232d","#742e55":"#3f4353","#004346":"#2a3047","#6f0014":"#242012","#002820":"#1b1c21","#493200":"#463601","#004683":"#1e3582","#59003b":"#131c38","#003d3b":"#272c3c","#d5ecff":"#dfe6ff","#946049":"#786d49","#ffe3dd":"#efebdd","#fff5d6":"#fff6d7","#eafdf8":"#f7f7f8","#ffecda":"#f7f0da","#dbf0ff":"#e5ebff","#d8eeff":"#e2e9ff","#290800":"#161100","#2d2100":"#2d2301","#002721":"#1a1c22","#021626":"#0b1126","#201c13":"#201d13","#0074a4":"#3e56a4","#001b2e":"#0d142e","#ffe6de":"#f1edde","#f2eacb":"#f4ebcc","#ebfffc":"#f8f9fc","#d3ecff":"#dee6ff","#fff1de":"#faf4de","#cceaff":"#dae3ff"},"protanopia":{"#fffbf3":"#fdfbf3","#f8f5ec":"#f7f4ec","#f0ece4":"#eeece4","#191715":"#181715","#5d5043":"#555042","#6c655d":"#68655d","#00507f":"#3a4c82","#003831":"#313131","#770800":"#1b1400","#534400":"#543f00","#615c57":"#5e5c57","#003634":"#2e3034","#6e006a":"#00176f","#284a4f":"#44474f","#391400":"#1e1600","#002821":"#232321","#403510":"#3e330e","#003064":"#1e3067","#5b233c":"#262c3d","#004748":"#3c3f48","#d4ecff":"#e4ebff","#130e0a":"#100e0a","#19140f":"#16140f","#1f1a15":"#1c1a15","#f0e7cf":"#ede6ce","#d4d1ca":"#d3d1ca","#bebdbb":"#bebdbb","#abd5ff":"#c6d4ff","#85fee8":"#f0eee7","#ffc4aa":"#d2c8a8","#f9cb00":"#fcbc00","#cfccc5":"#ceccc5","#d0f0e4":"#eeebe4","#e3c6d8":"#c7cbd9","#b2f8ff":"#ecf1ff","#ffdfce":"#e7e1cd","#d6fff3":"#fbf9f3","#ffdd6b":"#fad665","#b9d7ff":"#cad8ff","#ffbdd3":"#c3c7d4","#acfbfa":"#eff2fa","#001729":"#10162a","#fffefd":"#fefefd","#f9f7f5":"#f8f7f5","#f1efec":"#f0efec","#000000":"#000000","#170c00":"#100c00","#3c342a":"#373429","#004e85":"#374b88","#003730":"#303030","#8c0000":"#151000","#4e4400":"#533e00","#3e311f":"#37311e","#062f2c":"#292a2c","#742e55":"#313a57","#004346":"#383c46","#6f0014":"#0d0f15","#002820":"#242320","#493200":"#403000","#004683":"#2f4486","#59003b":"#01103e","#003d3b":"#34363b","#d5ecff":"#e5ebff","#946049":"#6d6448","#ffe3dd":"#e8e6dd","#fff5d6":"#fdf3d4","#eafdf8":"#fbfaf8","#ffecda":"#f3ecd9","#dbf0ff":"#eaefff","#d8eeff":"#e7edff","#290800":"#0f0b00","#2d2100":"#2a1f00","#002721":"#222221","#021626":"#101527","#201c13":"#1e1c13","#0074a4":"#596ba7","#001b2e":"#131a2f","#ffe6de":"#ebe8dd","#f2eacb":"#f2e8c9","#ebfffc":"#fdfcfc","#d3ecff":"#e4ebff","#fff1de":"#f7f1dd","#cceaff":"#e1e9ff"},"tritanopia":{"#fffbf3":"#fffaf9","#f8f5ec":"#faf3f2","#f0ece4":"#f2ebea","#191715":"#1a1716","#5d5043":"#634d4c","#6c655d":"#6f6363","#00507f":"#005d5e","#003831":"#003b36","#770800":"#950006","#534400":"#63392f","#615c57":"#635b5b","#003634":"#003a35","#6e006a":"#770721","#284a4f":"#1e4d4b","#391400":"#460e0e","#002821":"#002a26","#403510":"#492f2a","#003064":"#003b40","#5b233c":"#65222b","#004748":"#004d47","#d4ecff":"#caf1f2","#130e0a":"#150d0d","#19140f":"#1b1313","#1f1a15":"#211919","#f0e7cf":"#f7e3e0","#d4d1ca":"#d6d0cf","#bebdbb":"#bfbdbc","#abd5ff":"#99dee2","#85fee8":"#6afff7","#ffc4aa":"#ffbcbc","#f9cb00":"#ffa98e","#cfccc5":"#d1cbca","#d0f0e4":"#caf1ec","#e3c6d8":"#e7c6cc","#b2f8ff":"#9ffffa","#ffdfce":"#ffdada","#d6fff3":"#cefffb","#ffdd6b":"#ffcabb","#b9d7ff":"#aadfe3","#ffbdd3":"#ffbbc4","#acfbfa":"#98fffa","#001729":"#001b1c","#fffefd":"#fffefe","#f9f7f5":"#faf7f6","#f1efec":"#f2eeee","#000000":"#000000","#170c00":"#1c0908","#3c342a":"#403231","#004e85":"#005c5e","#003730":"#003a35","#8c0000":"#b00001","#4e4400":"#5d392f","#3e311f":"#452d2c","#062f2c":"#00322e","#742e55":"#7f2e3a","#004346":"#004944","#6f0014":"#880007","#002820":"#002a25","#493200":"#582923","#004683":"#005458","#59003b":"#650212","#003d3b":"#00413c","#d5ecff":"#ccf1f2","#946049":"#a55959","#ffe3dd":"#ffe0e1","#fff5d6":"#fff0ec","#eafdf8":"#e6fefb","#ffecda":"#ffe8e7","#dbf0ff":"#d3f4f4","#d8eeff":"#cff2f3","#290800":"#330406","#2d2100":"#361b17","#002721":"#002925","#021626":"#001a1b","#201c13":"#231a19","#0074a4":"#008482","#001b2e":"#002021","#ffe6de":"#ffe3e4","#f2eacb":"#fae5e1","#ebfffc":"#e6fffe","#d3ecff":"#c9f1f2","#fff1de":"#ffedeb","#cceaff":"#c1eff0"}}};
+// Progressive enhancement: switch the Opo custom properties to the chosen
+// variant and vision, switch the code sample and copy values. Nothing is
+// rebuilt, so focus stays where it is.
+const DATA = {"vars":{"light":{"--opo-blue":"#00507f","--opo-green":"#003831","--opo-amber":"#534400","--opo-red":"#770800","--opo-bg":"#fffbf3","--opo-bg-panel":"#f8f5ec","--opo-bg-hover":"#f0ece4","--opo-text":"#191715","--opo-text-mid":"#5d5043","--opo-text-faint":"#6c655d","--opo-accent":"#00507f","--opo-pass":"#003831","--opo-fail":"#770800","--opo-warn":"#534400","--opo-neutral":"#5d5043","--opo-syntax-keyword":"#191715","--opo-syntax-type":"#534400","--opo-syntax-comment":"#615c57","--opo-syntax-function":"#00507f","--opo-syntax-string":"#003831","--opo-error":"#770800","--opo-error-bg":"#ffe3dd","--opo-warning":"#534400","--opo-warning-bg":"#fff5d6","--opo-success":"#003831","--opo-success-bg":"#eafdf8","--opo-info":"#00507f","--opo-info-bg":"#d4ecff","--opo-neutral-bg":"#ffecda","--opo-text-on-fill":"#fffbf3","--opo-border":"#5d5043","--opo-border-muted":"color-mix(in srgb, #5d5043 35%, transparent)","--opo-focus":"#191715","--opo-focus-inner":"#fffbf3","--opo-focus-band":"#dbf0ff","--opo-link":"#00507f","--opo-code-bg":"#f8f5ec","--opo-shadow":"color-mix(in srgb, #000 12%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 18%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 40%, transparent)","--opo-selection":"#00507f","--opo-selection-text":"#fffbf3","--opo-accent-selection":"#d4ecff","--opo-accent-bg":"#d8eeff","--opo-accent-border":"#00507f","--opo-severity-critical":"#770800","--opo-severity-critical-bg":"#ffe3dd","--opo-severity-major":"#534400","--opo-severity-major-bg":"#fff5d6","--opo-severity-minor":"#00507f","--opo-severity-minor-bg":"#d4ecff","--opo-pass-bg":"#eafdf8","--opo-fail-bg":"#ffe3dd","--opo-warn-bg":"#fff5d6","--opo-border-light":"color-mix(in srgb, #5d5043 35%, transparent)","--ansi-0":"#191715","--ansi-1":"#770800","--ansi-2":"#003634","--ansi-3":"#534400","--ansi-4":"#00507f","--ansi-5":"#6e006a","--ansi-6":"#284a4f","--ansi-7":"#f0ece4","--ansi-8":"#6c655d","--ansi-9":"#391400","--ansi-10":"#002821","--ansi-11":"#403510","--ansi-12":"#003064","--ansi-13":"#5b233c","--ansi-14":"#004748","--ansi-15":"#f8f5ec"},"dark":{"--opo-blue":"#abd5ff","--opo-green":"#85fee8","--opo-amber":"#f9cb00","--opo-red":"#ffc4aa","--opo-bg":"#130e0a","--opo-bg-panel":"#19140f","--opo-bg-hover":"#1f1a15","--opo-text":"#f0e7cf","--opo-text-mid":"#d4d1ca","--opo-text-faint":"#bebdbb","--opo-accent":"#abd5ff","--opo-pass":"#85fee8","--opo-fail":"#ffc4aa","--opo-warn":"#f9cb00","--opo-neutral":"#d4d1ca","--opo-syntax-keyword":"#f0e7cf","--opo-syntax-type":"#f9cb00","--opo-syntax-comment":"#cfccc5","--opo-syntax-function":"#abd5ff","--opo-syntax-string":"#85fee8","--opo-error":"#ffc4aa","--opo-error-bg":"#290800","--opo-warning":"#f9cb00","--opo-warning-bg":"#2d2100","--opo-success":"#85fee8","--opo-success-bg":"#002721","--opo-info":"#abd5ff","--opo-info-bg":"#021626","--opo-neutral-bg":"#201c13","--opo-text-on-fill":"#130e0a","--opo-border":"#d4d1ca","--opo-border-muted":"color-mix(in srgb, #d4d1ca 35%, transparent)","--opo-focus":"#f0e7cf","--opo-focus-inner":"#130e0a","--opo-focus-band":"#0074a4","--opo-link":"#abd5ff","--opo-code-bg":"#19140f","--opo-shadow":"color-mix(in srgb, #000 40%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 60%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 60%, transparent)","--opo-selection":"#abd5ff","--opo-selection-text":"#130e0a","--opo-accent-selection":"#001729","--opo-accent-bg":"#001b2e","--opo-accent-border":"#abd5ff","--opo-severity-critical":"#ffc4aa","--opo-severity-critical-bg":"#290800","--opo-severity-major":"#f9cb00","--opo-severity-major-bg":"#2d2100","--opo-severity-minor":"#abd5ff","--opo-severity-minor-bg":"#021626","--opo-pass-bg":"#002721","--opo-fail-bg":"#290800","--opo-warn-bg":"#2d2100","--opo-border-light":"color-mix(in srgb, #d4d1ca 35%, transparent)","--ansi-0":"#1f1a15","--ansi-1":"#ffc4aa","--ansi-2":"#d0f0e4","--ansi-3":"#f9cb00","--ansi-4":"#abd5ff","--ansi-5":"#e3c6d8","--ansi-6":"#b2f8ff","--ansi-7":"#d4d1ca","--ansi-8":"#bebdbb","--ansi-9":"#ffdfce","--ansi-10":"#d6fff3","--ansi-11":"#ffdd6b","--ansi-12":"#b9d7ff","--ansi-13":"#ffbdd3","--ansi-14":"#acfbfa","--ansi-15":"#f0e7cf"},"hc":{"--opo-blue":"#004e85","--opo-green":"#003730","--opo-amber":"#4e4400","--opo-red":"#8c0000","--opo-bg":"#fffefd","--opo-bg-panel":"#f9f7f5","--opo-bg-hover":"#f1efec","--opo-text":"#000000","--opo-text-mid":"#170c00","--opo-text-faint":"#3c342a","--opo-accent":"#004e85","--opo-pass":"#003730","--opo-fail":"#8c0000","--opo-warn":"#4e4400","--opo-neutral":"#170c00","--opo-syntax-keyword":"#000000","--opo-syntax-type":"#4e4400","--opo-syntax-comment":"#3e311f","--opo-syntax-function":"#004e85","--opo-syntax-string":"#003730","--opo-error":"#8c0000","--opo-error-bg":"#ffe6de","--opo-warning":"#4e4400","--opo-warning-bg":"#f2eacb","--opo-success":"#003730","--opo-success-bg":"#ebfffc","--opo-info":"#004e85","--opo-info-bg":"#d3ecff","--opo-neutral-bg":"#fff1de","--opo-text-on-fill":"#fffefd","--opo-border":"#170c00","--opo-border-muted":"color-mix(in srgb, #170c00 35%, transparent)","--opo-focus":"#000000","--opo-focus-inner":"#fffefd","--opo-focus-band":"#cceaff","--opo-link":"#004e85","--opo-code-bg":"#f9f7f5","--opo-shadow":"color-mix(in srgb, #000 12%, transparent)","--opo-shadow-strong":"color-mix(in srgb, #000 18%, transparent)","--opo-backdrop":"color-mix(in srgb, #000 40%, transparent)","--opo-selection":"#004e85","--opo-selection-text":"#fffefd","--opo-accent-selection":"#d5ecff","--opo-accent-bg":"#d4ecff","--opo-accent-border":"#004e85","--opo-severity-critical":"#8c0000","--opo-severity-critical-bg":"#ffe6de","--opo-severity-major":"#4e4400","--opo-severity-major-bg":"#f2eacb","--opo-severity-minor":"#004e85","--opo-severity-minor-bg":"#d3ecff","--opo-pass-bg":"#ebfffc","--opo-fail-bg":"#ffe6de","--opo-warn-bg":"#f2eacb","--opo-border-light":"color-mix(in srgb, #170c00 35%, transparent)","--ansi-0":"#000000","--ansi-1":"#8c0000","--ansi-2":"#062f2c","--ansi-3":"#4e4400","--ansi-4":"#004e85","--ansi-5":"#742e55","--ansi-6":"#004346","--ansi-7":"#f1efec","--ansi-8":"#3c342a","--ansi-9":"#6f0014","--ansi-10":"#002820","--ansi-11":"#493200","--ansi-12":"#004683","--ansi-13":"#59003b","--ansi-14":"#003d3b","--ansi-15":"#f9f7f5"}},"sims":{"deuteranopia":{"#00507f":"#283c7e","#003831":"#252832","#534400":"#594502","#770800":"#332700","#fffbf3":"#fefcf3","#f8f5ec":"#f8f5ec","#f0ece4":"#efede4","#191715":"#181715","#5d5043":"#585343","#6c655d":"#69675d","#615c57":"#5f5d57","#ffe3dd":"#efebdd","#fff5d6":"#fff6d7","#eafdf8":"#f7f7f8","#d4ecff":"#dfe6ff","#ffecda":"#f7f0da","#dbf0ff":"#e5ebff","#d8eeff":"#e2e9ff","#003634":"#232735","#6e006a":"#102465","#284a4f":"#3c414f","#391400":"#261d00","#002821":"#1b1c22","#403510":"#413611","#003064":"#132563","#5b233c":"#32343b","#004748":"#2d3349","#abd5ff":"#bccbfe","#85fee8":"#d7dbea","#f9cb00":"#ffce06","#ffc4aa":"#e0d3aa","#130e0a":"#110f0a","#19140f":"#17150f","#1f1a15":"#1d1b15","#f0e7cf":"#f0e8d0","#d4d1ca":"#d4d2ca","#bebdbb":"#bebdbb","#cfccc5":"#cfcdc5","#290800":"#161100","#2d2100":"#2d2301","#002721":"#1a1c22","#021626":"#0b1126","#201c13":"#201d13","#0074a4":"#3e56a4","#001729":"#0a1129","#001b2e":"#0d142e","#d0f0e4":"#e7e6e5","#e3c6d8":"#cdcfd7","#b2f8ff":"#dde5ff","#ffdfce":"#efe7ce","#d6fff3":"#f3f3f4","#ffdd6b":"#ffe16e","#b9d7ff":"#c3d0fe","#ffbdd3":"#d0d1d2","#acfbfa":"#dee5fb","#004e85":"#253b84","#003730":"#242731","#4e4400":"#574402","#8c0000":"#332700","#fffefd":"#fffefd","#f9f7f5":"#f8f7f5","#f1efec":"#f0efec","#000000":"#000000","#170c00":"#130f00","#3c342a":"#39362a","#3e311f":"#3a341f","#ffe6de":"#f1edde","#f2eacb":"#f4ebcc","#ebfffc":"#f8f9fc","#d3ecff":"#dee6ff","#fff1de":"#faf4de","#cceaff":"#dae3ff","#d5ecff":"#dfe6ff","#062f2c":"#21232d","#742e55":"#3f4353","#004346":"#2a3047","#6f0014":"#242012","#002820":"#1b1c21","#493200":"#463601","#004683":"#1e3582","#59003b":"#131c38","#003d3b":"#272c3c"},"protanopia":{"#00507f":"#3a4c82","#003831":"#313131","#534400":"#543f00","#770800":"#1b1400","#fffbf3":"#fdfbf3","#f8f5ec":"#f7f4ec","#f0ece4":"#eeece4","#191715":"#181715","#5d5043":"#555042","#6c655d":"#68655d","#615c57":"#5e5c57","#ffe3dd":"#e8e6dd","#fff5d6":"#fdf3d4","#eafdf8":"#fbfaf8","#d4ecff":"#e4ebff","#ffecda":"#f3ecd9","#dbf0ff":"#eaefff","#d8eeff":"#e7edff","#003634":"#2e3034","#6e006a":"#00176f","#284a4f":"#44474f","#391400":"#1e1600","#002821":"#232321","#403510":"#3e330e","#003064":"#1e3067","#5b233c":"#262c3d","#004748":"#3c3f48","#abd5ff":"#c6d4ff","#85fee8":"#f0eee7","#f9cb00":"#fcbc00","#ffc4aa":"#d2c8a8","#130e0a":"#100e0a","#19140f":"#16140f","#1f1a15":"#1c1a15","#f0e7cf":"#ede6ce","#d4d1ca":"#d3d1ca","#bebdbb":"#bebdbb","#cfccc5":"#ceccc5","#290800":"#0f0b00","#2d2100":"#2a1f00","#002721":"#222221","#021626":"#101527","#201c13":"#1e1c13","#0074a4":"#596ba7","#001729":"#10162a","#001b2e":"#131a2f","#d0f0e4":"#eeebe4","#e3c6d8":"#c7cbd9","#b2f8ff":"#ecf1ff","#ffdfce":"#e7e1cd","#d6fff3":"#fbf9f3","#ffdd6b":"#fad665","#b9d7ff":"#cad8ff","#ffbdd3":"#c3c7d4","#acfbfa":"#eff2fa","#004e85":"#374b88","#003730":"#303030","#4e4400":"#533e00","#8c0000":"#151000","#fffefd":"#fefefd","#f9f7f5":"#f8f7f5","#f1efec":"#f0efec","#000000":"#000000","#170c00":"#100c00","#3c342a":"#373429","#3e311f":"#37311e","#ffe6de":"#ebe8dd","#f2eacb":"#f2e8c9","#ebfffc":"#fdfcfc","#d3ecff":"#e4ebff","#fff1de":"#f7f1dd","#cceaff":"#e1e9ff","#d5ecff":"#e5ebff","#062f2c":"#292a2c","#742e55":"#313a57","#004346":"#383c46","#6f0014":"#0d0f15","#002820":"#242320","#493200":"#403000","#004683":"#2f4486","#59003b":"#01103e","#003d3b":"#34363b"},"tritanopia":{"#00507f":"#005d5e","#003831":"#003b36","#534400":"#63392f","#770800":"#950006","#fffbf3":"#fffaf9","#f8f5ec":"#faf3f2","#f0ece4":"#f2ebea","#191715":"#1a1716","#5d5043":"#634d4c","#6c655d":"#6f6363","#615c57":"#635b5b","#ffe3dd":"#ffe0e1","#fff5d6":"#fff0ec","#eafdf8":"#e6fefb","#d4ecff":"#caf1f2","#ffecda":"#ffe8e7","#dbf0ff":"#d3f4f4","#d8eeff":"#cff2f3","#003634":"#003a35","#6e006a":"#770721","#284a4f":"#1e4d4b","#391400":"#460e0e","#002821":"#002a26","#403510":"#492f2a","#003064":"#003b40","#5b233c":"#65222b","#004748":"#004d47","#abd5ff":"#99dee2","#85fee8":"#6afff7","#f9cb00":"#ffa98e","#ffc4aa":"#ffbcbc","#130e0a":"#150d0d","#19140f":"#1b1313","#1f1a15":"#211919","#f0e7cf":"#f7e3e0","#d4d1ca":"#d6d0cf","#bebdbb":"#bfbdbc","#cfccc5":"#d1cbca","#290800":"#330406","#2d2100":"#361b17","#002721":"#002925","#021626":"#001a1b","#201c13":"#231a19","#0074a4":"#008482","#001729":"#001b1c","#001b2e":"#002021","#d0f0e4":"#caf1ec","#e3c6d8":"#e7c6cc","#b2f8ff":"#9ffffa","#ffdfce":"#ffdada","#d6fff3":"#cefffb","#ffdd6b":"#ffcabb","#b9d7ff":"#aadfe3","#ffbdd3":"#ffbbc4","#acfbfa":"#98fffa","#004e85":"#005c5e","#003730":"#003a35","#4e4400":"#5d392f","#8c0000":"#b00001","#fffefd":"#fffefe","#f9f7f5":"#faf7f6","#f1efec":"#f2eeee","#000000":"#000000","#170c00":"#1c0908","#3c342a":"#403231","#3e311f":"#452d2c","#ffe6de":"#ffe3e4","#f2eacb":"#fae5e1","#ebfffc":"#e6fffe","#d3ecff":"#c9f1f2","#fff1de":"#ffedeb","#cceaff":"#c1eff0","#d5ecff":"#ccf1f2","#062f2c":"#00322e","#742e55":"#7f2e3a","#004346":"#004944","#6f0014":"#880007","#002820":"#002a25","#493200":"#582923","#004683":"#005458","#59003b":"#650212","#003d3b":"#00413c"}}};
+const state = { mode: null, vision: 'normal' };
+const root = document.documentElement;
 
-const MODES = { light: 'Light', dark: 'Dark', hc: 'High Contrast' };
-const STYLE = { keyword: 'bold', comment: 'italic' };
-const UI_ROLES = [
-  ['bg', 'Background', 'Editor and page'], ['bgPanel', 'Panel', 'Sidebars, inputs'], ['bgHover', 'Hover', 'Hover, inactive tabs'],
-  ['text', 'Text', 'Body text'], ['textMid', 'Text mid', 'Secondary text'], ['textFaint', 'Text faint', 'Line numbers, hints'],
-  ['accent', 'Accent / info', 'Links, focus, selection'], ['pass', 'Success', 'Passed, added (pass)'], ['fail', 'Error', 'Errors, removed (fail)'],
-  ['warn', 'Warning', 'Warnings (warn)'], ['neutral', 'Neutral', 'Borders, muted UI'],
-];
-const HUE_ROLES = [
-  ['blue', 'Blue', 'Accent, info, functions'], ['green', 'Green', 'Success, strings'],
-  ['amber', 'Amber', 'Warning, types'], ['red', 'Red', 'Error'],
-];
-const SYNTAX_ROLES = [
-  ['keyword', 'Keyword', 'Text, bold'], ['type', 'Type', 'Amber'], ['comment', 'Comment', 'Italic'],
-  ['function', 'Function', 'Blue'], ['string', 'String', 'Green'],
-];
-const ANSI_NAMES = ['black', 'red', 'green', 'yellow', 'blue', 'magenta', 'cyan', 'white'];
-const ANSI_AS = ['', 'error', 'success', 'warning', 'info', '', '', ''];
-const BG_KEYS = ['bg', 'bgPanel', 'bgHover'];
+const see = (hex) => state.vision === 'normal' ? hex : (DATA.sims[state.vision][hex] || hex);
 
-const state = { mode: 'light', vision: 'normal', file: 0 };
-const $ = (id) => document.getElementById(id);
-
-function initialState() {
-  let saved = null;
-  try { saved = localStorage.getItem('opo-variant'); } catch (e) { /* storage blocked */ }
-  if (saved in DATA.modes) state.mode = saved;
-  else if (matchMedia('(prefers-color-scheme: dark)').matches) state.mode = 'dark';
-}
-
-function saveState() {
-  try { localStorage.setItem('opo-variant', state.mode); } catch (e) { /* storage blocked */ }
-  for (const id of ['nav-contrast', 'hero-contrast']) $(id).href = `contrast/#variant=${state.mode}` + (state.vision === 'normal' ? '' : `&vision=${state.vision}`);
-}
-
-// A color as seen with the selected vision
-function see(hex) {
-  return state.vision === 'normal' ? hex : (DATA.sims[state.vision][hex] || hex);
-}
-
-function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs)) {
-    if (key === 'style') Object.assign(node.style, value);
-    else if (key === 'class') node.className = value;
-    else node.setAttribute(key, value);
-  }
-  for (const child of children.flat(Infinity)) {
-    if (child != null) node.append(child);
-  }
-  return node;
-}
-
-// Switch every Opo custom property to the selected variant, as seen with
-// the selected vision
-function applyChrome() {
+function apply() {
   for (const [name, value] of Object.entries(DATA.vars[state.mode])) {
-    document.documentElement.style.setProperty(name, value.replace(/#[0-9a-f]{6}/g, (hex) => see(hex)));
+    root.style.setProperty(name, value.replace(/#[0-9a-f]{6}/g, see));
   }
-  document.documentElement.dataset.mode = state.mode === 'dark' ? 'dark' : 'light';
-}
-
-function renderControls() {
-  $('variants').replaceChildren(...Object.entries(MODES).map(([mode, label]) => {
-    const button = el('button', { type: 'button', 'aria-pressed': String(mode === state.mode) }, label);
-    button.addEventListener('click', () => { state.mode = mode; render(); });
-    return button;
-  }));
-  $('vision').value = state.vision;
-}
-
-// Code samples: {x:text} is a token, x = k(eyword) t(ype) c(omment) f(unction) s(tring)
-const TOKENS = { k: 'keyword', t: 'type', c: 'comment', f: 'function', s: 'string' };
-const FILES = [
-  { name: 'contrast.ts', selected: 5, lines: [
-    '{c:// Every pair is checked at build time}',
-    '{k:import} { wcagContrast } {k:from} {s:"culori"};',
-    '',
-    '{k:interface} {t:Pair} {',
-    '  fg: {t:string};',
-    '  bg: {t:string};',
-    '}',
-    '',
-    '{k:export} {k:function} {f:passes}({ fg, bg }: {t:Pair}, target = {s:4.5}): {t:boolean} {',
-    '  {k:return} {f:wcagContrast}(fg, bg) >= target;',
-    '}',
-  ] },
-  { name: 'card.css', selected: 6, lines: [
-    '{c:/* One import, light and dark follow the system */}',
-    '{k:@import} {s:"opo-theme/dist/css/opo.css"};',
-    '',
-    '{t:.card} {',
-    '  {t:background}: {f:var}(--opo-bg-panel);',
-    '  {t:border}: {s:1px} solid {f:var}(--opo-border);',
-    '  {t:color}: {f:var}(--opo-text);',
-    '}',
-    '',
-    '{t:.card} {t:a}{t::hover} {',
-    '  {t:color}: {f:var}(--opo-link);',
-    '}',
-  ] },
-];
-
-function tokenLine(line, v) {
-  const parts = [];
-  const re = /\{([ktcfs]):([^}]*)\}/g;
-  let last = 0;
-  for (const m of line.matchAll(re)) {
-    if (m.index > last) parts.push(el('span', { style: { color: see(v.ui.text) } }, line.slice(last, m.index)));
-    const token = TOKENS[m[1]];
-    parts.push(el('span', { style: {
-      color: see(v.syntax[token]), fontWeight: STYLE[token] === 'bold' ? '700' : '', fontStyle: STYLE[token] === 'italic' ? 'italic' : '',
-    } }, m[2]));
-    last = m.index + m[0].length;
+  root.dataset.mode = state.mode;
+  for (const button of document.querySelectorAll('[data-mode]')) {
+    if (button.tagName === 'BUTTON') button.setAttribute('aria-pressed', String(button.dataset.mode === state.mode));
   }
-  if (last < line.length) parts.push(el('span', { style: { color: see(v.ui.text) } }, line.slice(last)));
-  return parts;
+  for (const swatch of document.querySelectorAll('[data-hex]')) swatch.style.background = see(swatch.dataset.hex);
+  const query = `#variant=${state.mode}` + (state.vision === 'normal' ? '' : `&vision=${state.vision}`);
+  for (const link of document.querySelectorAll('[data-contrast-link]')) link.href = 'contrast/' + query;
+  try { localStorage.setItem('opo-variant', state.mode); } catch (e) { /* storage blocked */ }
 }
 
-function renderEditor(v) {
-  const file = FILES[state.file];
-  const c = (key) => see(v.ui[key]);
-  const tabs = el('div', { class: 'tabs', role: 'tablist' }, FILES.map((f, i) => {
-    const active = i === state.file;
-    const tab = el('button', {
-      type: 'button', role: 'tab', 'aria-selected': String(active),
-      style: { background: active ? c('bg') : 'transparent', color: active ? c('text') : c('textMid') },
-    }, f.name);
-    tab.addEventListener('click', () => { state.file = i; renderEditor(v); });
-    return tab;
-  }));
-  const tree = ['src/', '  generators/', ...FILES.map(f => '  ' + f.name), '  palette.js', 'README.md'];
-  const code = el('div', { class: 'code', style: { background: c('bg') } }, file.lines.map((line, i) => {
-    const selected = i + 1 === file.selected;
-    return el('div', { class: 'line', style: { background: selected ? see(v.selection) : 'transparent' } },
-      el('span', { class: 'gutter', style: { color: selected ? c('text') : c('textFaint') } }, String(i + 1)),
-      el('span', { class: 'src' }, tokenLine(line, v)));
-  }));
-  $('editor').replaceChildren(
-    el('div', { class: 'bar', style: { background: c('bgHover'), color: c('textMid') } },
-      el('div', { class: 'dots', 'aria-hidden': 'true' }, ['fail', 'warn', 'pass'].map(k => el('i', { style: { background: c(k) } }))),
-      tabs),
-    el('div', { class: 'editor' },
-      el('div', { class: 'tree', style: { background: c('bgPanel'), color: c('text') } }, tree.map(name => {
-        const active = name.trim() === file.name;
-        return el('div', { style: active ? { background: c('accent'), color: c('bg') } : {} }, name);
-      })),
-      code),
-    el('div', { class: 'status', style: { background: c('bgPanel'), color: c('textMid') } },
-      el('span', {}, 'main'),
-      el('span', { style: { color: c('fail') } }, '0 errors'),
-      el('span', { style: { color: c('warn') } }, '0 warnings'),
-      el('span', {}, 'UTF-8')),
-  );
-}
+let saved = null;
+try { saved = localStorage.getItem('opo-variant'); } catch (e) { /* storage blocked */ }
+state.mode = saved in DATA.vars ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 
-function renderTerminal(v) {
-  const a = (i) => see(v.ansi[i]);
-  const total = Object.values(DATA.modes).reduce((n, m) => n + m.stats.contrast[1], 0);
-  const prompt = () => [
-    el('span', { style: { color: a(4), fontWeight: '700' } }, '~/opo-theme '),
-    el('span', { style: { color: a(5) } }, 'main '),
-    el('span', { style: { color: a(2) } }, '\u276f '),
-  ];
-  const line = (...parts) => el('div', {}, parts.length ? parts : '\u00a0');
-  const t = (text, i, bold) => el('span', { style: { color: i == null ? see(v.ui.text) : a(i), fontWeight: bold ? '700' : '' } }, text);
-  $('terminal').replaceChildren(
-    el('div', { class: 'bar', style: { background: see(v.ui.bgHover), color: see(v.ui.textMid) } },
-      el('div', { class: 'dots', 'aria-hidden': 'true' }, ['fail', 'warn', 'pass'].map(k => el('i', { style: { background: see(v.ui[k]) } }))),
-      'zsh'),
-    el('div', { class: 'terminal', style: { background: see(v.ui.bg), color: see(v.ui.text) } },
-      line(prompt(), t('npm run build')),
-      line(t('Validating contrast, color vision and design...', 8)),
-      line(t('\u2713 ', 2), t(`${total} contrast checks pass`)),
-      line(t('\u2713 ', 2), t('WCAG 2 and APCA for every pair')),
-      line(t('! ', 3, true), t('dist/ is out of date', 3)),
-      line(),
-      line(prompt(), t('git status --short')),
-      line(t(' M', 1), t(' src/palette.js')),
-      line(t('A ', 2), t(' src/generators/site.js')),
-      line(t('??', 1), t(' notes.md')),
-      line(),
-      line(prompt(), t('ls')),
-      line(t('build.js  '), t('dist/  docs/  src/', 4, true)),
-      line(prompt(), el('span', { style: { background: see(v.ui.text), color: see(v.ui.bg) } }, ' ')),
-    ),
-  );
+for (const button of document.querySelectorAll('button[data-mode]')) {
+  button.addEventListener('click', () => { state.mode = button.dataset.mode; apply(); });
 }
+document.getElementById('vision').addEventListener('change', (e) => { state.vision = e.target.value; apply(); });
+document.getElementById('controls').hidden = false;
 
-function renderPrinciples(v) {
-  const sum = (key) => Object.values(DATA.modes).reduce((n, m) => n + m.stats[key][1], 0);
-  const checks = sum('contrast') + sum('cvd') + sum('design') + sum('ansi');
-  const cards = [
-    { title: 'Colorblind-safe', text: 'Error, warning, success and info, their message tints and the syntax colors stay apart under deuteranopia, protanopia and tritanopia, with a margin above the minimum.' },
-    { title: 'Ready for WCAG 3', text: 'Every color is defined in OKLCH and meets WCAG 2 and APCA, the contrast method proposed for WCAG 3: Lc 75 for body text and code in every variant, Lc 90 for body text in High Contrast.' },
-    { big: String(checks), title: 'checks at build time', text: `Contrast (WCAG and APCA), color vision distance, design checks and terminal colors for all three variants. ${v.name} targets ${v.label}; the build fails if any pair drops below.`, link: ['Open the contrast grid', 'contrast/#variant=' + state.mode] },
-    { title: 'More than color', text: 'Bold keywords and italic comments keep tokens apart without relying on color (WCAG 1.4.1), and every message has a label next to its color.' },
-  ];
-  $('principle-cards').replaceChildren(...cards.map(c => el('div', { class: 'card' },
-    c.big ? el('div', { class: 'big' }, c.big) : null,
-    el('h3', {}, c.title), el('p', {}, c.text),
-    c.link ? el('a', { href: c.link[1] }, c.link[0] + ' \u2192') : null)));
-}
-
-function renderPalette() {
-  const head = el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Role'),
-    Object.entries(DATA.modes).map(([mode, m]) => el('th', { scope: 'col', class: mode === state.mode ? 'current' : '' }, m.name))));
-  const body = el('tbody');
-  for (const [group, title, roles] of [['hues', 'Hues', HUE_ROLES], ['ui', 'Interface roles', UI_ROLES], ['syntax', 'Syntax', SYNTAX_ROLES]]) {
-    body.append(el('tr', { class: 'group' }, el('th', { colspan: '4', scope: 'rowgroup' }, title)));
-    for (const [key, name, note] of roles) {
-      body.append(el('tr', {}, el('th', { scope: 'row' }, name, el('small', {}, note)),
-        Object.entries(DATA.modes).map(([mode, m]) => {
-          const hex = m[group][key];
-          const [l, c, h] = m.oklch[group][key];
-          const isBg = BG_KEYS.includes(key);
-          const ratio = m.ratio[group][key];
-          return el('td', { class: mode === state.mode ? 'current' : '' }, el('div', { class: 'swatch-cell' },
-            el('span', { class: 'swatch', style: { background: see(hex), color: see(m.ui.bg) }, 'aria-hidden': 'true' }),
-            el('span', {}, el('span', { class: 'mono' }, hex),
-              el('small', {}, `oklch(${l} ${c} ${h})`),
-              el('small', {}, isBg ? 'background' : `${ratio.toFixed(2)}:1 on bg`))));
-        })));
-    }
+// Code sample switch: without the script both samples are shown
+const files = document.querySelectorAll('[data-file]');
+function showFile(name) {
+  for (const node of files) {
+    if (node.tagName === 'BUTTON') node.setAttribute('aria-pressed', String(node.dataset.file === name));
+    else if (node.tagName === 'PRE') node.hidden = node.dataset.file !== name;
+    else node.classList.toggle('open', node.dataset.file === name);
   }
-  $('palette-table').replaceChildren(head, body);
 }
-
-function renderAnsi(v) {
-  $('ansi').replaceChildren(...v.ansi.map((hex, i) => {
-    const slot = i % 8;
-    const name = (i >= 8 ? 'bright ' : '') + ANSI_NAMES[slot];
-    return el('div', { style: { background: see(v.ui.bg), color: see(v.ui.textMid) } },
-      el('span', { class: 'swatch', style: { background: see(hex), width: '100%', height: '28px', marginBottom: '8px' }, 'aria-hidden': 'true' }),
-      el('b', { style: { color: see(v.ui.text) } }, String(i)),
-      el('span', {}, name),
-      el('span', { class: 'mono' }, hex),
-      ANSI_AS[slot] ? el('span', {}, '\u2192 ' + ANSI_AS[slot]) : null);
-  }));
+for (const button of document.querySelectorAll('button[data-file]')) {
+  button.hidden = false;
+  button.addEventListener('click', () => showFile(button.dataset.file));
 }
+showFile(files[0].dataset.file);
 
-// Copy buttons for an app's values (see apps in site.js), with a spoken
-// confirmation. A value per variant gets a button for each variant (each)
-// or one for the selected variant.
-function copyButtons(items) {
-  const status = el('p', { class: 'copied', role: 'status' });
-  const button = (label, value, primary) => {
-    const b = el('button', { type: 'button', class: 'button small ' + (primary ? 'primary' : 'secondary') }, 'Copy ' + label);
-    b.addEventListener('click', async () => {
+// Copy buttons, with a spoken confirmation in the app's status line
+if (navigator.clipboard) {
+  for (const button of document.querySelectorAll('button[data-copy]')) {
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const status = button.closest('.app').querySelector('[role="status"]');
       try {
-        await navigator.clipboard.writeText(value);
-        status.textContent = `Copied ${label}.`;
+        await navigator.clipboard.writeText(document.getElementById(button.dataset.copy).textContent);
+        status.textContent = `Copied the ${button.dataset.label}.`;
       } catch (e) {
-        status.textContent = `Copying is blocked here. Select and copy this instead: ${value}`;
+        status.textContent = 'Copying is blocked here: select the text and copy it.';
       }
     });
-    return b;
-  };
-  const buttons = items.flatMap(item => {
-    if (!item.byMode) return [button(item.label, item.value, false)];
-    if (item.each) return Object.keys(DATA.modes).map(mode => button(`${item.label} (${MODES[mode]})`, item.byMode[mode], mode === state.mode));
-    return [button(`${item.label} (${MODES[state.mode]})`, item.byMode[state.mode], false)];
-  });
-  return [el('div', { class: 'raycast' }, buttons), status];
+  }
 }
 
-function renderApps() {
-  $('download').href = DATA.repo + '/archive/refs/heads/main.zip';
-  $('nav-github').href = DATA.repo;
-  $('app-groups').replaceChildren(...DATA.apps.flatMap(([group, apps]) => [
-    el('h3', { class: 'group-title' }, group),
-    el('div', { class: 'apps' }, apps.map(app => el('div', { class: 'app' },
-      el('h3', {}, app.name),
-      el('p', {}, app.how),
-      app.raycast ? el('div', { class: 'raycast' }, Object.entries(DATA.modes).map(([mode, m]) =>
-        el('a', { class: 'button small ' + (mode === state.mode ? 'primary' : 'secondary'), href: m.raycast }, 'Add ' + MODES[mode]))) : null,
-      app.copy ? copyButtons(app.copy) : null,
-      app.download ? el('div', { class: 'raycast' }, app.download.map(({ mode, href }) =>
-        el('a', { class: 'button small ' + (mode === state.mode ? 'primary' : 'secondary'), href: encodeURI(href), download: '' }, 'Download ' + MODES[mode]))) : null,
-      el('div', { class: 'links' },
-        el('a', { href: app.files }, 'Files'),
-        app.readme ? el('a', { href: app.readme }, 'Install guide') : null)))),
-  ]));
-}
-
-function render() {
-  const v = DATA.modes[state.mode];
-  applyChrome();
-  renderControls();
-  renderEditor(v);
-  renderTerminal(v);
-  renderPrinciples(v);
-  renderPalette();
-  renderAnsi(v);
-  renderApps();
-  saveState();
-}
-
-$('vision').addEventListener('change', (e) => { state.vision = e.target.value; render(); });
-initialState();
-render();
+apply();
 </script>
 </body>
 </html>
