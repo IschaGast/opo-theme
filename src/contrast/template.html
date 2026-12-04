@@ -72,7 +72,7 @@ __OPO_CSS__
   /* Scrollable regions sit edge to edge with their content: ring inside */
   .scroll:focus-visible, .code:focus-visible { outline-offset: -3px; box-shadow: none; }
   /* Links in running text: thinner ring with air inside, same outer size */
-  p a:focus-visible, li a:focus-visible {
+  p a:not(.button):focus-visible {
     padding: 5px 2px; margin-inline: -2px;
     outline-width: 2px; outline-offset: 2px; box-shadow: 0 0 0 2px var(--opo-focus-band);
   }
