@@ -126,12 +126,7 @@ __ANSI_CSS__
   }
   .dots { display: flex; gap: 6px; margin-right: 8px; }
   .dots i { width: 11px; height: 11px; border-radius: 50%; display: block; }
-  .files { display: flex; gap: 8px; }
-  .files button {
-    font: inherit; font-size: 0.85rem; border: 0; border-radius: 6px; padding: 4px 12px; cursor: pointer;
-    background: transparent; color: var(--opo-text-mid);
-  }
-  .files button[aria-pressed="true"] { background: var(--opo-bg); color: var(--opo-text); }
+  .tab { border-radius: 6px; padding: 4px 12px; background: var(--opo-bg); color: var(--opo-text); }
   .editor { display: grid; grid-template-columns: 150px minmax(0, 1fr); min-height: 330px; }
   .tree { margin: 0; padding: 10px 0; list-style: none; font-size: 0.85rem; background: var(--opo-bg-panel); }
   .tree li { padding: 3px 14px; white-space: nowrap; }
@@ -301,8 +296,8 @@ __APPS__
 
 <script>
 // Progressive enhancement: switch the Opo custom properties to the chosen
-// variant and vision, switch the code sample and copy values. Nothing is
-// rebuilt, so focus stays where it is.
+// variant and vision, and copy values. Nothing is rebuilt, so focus stays
+// where it is.
 const DATA = __OPO_DATA__;
 const state = { mode: null, vision: 'normal' };
 const root = document.documentElement;
@@ -332,21 +327,6 @@ for (const button of document.querySelectorAll('button[data-mode]')) {
 }
 document.getElementById('vision').addEventListener('change', (e) => { state.vision = e.target.value; apply(); });
 document.getElementById('controls').hidden = false;
-
-// Code sample switch: without the script both samples are shown
-const files = document.querySelectorAll('[data-file]');
-function showFile(name) {
-  for (const node of files) {
-    if (node.tagName === 'BUTTON') node.setAttribute('aria-pressed', String(node.dataset.file === name));
-    else if (node.tagName === 'PRE') node.hidden = node.dataset.file !== name;
-    else node.classList.toggle('open', node.dataset.file === name);
-  }
-}
-for (const button of document.querySelectorAll('button[data-file]')) {
-  button.hidden = false;
-  button.addEventListener('click', () => showFile(button.dataset.file));
-}
-showFile(files[0].dataset.file);
 
 // Copy buttons, with a spoken confirmation in the app's status line
 if (navigator.clipboard) {

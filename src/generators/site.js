@@ -133,58 +133,36 @@ const hcCss = (variants) => '@media (prefers-contrast: more) {\n  :root:not([dat
 
 // ── Previews ──
 
-// Code samples: {x:text} is a token, x = k(eyword) t(ype) c(omment) f(unction) s(tring)
-const FILES = [
-  { name: 'contrast.ts', selected: 5, lines: [
-    '{c:// Every pair is checked at build time}',
-    '{k:import} { wcagContrast } {k:from} {s:"culori"};',
-    '',
-    '{k:interface} {t:Pair} {',
-    '  fg: {t:string};',
-    '  bg: {t:string};',
-    '}',
-    '',
-    '{k:export} {k:function} {f:passes}(p: {t:Pair}, min = {s:4.5}) {',
-    '  {k:return} {f:wcagContrast}(p.fg, p.bg) >= min;',
-    '}',
-  ] },
-  { name: 'card.css', selected: 6, lines: [
-    '{c:/* One import, light and dark follow the system */}',
-    '{k:@import} {s:"opo-theme/dist/css/opo.css"};',
-    '',
-    '{t:.card} {',
-    '  {t:background}: {f:var}(--opo-bg-panel);',
-    '  {t:border}: {s:1px} solid {f:var}(--opo-border);',
-    '  {t:color}: {f:var}(--opo-text);',
-    '}',
-    '',
-    '{t:.card} {t:a}{t::hover} {',
-    '  {t:color}: {f:var}(--opo-link);',
-    '}',
-  ] },
-];
+// Code sample: {x:text} is a token, x = k(eyword) t(ype) c(omment) f(unction) s(tring)
+const FILE = { name: 'contrast.ts', selected: 5, lines: [
+  '{c:// Every pair is checked at build time}',
+  '{k:import} { wcagContrast } {k:from} {s:"culori"};',
+  '',
+  '{k:interface} {t:Pair} {',
+  '  fg: {t:string};',
+  '  bg: {t:string};',
+  '}',
+  '',
+  '{k:export} {k:function} {f:passes}(p: {t:Pair}, min = {s:4.5}) {',
+  '  {k:return} {f:wcagContrast}(p.fg, p.bg) >= min;',
+  '}',
+] };
 
 const tokens = (line) => esc(line).replace(/\{([ktcfs]):([^}]*)\}/g, '<span class="$1">$2</span>');
 const DOTS = '<div class="dots" aria-hidden="true"><i style="background: var(--opo-fail)"></i><i style="background: var(--opo-warn)"></i><i style="background: var(--opo-pass)"></i></div>';
 
 function previews(contrastTotal) {
-  const tree = [['src/', 0], ['generators/', 1], ...FILES.map(f => [f.name, 1, f.name]), ['palette.js', 1], ['README.md', 0]];
+  const tree = [['src/', 0], ['generators/', 1], [FILE.name, 1, true], ['card.css', 1], ['palette.js', 1], ['README.md', 0]];
   const editor = [
     '<figure class="window" aria-label="Editor preview">',
-    `  <div class="bar">${DOTS}`,
-    '    <div class="files" role="group" aria-label="Open file">',
-    ...FILES.map(f => `      <button type="button" data-file="${f.name}" aria-pressed="false" hidden>${f.name}</button>`),
-    '    </div>',
-    '  </div>',
+    `  <div class="bar">${DOTS}<span class="tab">${FILE.name}</span></div>`,
     '  <div class="editor">',
     '    <ul class="tree" aria-label="Project files">',
-    ...tree.map(([name, depth, file]) => `      <li${file ? ` data-file="${file}"` : ''}${depth ? ' style="padding-left: 28px"' : ''}>${name}</li>`),
+    ...tree.map(([name, depth, open]) => `      <li${open ? ' class="open"' : ''}${depth ? ' style="padding-left: 28px"' : ''}>${name}</li>`),
     '    </ul>',
-    '    <div>',
-    ...FILES.map(f => `      <pre class="code" data-file="${f.name}" tabindex="0" role="region" aria-label="${f.name}"><code>`
-      + f.lines.map((line, i) => `<span class="line${i + 1 === f.selected ? ' selected' : ''}">${tokens(line)}</span>`).join('')
-      + '</code></pre>'),
-    '    </div>',
+    `    <pre class="code" tabindex="0" role="region" aria-label="${FILE.name}"><code>`
+      + FILE.lines.map((line, i) => `<span class="line${i + 1 === FILE.selected ? ' selected' : ''}">${tokens(line)}</span>`).join('')
+      + '</code></pre>',
     '  </div>',
     '  <div class="status"><span>main</span><span class="err">0 errors</span><span class="warn">0 warnings</span><span>UTF-8</span></div>',
     '</figure>',
