@@ -134,17 +134,18 @@ const hcCss = (variants) => '@media (prefers-contrast: more) {\n  :root:not([dat
 // ── Previews ──
 
 // Code sample: {x:text} is a token, x = k(eyword) t(ype) c(omment) f(unction) s(tring)
-const FILE = { name: 'contrast.ts', selected: 5, lines: [
-  '{c:// Every pair is checked at build time}',
-  '{k:import} { wcagContrast } {k:from} {s:"culori"};',
+const FILE = { name: 'tasks.ts', selected: 11, lines: [
+  '{c:// Open tasks, the first due on top}',
+  '{k:import} { byDue } {k:from} {s:"./sort"};',
   '',
-  '{k:interface} {t:Pair} {',
-  '  fg: {t:string};',
-  '  bg: {t:string};',
+  '{k:interface} {t:Task} {',
+  '  title: {t:string};',
+  '  due: {t:Date};',
+  '  done: {t:boolean};',
   '}',
   '',
-  '{k:export} {k:function} {f:passes}(p: {t:Pair}, min = {s:4.5}) {',
-  '  {k:return} {f:wcagContrast}(p.fg, p.bg) >= min;',
+  '{k:export} {k:function} {f:open}(tasks: {t:Task}[]) {',
+  '  {k:return} tasks.{f:filter}((t) => !t.done).{f:sort}(byDue);',
   '}',
 ] };
 
@@ -152,7 +153,7 @@ const tokens = (line) => esc(line).replace(/\{([ktcfs]):([^}]*)\}/g, '<span clas
 const DOTS = '<div class="dots" aria-hidden="true"><i style="background: var(--opo-fail)"></i><i style="background: var(--opo-warn)"></i><i style="background: var(--opo-pass)"></i></div>';
 
 function previews(contrastTotal) {
-  const tree = [['src/', 0], ['generators/', 1], [FILE.name, 1, true], ['card.css', 1], ['palette.js', 1], ['README.md', 0]];
+  const tree = [['src/', 0], ['sort.ts', 1], [FILE.name, 1, true], ['README.md', 0]];
   const editor = [
     '<figure class="window" aria-label="Editor preview">',
     `  <div class="bar">${DOTS}<span class="tab">${FILE.name}</span></div>`,

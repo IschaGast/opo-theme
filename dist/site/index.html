@@ -474,17 +474,15 @@
     <p class="intro">Live previews in Opo&rsquo;s real colors, drawn with its CSS custom properties: nothing here is a screenshot. They follow your system&rsquo;s light or dark setting, or the variant and vision you choose above.</p>
     <div class="previews">
       <figure class="window" aria-label="Editor preview">
-        <div class="bar"><div class="dots" aria-hidden="true"><i style="background: var(--opo-fail)"></i><i style="background: var(--opo-warn)"></i><i style="background: var(--opo-pass)"></i></div><span class="tab">contrast.ts</span></div>
+        <div class="bar"><div class="dots" aria-hidden="true"><i style="background: var(--opo-fail)"></i><i style="background: var(--opo-warn)"></i><i style="background: var(--opo-pass)"></i></div><span class="tab">tasks.ts</span></div>
         <div class="editor">
           <ul class="tree" aria-label="Project files">
             <li>src/</li>
-            <li style="padding-left: 28px">generators/</li>
-            <li class="open" style="padding-left: 28px">contrast.ts</li>
-            <li style="padding-left: 28px">card.css</li>
-            <li style="padding-left: 28px">palette.js</li>
+            <li style="padding-left: 28px">sort.ts</li>
+            <li class="open" style="padding-left: 28px">tasks.ts</li>
             <li>README.md</li>
           </ul>
-          <pre class="code" tabindex="0" role="region" aria-label="contrast.ts"><code><span class="line"><span class="c">// Every pair is checked at build time</span></span><span class="line"><span class="k">import</span> { wcagContrast } <span class="k">from</span> <span class="s">&quot;culori&quot;</span>;</span><span class="line"></span><span class="line"><span class="k">interface</span> <span class="t">Pair</span> {</span><span class="line selected">  fg: <span class="t">string</span>;</span><span class="line">  bg: <span class="t">string</span>;</span><span class="line">}</span><span class="line"></span><span class="line"><span class="k">export</span> <span class="k">function</span> <span class="f">passes</span>(p: <span class="t">Pair</span>, min = <span class="s">4.5</span>) {</span><span class="line">  <span class="k">return</span> <span class="f">wcagContrast</span>(p.fg, p.bg) &gt;= min;</span><span class="line">}</span></code></pre>
+          <pre class="code" tabindex="0" role="region" aria-label="tasks.ts"><code><span class="line"><span class="c">// Open tasks, the first due on top</span></span><span class="line"><span class="k">import</span> { byDue } <span class="k">from</span> <span class="s">&quot;./sort&quot;</span>;</span><span class="line"></span><span class="line"><span class="k">interface</span> <span class="t">Task</span> {</span><span class="line">  title: <span class="t">string</span>;</span><span class="line">  due: <span class="t">Date</span>;</span><span class="line">  done: <span class="t">boolean</span>;</span><span class="line">}</span><span class="line"></span><span class="line"><span class="k">export</span> <span class="k">function</span> <span class="f">open</span>(tasks: <span class="t">Task</span>[]) {</span><span class="line selected">  <span class="k">return</span> tasks.<span class="f">filter</span>((t) =&gt; !t.done).<span class="f">sort</span>(byDue);</span><span class="line">}</span></code></pre>
         </div>
         <div class="status"><span>main</span><span class="err">0 errors</span><span class="warn">0 warnings</span><span>UTF-8</span></div>
       </figure>
